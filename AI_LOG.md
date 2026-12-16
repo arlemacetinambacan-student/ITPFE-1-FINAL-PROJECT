@@ -11,7 +11,7 @@ This document records all meaningful AI assistance used during development of ou
 | # | Date | Member | Activity / Milestone | AI Tool | Focus Area |
 | :-: | :--- | :--- | :--- | :--- | :--- |
 | 1 | 2026-12-17 | Arlem Ace Tinambacan | Project Setup | Antigravity (Gemini) | Git workflow, repo structure, `AI_LOG.md`, and vanilla HTML/CSS/JS starter architecture |
-| 2 | YYYY-MM-DD | *(Member)* | `activity-1` | *(Tool)* | *(Brief topic)* |
+| 2 | 2026-12-17 | Arlem Ace Tinambacan | `activity-1` | Antigravity (Gemini) | Built 4 semantic HTML5 pages, WebP images, captioned MP4 video, responsive CSS, and ES6+ form prevalidation |
 | 3 | YYYY-MM-DD | *(Member)* | `activity-2` | *(Tool)* | *(Brief topic)* |
 | 4 | YYYY-MM-DD | *(Member)* | `activity-3` | *(Tool)* | *(Brief topic)* |
 | 5 | YYYY-MM-DD | *(Member)* | `activity-4` | *(Tool)* | *(Brief topic)* |
@@ -74,3 +74,30 @@ This document records all meaningful AI assistance used during development of ou
 ### Verification & Understanding
 - Verified the repository structure, `.gitignore` rules, and HTML/CSS/JS syntax locally.
 - Confirmed understanding of how `<script type="module">` loads `js/main.js`, how CSS `@layer` controls cascade order without `!important`, and how `Element.prototype.replaceChildren()` safely updates the DOM without `innerHTML`.
+
+---
+
+## Entry 2 — Activity 1: DOrSU CampusMart Pages, Media Assets & Inline Form Prevalidation
+
+- **Date:** 2026-12-17
+- **Team Member:** Arlem Ace Tinambacan (`@arlemacetinambacan-student`)
+- **Activity / Tag:** `activity-1`
+- **AI Tool Used:** Antigravity (Gemini)
+- **Files Affected:** `public/index.html`, `public/detail.html`, `public/item-form.html`, `public/auth.html`, `public/css/tokens.css`, `public/css/base.css`, `public/css/components.css`, `public/js/data.js`, `public/js/validation.js`, `public/js/list.js`, `public/js/detail.js`, `public/js/itemForm.js`, `public/js/auth.js`, `public/assets/images/*.webp`, `public/assets/media/campus-guide.mp4`, `public/assets/media/campus-guide.vtt`
+
+### Prompt / Goal
+> Built Activity 1 (Web Essentials and Modern JavaScript) for our DOrSU CampusMart system based on the ITPFE 1 project documentation template: 4 semantic HTML5 pages (list, detail, create/edit form, login/register), responsive CSS, local WebP images and a captioned MP4 guide video, ES6+ modules (`type="module"`), and inline form prevalidation.
+
+### What the AI Provided
+- Moved frontend files cleanly into `public/` so that Activity 5's `express.static('public')` will only expose client assets and never backend files.
+- Generated lightweight WebP illustrations (`hero-campus.webp`, `guide-poster.webp`, and 6 item cards) plus a 9-second H.264/AAC MP4 guide video with a synchronized WebVTT captions track (`campus-guide.vtt`) and expandable transcript.
+- Created all 4 semantic HTML5 pages, responsive layered CSS stylesheets, and 6 vanilla ES6+ JavaScript modules with inline `blur`/`input`/`submit` validation.
+
+### What We Accepted, Modified, or Rejected
+- **Accepted:** Moving the frontend under `public/` early to prevent static-file exposure when Express is added in Activity 5.
+- **Modified:** Refined the password reveal button in `public/js/auth.js` so that it keeps a consistent accessible label (`Show password`) paired with `aria-pressed="true"/"false"` instead of changing the label text alongside `aria-pressed`, avoiding duplicate screen-reader announcements.
+- **Deferred (Intentional):** Kept `Intl.NumberFormat` PHP currency formatting, `Intl.DateTimeFormat`, and pure throwing business-logic functions for Activity 2 so each Git tag clearly matches its syllabus milestone.
+
+### Verification & Understanding
+- Ran `node --check` across all 6 ES module files in `public/js/` with zero syntax errors.
+- Confirmed how each page loads via `<script type="module">`, how `URLSearchParams` powers `detail.html?id=...` and edit mode on `item-form.html?id=...`, and how `validation.js` sets `aria-invalid="true"` and focuses the first invalid control on submit.

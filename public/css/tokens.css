@@ -1,0 +1,60 @@
+/* Declare cascade layer priority upfront for predictable styling without !important */
+@layer reset, tokens, base, layout, components, utilities;
+
+@layer tokens {
+  :root {
+    color-scheme: light;
+
+    /* Palette — DOrSU Emerald & Neutral Slate */
+    --color-bg: #f4f7f6;
+    --color-surface: #ffffff;
+    --color-surface-subtle: #eaf2ef;
+    --color-border: #cbd5e1;
+    --color-border-strong: #64748b;
+    --color-text: #0f172a;
+    --color-text-muted: #475569;
+
+    --color-primary: #0b5d47;
+    --color-primary-hover: #084736;
+    --color-primary-contrast: #ffffff;
+    --color-accent: #d97706;
+
+    --color-success-bg: #dcfce7;
+    --color-success-border: #15803d;
+    --color-success-text: #14532d;
+
+    --color-error-bg: #fef2f2;
+    --color-error-border: #b91c1c;
+    --color-error-text: #991b1b;
+
+    --color-focus: #0b5d47;
+
+    /* Typography */
+    --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    --text-xs: 0.8125rem;
+    --text-sm: 0.9rem;
+    --text-base: 1rem;
+    --text-lg: 1.125rem;
+    --text-xl: 1.375rem;
+    --text-2xl: clamp(1.65rem, 3vw, 2.35rem);
+
+    /* Spacing */
+    --space-1: 0.25rem;
+    --space-2: 0.5rem;
+    --space-3: 0.75rem;
+    --space-4: 1rem;
+    --space-5: 1.25rem;
+    --space-6: 1.5rem;
+    --space-8: 2rem;
+    --space-12: 3rem;
+
+    /* Radii, shadows & container */
+    --radius-sm: 0.375rem;
+    --radius-md: 0.75rem;
+    --radius-lg: 1rem;
+    --shadow-sm: 0 1px 2px rgb(15 23 42 / 0.06);
+    --shadow-md: 0 8px 24px rgb(15 23 42 / 0.08);
+    --container-max: 72rem;
+  }
+}

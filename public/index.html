@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="DOrSU CampusMart — Buy and sell pre-loved textbooks, gadgets, uniforms, and dorm essentials on campus.">
+  <title>Listings | DOrSU CampusMart</title>
+  <link rel="stylesheet" href="./css/tokens.css">
+  <link rel="stylesheet" href="./css/base.css">
+  <link rel="stylesheet" href="./css/components.css">
+  <script type="module" src="./js/list.js"></script>
+</head>
+<body>
+  <a class="skip-link visually-hidden" href="#main-heading">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="./index.html">
+        <span class="brand-mark" aria-hidden="true">CM</span>
+        <span>DOrSU CampusMart</span>
+      </a>
+      <nav aria-label="Primary">
+        <ul class="nav-list">
+          <li><a href="./index.html" aria-current="page">Listings</a></li>
+          <li><a href="./item-form.html">Post Item</a></li>
+          <li><a href="./auth.html">Log In / Register</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="container">
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">DOrSU Student-to-Student Marketplace</p>
+        <h1 id="main-heading" tabindex="-1">Pre-loved campus essentials, priced in PHP</h1>
+        <p class="lead">
+          Browse textbooks, calculators, uniforms, and dorm gear posted by fellow students,
+          then meet safely inside campus for pickup.
+        </p>
+        <div class="hero-actions">
+          <a class="btn" href="./item-form.html">Post an Item</a>
+          <a class="btn btn-secondary" href="#campus-guide">Watch Safety Guide</a>
+        </div>
+      </div>
+      <figure class="hero-media">
+        <img
+          src="./assets/images/hero-campus.webp"
+          alt="DOrSU CampusMart preview showing pre-loved textbooks, transparent PHP pricing, and safe campus pickup points"
+          width="1200"
+          height="520"
+          fetchpriority="high"
+        >
+      </figure>
+    </section>
+
+    <section class="section" aria-labelledby="catalog-heading">
+      <div class="section-header">
+        <div>
+          <h2 id="catalog-heading">Available Campus Listings</h2>
+          <p id="results-count" class="muted">Loading listings...</p>
+        </div>
+      </div>
+
+      <search>
+        <form id="filter-form" class="filter-bar" action="./index.html" method="GET" aria-labelledby="catalog-heading">
+          <div class="field">
+            <label for="search-input">Search items or seller</label>
+            <input
+              type="search"
+              id="search-input"
+              name="q"
+              placeholder="e.g. calculator, textbook, uniform"
+              autocorrect="off"
+              autocapitalize="none"
+              spellcheck="false"
+              enterkeyhint="search"
+            >
+          </div>
+
+          <div class="field">
+            <label for="category-filter">Category</label>
+            <select id="category-filter" name="category">
+              <option value="all">All categories</option>
+              <option value="Textbooks">Textbooks</option>
+              <option value="Gadgets">Gadgets</option>
+              <option value="Uniforms">Uniforms</option>
+              <option value="Dorm Gear">Dorm Gear</option>
+              <option value="Supplies">Supplies</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="max-price">Max price (PHP)</label>
+            <input
+              type="number"
+              id="max-price"
+              name="maxPrice"
+              min="0"
+              step="50"
+              inputmode="numeric"
+              placeholder="e.g. 1000"
+            >
+          </div>
+
+          <div class="filter-actions">
+            <button class="btn" type="submit">Apply</button>
+            <button class="btn btn-secondary" type="button" id="reset-filters">Reset</button>
+          </div>
+        </form>
+      </search>
+
+      <ol id="listing-grid" class="card-grid" role="list"></ol>
+      <p id="list-status" class="visually-hidden" aria-live="polite" aria-atomic="true"></p>
+    </section>
+
+    <section id="campus-guide" class="section guide-section" aria-labelledby="guide-heading">
+      <div class="guide-layout">
+        <div>
+          <h2 id="guide-heading">How Safe Campus Pickup Works</h2>
+          <p class="lead">
+            Watch this 9-second captioned quick guide before meeting a buyer or seller at
+            DOrSU Main Gate, Library, or Student Center.
+          </p>
+          <details class="transcript">
+            <summary>Read video transcript</summary>
+            <ol class="transcript-list">
+              <li><strong>0:00–0:03:</strong> Step 1: Browse verified DOrSU student listings by category and budget in PHP.</li>
+              <li><strong>0:03–0:06:</strong> Step 2: Post pre-loved textbooks, gadgets, uniforms, and dorm gear with your pickup spot.</li>
+              <li><strong>0:06–0:09:</strong> Step 3: Inspect items in person and meet safely on campus during daytime hours.</li>
+            </ol>
+          </details>
+        </div>
+
+        <figure class="video-frame">
+          <video
+            controls
+            width="800"
+            height="450"
+            poster="./assets/images/guide-poster.webp"
+            preload="metadata"
+          >
+            <source src="./assets/media/campus-guide.mp4" type="video/mp4">
+            <track
+              src="./assets/media/campus-guide.vtt"
+              kind="captions"
+              srclang="en"
+              label="English"
+              default
+            >
+            Your browser does not support embedded HTML5 video. Read the transcript beside this player.
+          </video>
+          <figcaption class="muted">Figure: Three-step DOrSU CampusMart quick guide with English captions.</figcaption>
+        </figure>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>DOrSU CampusMart &middot; ITPFE 1 Final Project (HTML5, CSS3 &amp; Vanilla ES Modules)</p>
+      <p class="muted">For campus student use &middot; In-person daytime pickup only</p>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Log in or create a student seller account on DOrSU CampusMart.">
+  <title>Log In or Register | DOrSU CampusMart</title>
+  <link rel="stylesheet" href="./css/tokens.css">
+  <link rel="stylesheet" href="./css/base.css">
+  <link rel="stylesheet" href="./css/components.css">
+  <script type="module" src="./js/auth.js"></script>
+</head>
+<body>
+  <a class="skip-link visually-hidden" href="#main-heading">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="./index.html">
+        <span class="brand-mark" aria-hidden="true">CM</span>
+        <span>DOrSU CampusMart</span>
+      </a>
+      <nav aria-label="Primary">
+        <ul class="nav-list">
+          <li><a href="./index.html">Listings</a></li>
+          <li><a href="./item-form.html">Post Item</a></li>
+          <li><a href="./auth.html" aria-current="page">Log In / Register</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="container">
+    <header class="page-intro">
+      <h1 id="main-heading" tabindex="-1">Student Account Access</h1>
+      <p class="lead">
+        Log in to manage your campus listings or register a new student account.
+      </p>
+    </header>
+
+    <div id="auth-feedback" class="alert" role="status" aria-live="polite" hidden></div>
+
+    <div class="auth-grid">
+      <section class="surface-card" aria-labelledby="login-heading">
+        <h2 id="login-heading">Log In</h2>
+        <form id="login-form" class="form-stack" action="#" method="POST" aria-labelledby="login-heading" novalidate>
+          <div class="field">
+            <label for="login-email">Student email <span aria-hidden="true">*</span></label>
+            <input
+              type="email"
+              id="login-email"
+              name="email"
+              required
+              autocomplete="email"
+              inputmode="email"
+              autocorrect="off"
+              autocapitalize="none"
+              spellcheck="false"
+              aria-describedby="login-email-error"
+              enterkeyhint="next"
+            >
+            <p id="login-email-error" class="field-error" role="alert"></p>
+          </div>
+
+          <div class="field">
+            <div class="label-row">
+              <label for="login-password">Password <span aria-hidden="true">*</span></label>
+              <button
+                type="button"
+                class="text-btn"
+                data-toggle-password="login-password"
+                aria-pressed="false"
+              >
+                Show password
+              </button>
+            </div>
+            <input
+              type="password"
+              id="login-password"
+              name="password"
+              required
+              minlength="8"
+              autocomplete="current-password"
+              aria-describedby="login-password-error"
+              enterkeyhint="done"
+            >
+            <p id="login-password-error" class="field-error" role="alert"></p>
+          </div>
+
+          <button class="btn" type="submit">Log In</button>
+        </form>
+      </section>
+
+      <section class="surface-card" aria-labelledby="register-heading">
+        <h2 id="register-heading">Create Student Account</h2>
+        <form id="register-form" class="form-stack" action="#" method="POST" aria-labelledby="register-heading" novalidate>
+          <div class="field">
+            <label for="reg-name">Full name <span aria-hidden="true">*</span></label>
+            <input
+              type="text"
+              id="reg-name"
+              name="fullName"
+              required
+              minlength="2"
+              maxlength="80"
+              autocomplete="name"
+              aria-describedby="reg-name-error"
+              enterkeyhint="next"
+            >
+            <p id="reg-name-error" class="field-error" role="alert"></p>
+          </div>
+
+          <div class="field">
+            <label for="reg-email">Student email <span aria-hidden="true">*</span></label>
+            <input
+              type="email"
+              id="reg-email"
+              name="email"
+              required
+              autocomplete="email"
+              inputmode="email"
+              autocorrect="off"
+              autocapitalize="none"
+              spellcheck="false"
+              aria-describedby="reg-email-error"
+              enterkeyhint="next"
+            >
+            <p id="reg-email-error" class="field-error" role="alert"></p>
+          </div>
+
+          <div class="field">
+            <div class="label-row">
+              <label for="reg-password">Password <span aria-hidden="true">*</span></label>
+              <button
+                type="button"
+                class="text-btn"
+                data-toggle-password="reg-password"
+                aria-pressed="false"
+              >
+                Show password
+              </button>
+            </div>
+            <p id="reg-password-hint" class="hint">At least 8 characters, including 1 letter and 1 number.</p>
+            <input
+              type="password"
+              id="reg-password"
+              name="password"
+              required
+              minlength="8"
+              autocomplete="new-password"
+              aria-describedby="reg-password-hint reg-password-error"
+              enterkeyhint="next"
+            >
+            <p id="reg-password-error" class="field-error" role="alert"></p>
+          </div>
+
+          <div class="field">
+            <label for="reg-confirm">Confirm password <span aria-hidden="true">*</span></label>
+            <input
+              type="password"
+              id="reg-confirm"
+              name="confirmPassword"
+              required
+              minlength="8"
+              autocomplete="new-password"
+              aria-describedby="reg-confirm-error"
+              enterkeyhint="done"
+            >
+            <p id="reg-confirm-error" class="field-error" role="alert"></p>
+          </div>
+
+          <button class="btn" type="submit">Create Account</button>
+        </form>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>DOrSU CampusMart &middot; ITPFE 1 Final Project (HTML5, CSS3 &amp; Vanilla ES Modules)</p>
+      <p class="muted">For campus student use &middot; In-person daytime pickup only</p>
+    </div>
+  </footer>
+</body>
+</html>

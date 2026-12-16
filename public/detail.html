@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="View full item details, PHP pricing, seller info, and campus pickup spot on DOrSU CampusMart.">
+  <title>Item Details | DOrSU CampusMart</title>
+  <link rel="stylesheet" href="./css/tokens.css">
+  <link rel="stylesheet" href="./css/base.css">
+  <link rel="stylesheet" href="./css/components.css">
+  <script type="module" src="./js/detail.js"></script>
+</head>
+<body>
+  <a class="skip-link visually-hidden" href="#main-heading">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="./index.html">
+        <span class="brand-mark" aria-hidden="true">CM</span>
+        <span>DOrSU CampusMart</span>
+      </a>
+      <nav aria-label="Primary">
+        <ul class="nav-list">
+          <li><a href="./index.html">Listings</a></li>
+          <li><a href="./item-form.html">Post Item</a></li>
+          <li><a href="./auth.html">Log In / Register</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="container">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="./index.html">Listings</a></li>
+        <li aria-current="page" id="breadcrumb-title">Item Details</li>
+      </ol>
+    </nav>
+
+    <article id="item-detail" class="detail-panel">
+      <h1 id="main-heading" tabindex="-1">Loading item details...</h1>
+    </article>
+
+    <aside class="safety-box" aria-labelledby="safety-heading">
+      <h2 id="safety-heading">Campus Meetup Safety Checklist</h2>
+      <ul class="checklist">
+        <li>Meet only in well-lit campus areas (Main Gate, Library Lobby, or Student Center).</li>
+        <li>Inspect the item thoroughly before handing over cash in PHP.</li>
+        <li>Keep all meetup agreements transparent — never share passwords or bank PINs.</li>
+      </ul>
+    </aside>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>DOrSU CampusMart &middot; ITPFE 1 Final Project (HTML5, CSS3 &amp; Vanilla ES Modules)</p>
+      <p class="muted">For campus student use &middot; In-person daytime pickup only</p>
+    </div>
+  </footer>
+</body>
+</html>

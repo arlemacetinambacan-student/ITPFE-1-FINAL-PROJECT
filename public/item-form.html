@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Create or edit a student marketplace listing on DOrSU CampusMart.">
+  <title>Post or Edit Item | DOrSU CampusMart</title>
+  <link rel="stylesheet" href="./css/tokens.css">
+  <link rel="stylesheet" href="./css/base.css">
+  <link rel="stylesheet" href="./css/components.css">
+  <script type="module" src="./js/itemForm.js"></script>
+</head>
+<body>
+  <a class="skip-link visually-hidden" href="#main-heading">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="./index.html">
+        <span class="brand-mark" aria-hidden="true">CM</span>
+        <span>DOrSU CampusMart</span>
+      </a>
+      <nav aria-label="Primary">
+        <ul class="nav-list">
+          <li><a href="./index.html">Listings</a></li>
+          <li><a href="./item-form.html" aria-current="page">Post Item</a></li>
+          <li><a href="./auth.html">Log In / Register</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="container form-container">
+    <header class="page-intro">
+      <h1 id="main-heading" tabindex="-1">Post a New Listing</h1>
+      <p id="form-subtitle" class="lead">
+        Fill in accurate item details and pickup info. Fields marked with <span aria-hidden="true">*</span> are required.
+      </p>
+    </header>
+
+    <div id="form-feedback" class="alert" role="status" aria-live="polite" hidden></div>
+
+    <form id="item-form" class="surface-card form-stack" action="#" method="POST" aria-labelledby="main-heading" novalidate>
+      <fieldset class="field-group">
+        <legend>Basic Item Information</legend>
+
+        <div class="field">
+          <label for="item-title">Item title <span aria-hidden="true">*</span></label>
+          <p id="title-hint" class="hint">5 to 80 characters. Example: Casio FX-991EX Scientific Calculator</p>
+          <input
+            type="text"
+            id="item-title"
+            name="title"
+            required
+            minlength="5"
+            maxlength="80"
+            aria-describedby="title-hint title-error"
+            enterkeyhint="next"
+          >
+          <p id="title-error" class="field-error" role="alert"></p>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="item-category">Category <span aria-hidden="true">*</span></label>
+            <select id="item-category" name="category" required aria-describedby="category-error">
+              <option value="">Select a category</option>
+              <option value="Textbooks">Textbooks</option>
+              <option value="Gadgets">Gadgets</option>
+              <option value="Uniforms">Uniforms</option>
+              <option value="Dorm Gear">Dorm Gear</option>
+              <option value="Supplies">Supplies</option>
+            </select>
+            <p id="category-error" class="field-error" role="alert"></p>
+          </div>
+
+          <div class="field">
+            <label for="item-price">Price (PHP) <span aria-hidden="true">*</span></label>
+            <p id="price-hint" class="hint">Whole pesos between 20 and 50,000.</p>
+            <input
+              type="number"
+              id="item-price"
+              name="price"
+              required
+              min="20"
+              max="50000"
+              step="1"
+              inputmode="numeric"
+              aria-describedby="price-hint price-error"
+              enterkeyhint="next"
+            >
+            <p id="price-error" class="field-error" role="alert"></p>
+          </div>
+        </div>
+
+        <fieldset class="radio-fieldset" aria-describedby="condition-error">
+          <legend>Item condition <span aria-hidden="true">*</span></legend>
+          <div class="radio-group">
+            <div class="radio-option">
+              <input type="radio" id="cond-new" name="condition" value="Brand New" required>
+              <label for="cond-new">Brand New</label>
+            </div>
+            <div class="radio-option">
+              <input type="radio" id="cond-like-new" name="condition" value="Like New">
+              <label for="cond-like-new">Like New</label>
+            </div>
+            <div class="radio-option">
+              <input type="radio" id="cond-good" name="condition" value="Good">
+              <label for="cond-good">Good</label>
+            </div>
+            <div class="radio-option">
+              <input type="radio" id="cond-fair" name="condition" value="Fair">
+              <label for="cond-fair">Fair</label>
+            </div>
+          </div>
+          <p id="condition-error" class="field-error" role="alert"></p>
+        </fieldset>
+      </fieldset>
+
+      <fieldset class="field-group">
+        <legend>Pickup &amp; Description</legend>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="pickup-location">Campus pickup spot <span aria-hidden="true">*</span></label>
+            <select id="pickup-location" name="pickupLocation" required aria-describedby="pickup-location-error">
+              <option value="">Choose a campus spot</option>
+              <option value="DOrSU Main Gate">DOrSU Main Gate</option>
+              <option value="University Library Lobby">University Library Lobby</option>
+              <option value="Student Center">Student Center</option>
+              <option value="FCET Building Entrance">FCET Building Entrance</option>
+            </select>
+            <p id="pickup-location-error" class="field-error" role="alert"></p>
+          </div>
+
+          <div class="field">
+            <label for="pickup-date">Available pickup date <span aria-hidden="true">*</span></label>
+            <input
+              type="date"
+              id="pickup-date"
+              name="pickupDate"
+              required
+              aria-describedby="pickup-date-error"
+            >
+            <p id="pickup-date-error" class="field-error" role="alert"></p>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="item-image">Listing image preview</label>
+          <select id="item-image" name="image">
+            <option value="./assets/images/item-textbook.webp">Textbook illustration</option>
+            <option value="./assets/images/item-calculator.webp">Calculator illustration</option>
+            <option value="./assets/images/item-uniform.webp">Uniform illustration</option>
+            <option value="./assets/images/item-lamp.webp">Study lamp illustration</option>
+            <option value="./assets/images/item-keyboard.webp">Keyboard illustration</option>
+            <option value="./assets/images/item-drawing-kit.webp">Drawing kit illustration</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="item-description">Description <span aria-hidden="true">*</span></label>
+          <p id="desc-hint" class="hint">At least 20 characters. Mention included accessories or visible wear.</p>
+          <textarea
+            id="item-description"
+            name="description"
+            rows="4"
+            required
+            minlength="20"
+            maxlength="500"
+            aria-describedby="desc-hint desc-error"
+          ></textarea>
+          <p id="desc-error" class="field-error" role="alert"></p>
+        </div>
+      </fieldset>
+
+      <div class="form-actions">
+        <button id="submit-item-btn" class="btn" type="submit">Publish Listing</button>
+        <a class="btn btn-secondary" href="./index.html">Cancel</a>
+      </div>
+    </form>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>DOrSU CampusMart &middot; ITPFE 1 Final Project (HTML5, CSS3 &amp; Vanilla ES Modules)</p>
+      <p class="muted">For campus student use &middot; In-person daytime pickup only</p>
+    </div>
+  </footer>
+</body>
+</html>

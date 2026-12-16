@@ -1,9 +1,11 @@
-# ITPFE-1-FINAL-PROJECT
+# ITPFE-1-FINAL-PROJECT — DOrSU CampusMart
 
-> **Project Title:** *(Replace with your final project title)*  
-> **Course / Section:** ITPFE-1 *(add your section)*  
+> **Project Title:** DOrSU CampusMart (Student-to-Student Campus Marketplace)  
+> **Course / Section:** ITPFE 1 – Web Systems and Technologies 2 *(add your section)*  
+> **Instructor:** Kaarlo Ruy P. Sasiang  
 > **Repository:** https://github.com/arlemacetinambacan-student/ITPFE-1-FINAL-PROJECT  
-> **Frontend Stack:** HTML5, CSS3, and Vanilla JavaScript (ES Modules — no React or frontend frameworks)
+> **Frontend Stack:** HTML5, CSS3, and Vanilla JavaScript (ES Modules — no React or frontend frameworks)  
+> **Planned Backend / DB (Activities 5–6):** Node.js, Express (ES Modules), MySQL (`mysql2`), `bcrypt`, JWT
 
 ---
 
@@ -11,7 +13,7 @@
 
 | Name | Role | GitHub Username |
 | :--- | :--- | :--- |
-| Arlem Ace Tinambacan | *(Add role, e.g., Project Lead / Architecture)* | `@arlemacetinambacan-student` |
+| Arlem Ace Tinambacan | Team Lead / Repo Owner | `@arlemacetinambacan-student` |
 | *(Member 2)* | *(e.g., UI & Styling)* | `@username2` |
 | *(Member 3)* | *(e.g., JavaScript & Interactivity)* | `@username3` |
 | *(Member 4)* | *(e.g., Documentation & QA)* | `@username4` |
@@ -22,35 +24,43 @@
 
 ```text
 .
-├── index.html          # Semantic HTML5 entry point
-├── css/
-│   ├── tokens.css      # Design tokens (colors, typography, spacing)
-│   ├── base.css        # Element defaults, accessibility, and typography
-│   └── components.css  # Layout and reusable UI component styles
-├── js/
-│   ├── main.js         # Application entry point and event wiring
-│   ├── state.js        # Central application state helper
-│   └── ui.js           # Pure DOM rendering helpers
-├── assets/
-│   └── images/         # Project images and media
-├── docs/               # Documentation drafts, screenshots, and final PDF
-├── AI_LOG.md           # Log of all AI-assisted work (minimum 8 entries)
-├── .gitignore          # Ignored local/OS/editor files
-└── README.md           # Project overview and team workflow guide
+├── public/
+│   ├── index.html          # List page: catalog, filters, captioned guide video
+│   ├── detail.html         # Detail page: full item view & safety checklist
+│   ├── item-form.html      # Create / Edit listing page with inline prevalidation
+│   ├── auth.html           # Login / Register page with inline prevalidation
+│   ├── css/
+│   │   ├── tokens.css      # Cascade layers & DOrSU emerald design tokens
+│   │   ├── base.css        # Element defaults, accessibility, and form styles
+│   │   └── components.css  # Responsive layout & component styles
+│   ├── js/
+│   │   ├── data.js         # Seed listings & localStorage helpers
+│   │   ├── validation.js   # ES6+ form prevalidation rules & inline error helpers
+│   │   ├── list.js         # Catalog rendering & filtering
+│   │   ├── detail.js       # Detail page loader via URLSearchParams
+│   │   ├── itemForm.js     # Create/Edit form wiring & prevalidation
+│   │   └── auth.js         # Login/Register form wiring & password reveal toggle
+│   └── assets/
+│       ├── images/         # Lightweight WebP hero, poster & product images
+│       └── media/          # Captioned MP4 safety guide + WebVTT track
+├── docs/                   # Documentation drafts, screenshots, and final PDF
+├── AI_LOG.md               # Log of all AI-assisted work (minimum 8 entries)
+├── .gitignore              # Ignored local/OS/editor files
+└── README.md               # Project overview and team workflow guide
 ```
 
 ---
 
 ## Running Locally
 
-Because the frontend uses native ES modules (`<script type="module">`), open the site through a local static server rather than double-clicking `index.html`:
+Because the frontend uses native ES modules (`<script type="module">`), serve the `public/` folder over HTTP rather than opening files directly via `file://`:
 
 ```bash
 # Option 1: Python (built-in)
-python -m http.server 8000
+python -m http.server 8000 --directory public
 
 # Option 2: Node.js
-npx serve .
+npx serve public
 ```
 
 Then open `http://localhost:8000` in your browser.
@@ -90,12 +100,12 @@ git push origin main --tags
 
 #### Activity Milestone Checklist
 
-- [ ] `activity-1` — *(Add Activity 1 description)*
-- [ ] `activity-2` — *(Add Activity 2 description)*
-- [ ] `activity-3` — *(Add Activity 3 description)*
-- [ ] `activity-4` — *(Add Activity 4 description)*
-- [ ] `activity-5` — *(Add Activity 5 description)*
-- [ ] `activity-6` — *(Add Activity 6 description)*
+- [x] `activity-1` — Web Essentials and Modern JavaScript (4 semantic HTML5 pages, responsive CSS, WebP images & captioned MP4 video, ES6+ modules, inline form prevalidation)
+- [ ] `activity-2` — Client-side Application Logic (pure business rules module, throw/try-catch, `Intl.NumberFormat` PHP & `Intl.DateTimeFormat`)
+- [ ] `activity-3` — Web Application Design with MVC (`model.js`, `controller.js`, base `View` class, publisher–subscriber views, targeted DOM updates)
+- [ ] `activity-4` — Consolidation and Review (architecture audit & before/after fixes)
+- [ ] `activity-5` — Node.js and Express (`express.static`, `/api` Router CRUD, middleware stack, `fetch`, `requests.http`)
+- [ ] `activity-6` — Database and Basic Auth (MySQL persistence, seed script, `bcrypt`, JWT auth, 403 ownership checks, `.env` & `.env.example`)
 
 ---
 
