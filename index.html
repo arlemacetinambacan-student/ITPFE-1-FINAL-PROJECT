@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Final Web Presentation built with semantic HTML, modular CSS, and vanilla JavaScript.">
+  <title>Home | Final Web Presentation</title>
+
+  <!-- Modular stylesheets using CSS Cascade Layers (no frameworks) -->
+  <link rel="stylesheet" href="./css/tokens.css">
+  <link rel="stylesheet" href="./css/base.css">
+  <link rel="stylesheet" href="./css/components.css">
+
+  <!-- Vanilla JavaScript entry point using native ES Modules -->
+  <script type="module" src="./js/main.js"></script>
+</head>
+<body>
+  <a class="skip-link visually-hidden" href="#main-heading">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="./index.html">Final Web Project</a>
+      <nav aria-label="Primary">
+        <ul class="nav-list">
+          <li><a href="#overview">Overview</a></li>
+          <li><a href="#milestones">Activities</a></li>
+          <li><a href="#architecture">Architecture</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="container">
+    <section id="overview" class="hero">
+      <h1 id="main-heading" tabindex="-1">Final Web Presentation Starter</h1>
+      <p class="lead">
+        Clean, framework-free architecture built with semantic HTML5, layered CSS3,
+        and modular vanilla JavaScript so every team member can explain every line.
+      </p>
+    </section>
+
+    <section id="milestones" class="section">
+      <div class="section-header">
+        <h2>Activity Progress Tracker</h2>
+        <p id="progress-summary" class="muted">0 of 6 activities completed</p>
+      </div>
+
+      <!-- Rendered dynamically by js/ui.js from js/state.js -->
+      <ol id="activity-list" class="activity-grid" role="list"></ol>
+
+      <!-- Polite live region for screen-reader status updates -->
+      <p id="status-announcer" class="visually-hidden" aria-live="polite" aria-atomic="true"></p>
+    </section>
+
+    <section id="architecture" class="section">
+      <h2>Starter Module Map</h2>
+      <dl class="module-list">
+        <div class="module-item">
+          <dt><code>index.html</code></dt>
+          <dd>Semantic landmarks, accessible heading order, and ES module script entry.</dd>
+        </div>
+        <div class="module-item">
+          <dt><code>css/tokens.css</code></dt>
+          <dd>Cascade layer order and CSS custom properties (colors, spacing, typography).</dd>
+        </div>
+        <div class="module-item">
+          <dt><code>css/base.css</code></dt>
+          <dd>Element defaults, typography, accessible focus rings, and utility classes.</dd>
+        </div>
+        <div class="module-item">
+          <dt><code>css/components.css</code></dt>
+          <dd>Page layout and reusable UI component styling.</dd>
+        </div>
+        <div class="module-item">
+          <dt><code>js/state.js</code></dt>
+          <dd>Central data store with immutable read snapshots via <code>structuredClone()</code>.</dd>
+        </div>
+        <div class="module-item">
+          <dt><code>js/ui.js</code></dt>
+          <dd>Pure DOM creation and atomic updates using <code>replaceChildren()</code>.</dd>
+        </div>
+        <div class="module-item">
+          <dt><code>js/main.js</code></dt>
+          <dd>Event wiring connecting user actions to state updates and re-rendering.</dd>
+        </div>
+      </dl>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>Final Web Presentation &middot; Vanilla HTML, CSS &amp; JavaScript</p>
+    </div>
+  </footer>
+</body>
+</html>
