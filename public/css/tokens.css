@@ -5,53 +5,68 @@
   :root {
     color-scheme: light;
 
-    /* Glassmorphism + DOrSU Emerald & Slate Palette */
-    --color-bg: #eef4f1;
-    --color-surface: rgb(255 255 255 / 0.72);
-    --color-surface-solid: #ffffff;
-    --color-surface-glass: rgb(255 255 255 / 0.62);
-    --color-surface-subtle: rgb(209 250 229 / 0.55);
-    --color-surface-muted: rgb(241 245 249 / 0.75);
-    --color-border: rgb(255 255 255 / 0.68);
-    --color-border-subtle: rgb(15 23 42 / 0.10);
-    --color-border-strong: rgb(15 23 42 / 0.24);
+    /* Formal University Marketplace Palette — Deep Emerald, Slate Ink & Alabaster */
+    --color-bg: #f6f9f8;
+    --color-surface: #ffffff;
+    --color-surface-elevated: rgb(255 255 255 / 0.88);
+    --color-surface-glass: rgb(255 255 255 / 0.82);
+    --color-surface-subtle: #ecfdf5;
+    --color-surface-muted: #f1f5f9;
+
+    --color-border: rgb(15 23 42 / 0.09);
+    --color-border-subtle: rgb(15 23 42 / 0.06);
+    --color-border-strong: rgb(15 23 42 / 0.22);
+
     --color-text: #0f172a;
-    --color-text-muted: #334155;
+    --color-text-secondary: #334155;
+    --color-text-muted: #475569;
 
     --color-primary: #065f46;
     --color-primary-hover: #064e3b;
-    --color-primary-soft: rgb(209 250 229 / 0.78);
+    --color-primary-soft: #d1fae5;
     --color-primary-contrast: #ffffff;
-    --color-accent: #f59e0b;
+    --color-accent: #b45309;
 
-    --color-success-bg: rgb(236 253 245 / 0.85);
-    --color-success-border: #10b981;
+    --color-success-bg: #ecfdf5;
+    --color-success-border: #059669;
     --color-success-text: #065f46;
 
-    --color-error-bg: rgb(254 242 242 / 0.88);
+    --color-error-bg: #fef2f2;
     --color-error-border: #dc2626;
     --color-error-text: #991b1b;
 
     --color-focus: #059669;
 
-    /* Glassmorphism Surfaces */
-    --glass-blur: blur(18px) saturate(170%);
-    --glass-shadow:
-      0 10px 30px rgb(15 23 42 / 0.10),
-      inset 0 1px 0 rgb(255 255 255 / 0.85);
-    --glass-shadow-hover:
-      0 18px 40px rgb(6 95 70 / 0.18),
-      inset 0 1px 0 rgb(255 255 255 / 0.92);
+    /* Refined Gradients & Elevation */
+    --gradient-brand: linear-gradient(135deg, #065f46 0%, #047857 55%, #0f766e 100%);
+    --gradient-brand-hover: linear-gradient(135deg, #064e3b 0%, #065f46 60%, #115e59 100%);
+    --gradient-accent-bar: linear-gradient(90deg, #064e3b 0%, #059669 55%, #d97706 100%);
+    --gradient-headline: linear-gradient(135deg, #0f172a 0%, #0f172a 48%, #065f46 100%);
+    --gradient-footer: linear-gradient(180deg, #0b241d 0%, #071914 100%);
+
+    --glass-blur: blur(16px) saturate(160%);
+    --shadow-xs: 0 1px 2px rgb(15 23 42 / 0.05);
+    --shadow-sm:
+      0 1px 2px rgb(15 23 42 / 0.04),
+      0 6px 18px -4px rgb(15 23 42 / 0.07);
+    --shadow-md:
+      0 2px 6px rgb(15 23 42 / 0.05),
+      0 14px 32px -6px rgb(15 23 42 / 0.10);
+    --shadow-hover:
+      0 4px 12px rgb(6 95 70 / 0.08),
+      0 18px 36px -8px rgb(6 95 70 / 0.16);
 
     /* Typography */
+    --font-display: "Plus Jakarta Sans", "Inter", system-ui, -apple-system, sans-serif;
     --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
     --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
     --text-xs: 0.8125rem;
-    --text-sm: 0.9rem;
-    --text-base: 1rem;
-    --text-lg: 1.125rem;
-    --text-xl: 1.4rem;
-    --text-2xl: clamp(1.85rem, 3.2vw, 2.75rem);
+    --text-sm: 0.875rem;
+    --text-base: 0.96875rem;
+    --text-lg: 1.0625rem;
+    --text-xl: 1.375rem;
+    --text-2xl: clamp(2rem, 3.6vw, 3rem);
 
     /* Spacing */
     --space-1: 0.25rem;
@@ -62,16 +77,14 @@
     --space-6: 1.5rem;
     --space-8: 2rem;
     --space-10: 2.5rem;
-    --space-12: 3.25rem;
+    --space-12: 3.5rem;
 
-    /* Radii & Shadows */
-    --radius-sm: 0.625rem;
-    --radius-md: 1rem;
-    --radius-lg: 1.35rem;
+    /* Radii & Layout */
+    --radius-sm: 0.5rem;
+    --radius-md: 0.875rem;
+    --radius-lg: 1.25rem;
     --radius-pill: 999px;
-    --shadow-xs: 0 2px 6px rgb(15 23 42 / 0.06);
-    --shadow-sm: 0 4px 14px rgb(15 23 42 / 0.08);
-    --shadow-md: 0 14px 36px rgb(15 23 42 / 0.12);
     --container-max: 74rem;
+    --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   }
 }
