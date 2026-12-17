@@ -1,12 +1,13 @@
 /**
- * Express Application Factory (Activity 5).
+ * Express Application Factory (Activity 6).
  * Middleware order is explicit and intentional:
  *   1. requestLogger — logs every incoming request and response time
  *   2. express.json() — parses JSON bodies before route handlers run
  *   3. express.static(public/) — serves the vanilla HTML/CSS/JS frontend
- *   4. /api/listings router — handles REST API CRUD operations
- *   5. notFoundHandler — returns 404 JSON for unmatched routes
- *   6. errorHandler — 4-argument centralized error handler (must be last)
+ *   4. /api/auth router — handles registration, login (bcrypt + JWT), and /me
+ *   5. /api/listings router — handles MySQL-backed CRUD with JWT + 403 ownership checks
+ *   6. notFoundHandler — returns 404 JSON for unmatched routes
+ *   7. errorHandler — 4-argument centralized error handler (must be last)
  */
 
 import express from "express";
@@ -15,6 +16,7 @@ import { fileURLToPath } from "node:url";
 import { errorHandler } from "./middleware/errorHandler.js";
 import { requestLogger } from "./middleware/logger.js";
 import { notFoundHandler } from "./middleware/notFound.js";
+import authRouter from "./routes/auth.routes.js";
 import listingsRouter from "./routes/listings.routes.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -28,10 +30,11 @@ app.use(requestLogger);
 // 2. JSON body parser
 app.use(express.json());
 
-// 3. Static frontend assets (serves only public/, never server code or secrets)
+// 3. Static frontend assets (serves only public/, never server code or .env)
 app.use(express.static(publicDir));
 
 // 4. REST API routers
+app.use("/api/auth", authRouter);
 app.use("/api/listings", listingsRouter);
 
 // 5. 404 handler for unmatched routes

@@ -1,24 +1,103 @@
 @baseUrl = http://localhost:3000
 
-### 1. GET all listings (Expected: 200 OK)
+### ============================================================
+### AUTHENTICATION ENDPOINTS (/api/auth)
+### ============================================================
+
+### 1. Register a new student account (Expected: 201 Created)
+POST {{baseUrl}}/api/auth/register
+Content-Type: application/json
+
+{
+  "fullName": "Von Cabrera",
+  "email": "von.cabrera@dorsu.edu.ph",
+  "department": "BSIT 3A",
+  "password": "Password123"
+}
+
+### 2. Register duplicate email (Expected: 409 Conflict)
+POST {{baseUrl}}/api/auth/register
+Content-Type: application/json
+
+{
+  "fullName": "Camille Duplicate",
+  "email": "camille.reyes@dorsu.edu.ph",
+  "password": "Password123"
+}
+
+### 3. Login as Seed User A — Camille Reyes (Expected: 200 OK)
+# @name loginUserA
+POST {{baseUrl}}/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "camille.reyes@dorsu.edu.ph",
+  "password": "Password123"
+}
+
+### 4. Login as Seed User B — Marco Villanueva (Expected: 200 OK)
+# @name loginUserB
+POST {{baseUrl}}/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "marco.villanueva@dorsu.edu.ph",
+  "password": "Password123"
+}
+
+### 5. Login with wrong password (Expected: 401 Unauthorized)
+POST {{baseUrl}}/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "camille.reyes@dorsu.edu.ph",
+  "password": "WrongPassword99"
+}
+
+### 6. Check current user profile with User A token (Expected: 200 OK)
+@tokenA = {{loginUserA.response.body.token}}
+@tokenB = {{loginUserB.response.body.token}}
+GET {{baseUrl}}/api/auth/me
+Authorization: Bearer {{tokenA}}
+
+### 7. Check current user profile without token (Expected: 401 Unauthorized)
+GET {{baseUrl}}/api/auth/me
+
+### ============================================================
+### LISTINGS ENDPOINTS (/api/listings)
+### ============================================================
+
+### 8. GET all listings (Expected: 200 OK)
 GET {{baseUrl}}/api/listings
 
-### 2. GET listings with search and category filters (Expected: 200 OK)
-GET {{baseUrl}}/api/listings?q=casio&category=Gadgets&maxPrice=1000
+### 9. GET listings with search, category, and pagination (Expected: 200 OK)
+GET {{baseUrl}}/api/listings?category=Gadgets&page=1&limit=2
 
-### 3. GET listings with invalid maxPrice query (Expected: 400 Bad Request)
-GET {{baseUrl}}/api/listings?maxPrice=-50
-
-### 4. GET a single listing by ID (Expected: 200 OK)
+### 10. GET single listing (Expected: 200 OK)
 GET {{baseUrl}}/api/listings/cm-101
 
-### 5. GET a non-existent listing (Expected: 404 Not Found)
+### 11. GET missing listing (Expected: 404 Not Found)
 GET {{baseUrl}}/api/listings/cm-does-not-exist
 
-### 6. POST create a new valid listing (Expected: 201 Created)
-# @name createListing
+### 12. POST create listing WITHOUT token (Expected: 401 Unauthorized)
 POST {{baseUrl}}/api/listings
 Content-Type: application/json
+
+{
+  "title": "Unauthorized Listing Attempt",
+  "category": "Gadgets",
+  "price": 500,
+  "condition": "Good",
+  "pickupLocation": "DOrSU Main Gate",
+  "pickupDate": "2026-12-26",
+  "description": "Trying to post without logging in should return 401 Unauthorized."
+}
+
+### 13. POST create listing WITH User A token (Expected: 201 Created)
+# @name createListingA
+POST {{baseUrl}}/api/listings
+Content-Type: application/json
+Authorization: Bearer {{tokenA}}
 
 {
   "title": "Arduino Uno R3 Lab Kit with Breadboard",
@@ -31,9 +110,10 @@ Content-Type: application/json
   "description": "Complete Arduino Uno R3 kit used for one lab course. Includes USB cable, breadboard, LEDs, and jumper wires."
 }
 
-### 7. POST invalid listing — short title & price too low (Expected: 400 Bad Request)
+### 14. POST invalid listing payload WITH token (Expected: 400 Bad Request)
 POST {{baseUrl}}/api/listings
 Content-Type: application/json
+Authorization: Bearer {{tokenA}}
 
 {
   "title": "USB",
@@ -45,16 +125,26 @@ Content-Type: application/json
   "description": "Too short"
 }
 
-### 8. POST malformed JSON body (Expected: 400 Bad Request from errorHandler)
-POST {{baseUrl}}/api/listings
-Content-Type: application/json
-
-{ "title": "Broken JSON",
-
-### 9. PUT full update on created listing (Expected: 200 OK)
-@createdId = {{createListing.response.body.data.id}}
+### 15. PUT User B tries to edit User A's listing (Expected: 403 Forbidden)
+@createdId = {{createListingA.response.body.data.id}}
 PUT {{baseUrl}}/api/listings/{{createdId}}
 Content-Type: application/json
+Authorization: Bearer {{tokenB}}
+
+{
+  "title": "Hijacked Listing Title",
+  "category": "Gadgets",
+  "price": 100,
+  "condition": "Fair",
+  "pickupLocation": "DOrSU Main Gate",
+  "pickupDate": "2026-12-27",
+  "description": "User B does not own this record so the server must reject with 403 Forbidden."
+}
+
+### 16. PUT User A edits their own listing (Expected: 200 OK)
+PUT {{baseUrl}}/api/listings/{{createdId}}
+Content-Type: application/json
+Authorization: Bearer {{tokenA}}
 
 {
   "title": "Arduino Uno R3 Lab Kit + Sensor Pack",
@@ -67,33 +157,13 @@ Content-Type: application/json
   "description": "Updated bundle now includes ultrasonic sensor and servo motor along with breadboard and USB cable."
 }
 
-### 10. PUT update on non-existent listing (Expected: 404 Not Found)
-PUT {{baseUrl}}/api/listings/cm-does-not-exist
-Content-Type: application/json
-
-{
-  "title": "Missing Listing Update",
-  "category": "Textbooks",
-  "price": 300,
-  "condition": "Good",
-  "pickupLocation": "DOrSU Main Gate",
-  "pickupDate": "2026-12-28",
-  "description": "Attempting to update an item ID that does not exist in the store."
-}
-
-### 11. PATCH partial price update on created listing (Expected: 200 OK)
-PATCH {{baseUrl}}/api/listings/{{createdId}}
-Content-Type: application/json
-
-{
-  "price": 820
-}
-
-### 12. DELETE created listing (Expected: 204 No Content)
+### 17. DELETE User B tries to delete User A's listing (Expected: 403 Forbidden)
 DELETE {{baseUrl}}/api/listings/{{createdId}}
+Authorization: Bearer {{tokenB}}
 
-### 13. DELETE non-existent listing (Expected: 404 Not Found)
-DELETE {{baseUrl}}/api/listings/cm-does-not-exist
+### 18. DELETE User A deletes their own listing (Expected: 204 No Content)
+DELETE {{baseUrl}}/api/listings/{{createdId}}
+Authorization: Bearer {{tokenA}}
 
-### 14. GET unmatched API route (Expected: 404 Not Found from notFoundHandler)
+### 19. GET unmatched API route (Expected: 404 Not Found)
 GET {{baseUrl}}/api/unknown-endpoint

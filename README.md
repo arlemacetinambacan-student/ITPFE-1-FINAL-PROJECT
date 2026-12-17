@@ -5,7 +5,7 @@
 > **Instructor:** Kaarlo Ruy P. Sasiang  
 > **Repository:** https://github.com/arlemacetinambacan-student/ITPFE-1-FINAL-PROJECT  
 > **Frontend Stack:** HTML5, CSS3, and Vanilla JavaScript (ES Modules — no React or frontend frameworks)  
-> **Planned Backend / DB (Activities 5–6):** Node.js, Express (ES Modules), MySQL (`mysql2`), `bcrypt`, JWT
+> **Backend & Database:** Node.js, Express (ES Modules), MySQL (`mysql2`), `bcrypt`, JWT (`jsonwebtoken`), `dotenv`
 
 ---
 
@@ -25,17 +25,22 @@
 ```text
 .
 ├── server/
-│   ├── server.js               # HTTP server entry point (PORT 3000)
+│   ├── server.js               # HTTP server entry point (loads .env via dotenv)
 │   ├── app.js                  # Express app & explicit middleware order
+│   ├── db/
+│   │   ├── schema.sql          # MySQL schema: users (1) -> listings (many)
+│   │   ├── connection.js       # mysql2/promise connection pool using DATABASE_URL
+│   │   ├── seed.js             # Seed script (`npm run seed`) with bcrypt-hashed accounts
+│   │   ├── usersRepo.js        # Parameterized MySQL queries for users
+│   │   └── listingsRepo.js     # Parameterized MySQL queries + search/pagination
 │   ├── routes/
-│   │   └── listings.routes.js  # express.Router CRUD endpoints under /api/listings
+│   │   ├── auth.routes.js      # /api/auth (register, login, /me)
+│   │   └── listings.routes.js  # /api/listings CRUD with JWT + 403 ownership checks
 │   ├── middleware/
+│   │   ├── auth.js             # JWT signAuthToken + requireAuth (401)
 │   │   ├── logger.js           # Request logger (method, URL, status, latency)
 │   │   ├── notFound.js         # 404 JSON handler for unmatched routes
 │   │   └── errorHandler.js     # 4-argument centralized error handler
-│   ├── data/
-│   │   ├── listingsStore.js    # Async JSON-file store (swapped to MySQL in Activity 6)
-│   │   └── listings.json       # Seeded local JSON data store
 │   └── utils/
 │       └── httpError.js        # Custom HttpError class with status codes
 ├── public/
@@ -63,7 +68,8 @@
 │   └── assets/
 │       ├── images/             # Lightweight WebP hero, poster & product images
 │       └── media/              # Captioned MP4 safety guide + WebVTT track
-├── requests.http               # REST Client test file covering all endpoints & errors
+├── .env.example                # Template for PORT, DATABASE_URL, JWT_SECRET
+├── requests.http               # REST Client test suite (auth, CRUD, 401/403/404)
 ├── docs/                       # Documentation drafts, screenshots, and final PDF
 ├── package.json                # Node.js ES modules config & Express dependency
 ├── AI_LOG.md                   # Log of all AI-assisted work (minimum 8 entries)
@@ -73,16 +79,30 @@
 
 ---
 
-## Running Locally
+## Running Locally (MySQL + Express)
 
-Install dependencies and start the Express server (which serves both `public/` via `express.static` and the `/api/listings` REST API):
+1. Start **MySQL** (e.g., via XAMPP Control Panel or local MySQL Server).
+2. Install dependencies, copy `.env.example` to `.env`, and set your MySQL credentials & `JWT_SECRET`:
 
 ```bash
 npm install
+cp .env.example .env
+# Edit .env with your MySQL username/password and a random JWT_SECRET
+npm run seed
 npm run dev
 ```
 
-Then open `http://localhost:3000` in your browser. *(On Windows PowerShell with restricted script policies, use `npm.cmd install` and `npm.cmd run dev`.)*
+*(On Windows PowerShell with restricted script policies, use `npm.cmd install`, `Copy-Item .env.example .env`, `npm.cmd run seed`, and `npm.cmd run dev`.)*
+
+Then open `http://localhost:3000` in your browser.
+
+### Sample Accounts Created by `npm run seed`
+
+| Email | Password | Role | Seeded Listings Owned |
+| :--- | :--- | :--- | :--- |
+| `camille.reyes@dorsu.edu.ph` | `Password123` | `student` | `cm-101`, `cm-103`, `cm-106` |
+| `marco.villanueva@dorsu.edu.ph` | `Password123` | `student` | `cm-102`, `cm-104`, `cm-105` |
+| `arlem.tinambacan@dorsu.edu.ph` | `AdminPassword123` | `admin` | Moderator (can manage all listings) |
 
 ---
 
@@ -124,7 +144,7 @@ git push origin main --tags
 - [x] `activity-3` — Web Application Design with MVC (`model.js`, `controller.js`, base `View` class with `render`/`renderError`/`renderSpinner`, 5 publisher–subscriber views, targeted DOM updates)
 - [x] `activity-4` — Consolidation and Review (audit & 4 before/after fixes: `438ef4c`, `c68df86`, `d7d9f46`, `74c3b7a`)
 - [x] `activity-5` — Node.js and Express (`express.static('public')`, `/api/listings` `express.Router` CRUD, middleware stack, `async/await`, `fetch` in `model.js`, `requests.http`)
-- [ ] `activity-6` — Database and Basic Auth (MySQL persistence, seed script, `bcrypt`, JWT auth, 403 ownership checks, `.env` & `.env.example`)
+- [x] `activity-6` — Database and Basic Auth (MySQL `users` + `listings` with `owner_id` FK, `npm run seed`, `bcrypt` hashing, JWT auth, `403` ownership checks, `.env.example`, frontend session + Bearer tokens)
 
 ---
 

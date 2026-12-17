@@ -1,7 +1,9 @@
 /**
- * HTTP Server Entry Point (Activity 5).
+ * HTTP Server Entry Point (Activity 6).
+ * Loads environment variables from .env before starting Express.
  */
 
+import "dotenv/config";
 import app from "./app.js";
 
 const PORT = Number(process.env.PORT) || 3000;

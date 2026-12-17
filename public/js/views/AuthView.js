@@ -12,6 +12,7 @@ class AuthView extends View {
   _errorMessage = "Please fix the errors highlighted below.";
   _loginForm = document.getElementById("login-form");
   _registerForm = document.getElementById("register-form");
+  _sessionPanel = document.getElementById("session-panel");
 
   constructor() {
     super();
@@ -129,6 +130,58 @@ class AuthView extends View {
 
   resetRegisterForm() {
     this._registerForm?.reset();
+  }
+
+  resetLoginForm() {
+    this._loginForm?.reset();
+  }
+
+  /**
+   * Renders the active signed-in session card with a Log Out button (targeted update).
+   */
+  renderSession(user) {
+    if (!this._sessionPanel) return;
+
+    if (!user) {
+      this._sessionPanel.hidden = true;
+      this._sessionPanel.replaceChildren();
+      return;
+    }
+
+    const heading = document.createElement("h2");
+    heading.textContent = `Signed in as ${user.fullName}`;
+
+    const info = document.createElement("p");
+    info.className = "muted";
+    info.textContent = `${user.email} · ${user.department} (${user.role})`;
+
+    const actions = document.createElement("div");
+    actions.className = "detail-actions";
+
+    const postLink = document.createElement("a");
+    postLink.className = "btn";
+    postLink.href = "./item-form.html";
+    postLink.textContent = "Post a Listing";
+
+    const logoutBtn = document.createElement("button");
+    logoutBtn.type = "button";
+    logoutBtn.className = "btn btn-secondary";
+    logoutBtn.dataset.action = "logout";
+    logoutBtn.textContent = "Log Out";
+
+    actions.append(postLink, logoutBtn);
+    this._sessionPanel.hidden = false;
+    this._sessionPanel.replaceChildren(heading, info, actions);
+  }
+
+  addHandlerLogout(handler) {
+    if (!this._sessionPanel) return;
+
+    this._sessionPanel.addEventListener("click", (event) => {
+      const btn = event.target.closest('button[data-action="logout"]');
+      if (!btn) return;
+      handler();
+    });
   }
 
   addHandlerLogin(handler) {

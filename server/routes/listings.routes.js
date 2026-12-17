@@ -1,17 +1,19 @@
 /**
- * Listings REST API Router (/api/listings) — Activity 5.
- * Implements full CRUD with async/await handlers, server-side validation, and proper HTTP status codes.
+ * Listings REST API Router (/api/listings) — Activity 6 (MySQL + JWT Auth + 403 Ownership).
+ * Public reads: GET / and GET /:id (supports search, category, maxPrice, and pagination).
+ * Protected writes: POST, PUT, PATCH, DELETE require valid JWT; PUT/PATCH/DELETE enforce ownership (403).
  */
 
 import { Router } from "express";
 import { validateListingPayload } from "../../public/js/logic.js";
 import {
-  createListingRecord,
-  deleteListingRecord,
-  findListing,
-  readAllListings,
-  updateListingRecord,
-} from "../data/listingsStore.js";
+  createListing,
+  deleteListing,
+  findListingById,
+  findListings,
+  updateListing,
+} from "../db/listingsRepo.js";
+import { requireAuth } from "../middleware/auth.js";
 import { HttpError } from "../utils/httpError.js";
 
 const router = Router();
@@ -24,43 +26,72 @@ const validateOrThrow400 = (payload) => {
   }
 };
 
-// GET /api/listings — list all (with optional q, category, maxPrice query filters)
+const assertOwnership = (listing, user) => {
+  if (listing.ownerId !== user.id && user.role !== "admin") {
+    throw new HttpError(403, "Forbidden: you can only edit or delete your own listings.");
+  }
+};
+
+// GET /api/listings — public list with optional search, category, maxPrice, and pagination
 router.get("/", async (req, res, next) => {
   try {
-    const listings = await readAllListings();
-    const query = String(req.query.q ?? "").trim().toLowerCase();
-    const category = String(req.query.category ?? "all").trim();
+    const query = String(req.query.q ?? "").trim();
+    const category = String(req.query.category ?? "all").trim() || "all";
     const maxPriceRaw = String(req.query.maxPrice ?? "").trim();
+    const pageRaw = String(req.query.page ?? "").trim();
+    const limitRaw = String(req.query.limit ?? "").trim();
 
-    if (maxPriceRaw !== "" && (!Number.isFinite(Number(maxPriceRaw)) || Number(maxPriceRaw) < 0)) {
-      throw new HttpError(400, "maxPrice query parameter must be a non-negative number.");
+    let maxPrice = null;
+    if (maxPriceRaw !== "") {
+      const parsedMax = Number(maxPriceRaw);
+      if (!Number.isFinite(parsedMax) || parsedMax < 0) {
+        throw new HttpError(400, "maxPrice query parameter must be a non-negative number.");
+      }
+      maxPrice = parsedMax;
     }
 
-    const filtered = listings.filter(
-      ({ title, sellerName, pickupLocation, category: itemCat, price }) => {
-        const matchesQuery =
-          query === "" ||
-          title.toLowerCase().includes(query) ||
-          sellerName.toLowerCase().includes(query) ||
-          pickupLocation.toLowerCase().includes(query);
+    let page = null;
+    let limit = null;
+    if (pageRaw !== "" || limitRaw !== "") {
+      page = pageRaw === "" ? 1 : Number(pageRaw);
+      limit = limitRaw === "" ? 6 : Number(limitRaw);
+      if (!Number.isInteger(page) || page < 1 || !Number.isInteger(limit) || limit < 1 || limit > 50) {
+        throw new HttpError(400, "page must be >= 1 and limit must be between 1 and 50.");
+      }
+    }
 
-        const matchesCategory = category === "" || category === "all" || itemCat === category;
-        const matchesPrice = maxPriceRaw === "" || Number(price) <= Number(maxPriceRaw);
+    const { totalCount, items } = await findListings({
+      query,
+      category,
+      maxPrice,
+      page,
+      limit,
+    });
 
-        return matchesQuery && matchesCategory && matchesPrice;
-      },
-    );
+    const response = {
+      count: items.length,
+      totalCount,
+      data: items,
+    };
 
-    res.status(200).json({ count: filtered.length, data: filtered });
+    if (page !== null && limit !== null) {
+      response.pagination = {
+        page,
+        limit,
+        totalPages: Math.max(1, Math.ceil(totalCount / limit)),
+      };
+    }
+
+    res.status(200).json(response);
   } catch (err) {
     next(err);
   }
 });
 
-// GET /api/listings/:id — get a single listing by ID
+// GET /api/listings/:id — public single listing lookup (200 / 404)
 router.get("/:id", async (req, res, next) => {
   try {
-    const listing = await findListing(req.params.id);
+    const listing = await findListingById(req.params.id);
     if (!listing) {
       throw new HttpError(404, `Listing "${req.params.id}" was not found.`);
     }
@@ -70,57 +101,62 @@ router.get("/:id", async (req, res, next) => {
   }
 });
 
-// POST /api/listings — create a new listing (201 Created / 400 Bad Request)
-router.post("/", async (req, res, next) => {
+// POST /api/listings — protected create (201 / 400 / 401)
+router.post("/", requireAuth, async (req, res, next) => {
   try {
     const normalized = validateOrThrow400(req.body);
-    const created = await createListingRecord(normalized);
+    const created = await createListing(normalized, req.user.id);
     res.status(201).json({ data: created });
   } catch (err) {
     next(err);
   }
 });
 
-// PUT /api/listings/:id — replace an existing listing (200 OK / 400 / 404)
-router.put("/:id", async (req, res, next) => {
+// PUT /api/listings/:id — protected full update with ownership check (200 / 400 / 401 / 403 / 404)
+router.put("/:id", requireAuth, async (req, res, next) => {
   try {
-    const existing = await findListing(req.params.id);
+    const existing = await findListingById(req.params.id);
     if (!existing) {
       throw new HttpError(404, `Listing "${req.params.id}" was not found.`);
     }
+    assertOwnership(existing, req.user);
 
     const normalized = validateOrThrow400(req.body);
-    const updated = await updateListingRecord(req.params.id, normalized);
+    const updated = await updateListing(req.params.id, normalized);
     res.status(200).json({ data: updated });
   } catch (err) {
     next(err);
   }
 });
 
-// PATCH /api/listings/:id — partially update an existing listing (200 OK / 400 / 404)
-router.patch("/:id", async (req, res, next) => {
+// PATCH /api/listings/:id — protected partial update with ownership check (200 / 400 / 401 / 403 / 404)
+router.patch("/:id", requireAuth, async (req, res, next) => {
   try {
-    const existing = await findListing(req.params.id);
+    const existing = await findListingById(req.params.id);
     if (!existing) {
       throw new HttpError(404, `Listing "${req.params.id}" was not found.`);
     }
+    assertOwnership(existing, req.user);
 
     const merged = { ...existing, ...req.body };
     const normalized = validateOrThrow400(merged);
-    const updated = await updateListingRecord(req.params.id, normalized);
+    const updated = await updateListing(req.params.id, normalized);
     res.status(200).json({ data: updated });
   } catch (err) {
     next(err);
   }
 });
 
-// DELETE /api/listings/:id — delete a listing (204 No Content / 404)
-router.delete("/:id", async (req, res, next) => {
+// DELETE /api/listings/:id — protected delete with ownership check (204 / 401 / 403 / 404)
+router.delete("/:id", requireAuth, async (req, res, next) => {
   try {
-    const deleted = await deleteListingRecord(req.params.id);
-    if (!deleted) {
+    const existing = await findListingById(req.params.id);
+    if (!existing) {
       throw new HttpError(404, `Listing "${req.params.id}" was not found.`);
     }
+    assertOwnership(existing, req.user);
+
+    await deleteListing(req.params.id);
     res.status(204).end();
   } catch (err) {
     next(err);

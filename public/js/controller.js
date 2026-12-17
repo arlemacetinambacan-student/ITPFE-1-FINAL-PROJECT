@@ -1,5 +1,5 @@
 /**
- * MVC Controller (Activity 5 — async/await wired to Express REST API).
+ * MVC Controller (Activity 6 — connected to MySQL Express API + JWT Auth).
  * Connects model.js to the views in public/js/views/.
  * Contains ZERO direct document/window/DOM manipulation or addEventListener calls.
  */
@@ -66,7 +66,7 @@ const controlDeleteListing = async (id) => {
     await model.deleteListing(id);
     View.navigateTo("./index.html");
   } catch (err) {
-    detailView.renderError(err.message);
+    detailView.renderActionError(err.message);
   }
 };
 
@@ -117,6 +117,12 @@ const controlSaveListing = async (rawPayload, editId) => {
 };
 
 const controlInitFormPage = async () => {
+  if (!model.getCurrentUser()) {
+    itemFormView.renderError(
+      "Sign in on the Log In / Register page before creating or editing a listing.",
+    );
+  }
+
   const editId = View.getQueryParam("id");
   let activeEditId = null;
 
@@ -136,21 +142,48 @@ const controlInitFormPage = async () => {
 };
 
 // --- Auth Page Controllers ---
-const controlLogin = ({ email }) => {
-  authView.render({
-    message: `Login prevalidation passed for ${email}. Server authentication with bcrypt + JWT will be connected in Activity 6.`,
-  });
+const controlLogin = async ({ email, password }) => {
+  try {
+    const user = await model.loginUser({ email, password });
+    View.renderAuthNav(user);
+    authView.renderSession(user);
+    authView.resetLoginForm();
+    authView.render({
+      message: `Welcome back, ${user.fullName}! You can now post, edit, and delete your own listings.`,
+    });
+  } catch (err) {
+    authView.renderError(err.message);
+  }
 };
 
-const controlRegister = ({ fullName }) => {
+const controlRegister = async ({ fullName, email, password }) => {
+  try {
+    const user = await model.registerUser({ fullName, email, password });
+    View.renderAuthNav(user);
+    authView.renderSession(user);
+    authView.resetRegisterForm();
+    authView.render({
+      message: `Account created for ${user.fullName}! You are now signed in.`,
+    });
+  } catch (err) {
+    authView.renderError(err.message);
+  }
+};
+
+const controlLogout = () => {
+  model.logoutUser();
+  View.renderAuthNav(null);
+  authView.renderSession(null);
   authView.render({
-    message: `Registration prevalidation passed for ${fullName}. Account persistence with MySQL + bcrypt will be added in Activity 6.`,
+    message: "You have been logged out.",
   });
-  authView.resetRegisterForm();
 };
 
 // --- Application Bootstrap ---
 const init = async () => {
+  const currentUser = model.getCurrentUser();
+  View.renderAuthNav(currentUser);
+
   const page = View.getActivePage();
 
   if (page === "list") {
@@ -173,8 +206,10 @@ const init = async () => {
   }
 
   if (page === "auth") {
+    authView.renderSession(currentUser);
     authView.addHandlerLogin(controlLogin);
     authView.addHandlerRegister(controlRegister);
+    authView.addHandlerLogout(controlLogout);
   }
 };
 

@@ -137,7 +137,12 @@ class DetailView extends View {
     backLink.textContent = "Back to Listings";
 
     actions.append(editLink, deleteBtn, backLink);
-    info.append(badge, heading, priceEl, descEl, metaList, actions);
+
+    const actionFeedback = document.createElement("p");
+    actionFeedback.className = "detail-action-error";
+    actionFeedback.setAttribute("role", "alert");
+
+    info.append(badge, heading, priceEl, descEl, metaList, actions, actionFeedback);
     grid.append(figure, info);
 
     // Calculator panel
@@ -224,6 +229,18 @@ class DetailView extends View {
         true,
       ),
     );
+  }
+
+  /**
+   * Targeted DOM update: shows an inline error (e.g. 401/403 on Delete) without wiping the item view.
+   */
+  renderActionError(message) {
+    const slot = this._parentElement?.querySelector(".detail-action-error");
+    if (!slot) {
+      this.renderError(message);
+      return;
+    }
+    slot.textContent = message;
   }
 
   /**

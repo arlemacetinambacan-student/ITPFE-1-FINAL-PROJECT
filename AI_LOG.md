@@ -16,8 +16,8 @@ This document records all meaningful AI assistance used during development of ou
 | 4 | 2026-12-17 | Arlem Ace Tinambacan | `activity-3` | Antigravity (Gemini) | Refactored frontend into strict MVC (`model.js`, `controller.js`, base `View` + 5 publisher–subscriber views) |
 | 5 | 2026-12-17 | Arlem Ace Tinambacan | `activity-4` | Antigravity (Gemini) | Consolidation audit: removed dead storage code, purified `validation.js`, isolated `controller.js`, added delete confirm |
 | 6 | 2026-12-17 | Arlem Ace Tinambacan | `activity-5` | Antigravity (Gemini) | Built Express ES-module server, `/api/listings` CRUD router, middleware stack, `fetch` integration, and `requests.http` |
-| 7 | YYYY-MM-DD | *(Member)* | `activity-6` | *(Tool)* | *(Brief topic)* |
-| 8 | YYYY-MM-DD | *(Member)* | Polish & Docs | *(Tool)* | *(Accessibility/QA/Documentation review)* |
+| 7 | 2026-12-17 | Arlem Ace Tinambacan | `activity-6` | Antigravity (Gemini) | Built MySQL schema (`users` + `listings` FK), `mysql2` repos, `npm run seed`, `bcrypt` + JWT auth, and `403` ownership checks |
+| 8 | 2026-12-17 | Arlem Ace Tinambacan | `activity-6` (Frontend Auth & QA) | Antigravity (Gemini) | Wired frontend login/register/logout session UI, Bearer token requests, `requests.http` auth suite, and `.env` safety verification |
 
 ---
 
@@ -210,3 +210,56 @@ This document records all meaningful AI assistance used during development of ou
 ### Verification & Understanding
 - Executed a live HTTP test suite against `server/app.js` verifying 15 cases across static serving (`200`), `GET` (`200`/`400`), `GET /:id` (`200`/`404`), `POST` (`201`/`400`), malformed JSON (`400`), `PUT` (`200`/`404`), `PATCH` (`200`), `DELETE` (`204`/`404`), and unmatched routes (`404`).
 - Confirmed understanding of why middleware order matters: `requestLogger` must run first to log everything, `express.json()` before routers to populate `req.body`, `notFoundHandler` after all routes, and the 4-argument `errorHandler` last.
+
+---
+
+## Entry 7 — Activity 6 (Backend): MySQL Relational Schema, Seed Script, `bcrypt` & JWT Ownership Protection
+
+- **Date:** 2026-12-17
+- **Team Member:** Arlem Ace Tinambacan (`@arlemacetinambacan-student`)
+- **Activity / Tag:** `activity-6`
+- **AI Tool Used:** Antigravity (Gemini)
+- **Files Affected:** `package.json`, `.env.example`, `server/db/schema.sql`, `server/db/connection.js`, `server/db/seed.js`, `server/db/usersRepo.js`, `server/db/listingsRepo.js`, `server/middleware/auth.js`, `server/routes/auth.routes.js`, `server/routes/listings.routes.js`, `server/app.js`, `server/server.js`
+
+### Prompt / Goal
+> Implemented Activity 6 (Database and Basic Auth) using MySQL (`mysql2/promise`), `bcrypt`, `jsonwebtoken`, and `dotenv`: created two related tables (`users` and `listings` with `owner_id` foreign key), a reproducible `npm run seed` script, `/api/auth` register/login/me routes, JWT `requireAuth` middleware, and `403 Forbidden` ownership enforcement on listing edits and deletes.
+
+### What the AI Provided
+- Designed `server/db/schema.sql` with `users` (`id`, `full_name`, `email UNIQUE`, `department`, `role`, `password_hash`) and `listings` (`owner_id` referencing `users(id)` with `ON DELETE CASCADE`).
+- Built `server/db/seed.js` (`npm run seed`) that creates the database if needed, applies `schema.sql`, hashes 3 sample accounts with `bcrypt` (10 salt rounds), and seeds 6 listings distributed across two student owners so `403` ownership rules can be tested immediately.
+- Added `server/middleware/auth.js` (`signAuthToken`, `requireAuth`) and `assertOwnership()` in `server/routes/listings.routes.js`, plus search & pagination (`?page=1&limit=6`) on `GET /api/listings`.
+
+### What We Accepted, Modified, or Rejected
+- **Accepted:** Renaming the SQL column from `condition` to `item_condition` in `schema.sql` because `CONDITION` is a reserved keyword in MySQL, while mapping it cleanly back to `condition` in `listingsRepo.js`.
+- **Accepted:** Keeping `.env` strictly gitignored and committing only `.env.example` with placeholder credentials.
+- **Noted (Real Local Environment Finding):** Running `npm.cmd run seed` revealed that the local MySQL instance on port 3306 requires a root password (`Access denied for user 'root'@'localhost' (using password: NO)`), confirming each developer must configure their own local password in `.env`.
+
+### Verification & Understanding
+- Verified `bcrypt` hashing/comparison, `parseDatabaseUrl()`, `signAuthToken()`, `requireAuth` (`401` on missing/invalid JWT), and server-side validation (`400`) live against `server/app.js`.
+- Verified `git check-ignore -v .env` confirms `.env` is ignored and never committed.
+
+---
+
+## Entry 8 — Activity 6 (Frontend & QA): Session UI, Bearer Token Integration & `requests.http` Auth Suite
+
+- **Date:** 2026-12-17
+- **Team Member:** Arlem Ace Tinambacan (`@arlemacetinambacan-student`)
+- **Activity / Tag:** `activity-6`
+- **AI Tool Used:** Antigravity (Gemini)
+- **Files Affected:** `public/auth.html`, `public/css/components.css`, `public/js/model.js`, `public/js/controller.js`, `public/js/views/View.js`, `public/js/views/AuthView.js`, `public/js/views/DetailView.js`, `requests.http`, `README.md`
+
+### Prompt / Goal
+> Connected the MVC frontend to the Activity 6 JWT authentication endpoints, added an active-session panel with Log Out and header account status across all pages, preserved item details when displaying `401`/`403` action errors, and expanded `requests.http` to test register, duplicate email (`409`), login, wrong password (`401`), unauthorized post (`401`), and cross-user edit/delete (`403`).
+
+### What the AI Provided
+- Updated `public/js/model.js` to persist JWT/user session state, attach `Authorization: Bearer <token>` on API calls, and expose `loginUser`, `registerUser`, `logoutUser`, and `getCurrentUser`.
+- Added `#session-panel` to `public/auth.html`, `AuthView.renderSession()` / `addHandlerLogout()`, `View.renderAuthNav()`, and `DetailView.renderActionError()` for targeted inline `401`/`403` messages.
+- Expanded `requests.http` to 19 requests testing every auth and ownership status code (`200`, `201`, `204`, `400`, `401`, `403`, `404`, `409`).
+
+### What We Accepted, Modified, or Rejected
+- **Modified:** Replaced full-panel `detailView.renderError()` on delete failures with a targeted `detailView.renderActionError()` slot so a `403 Forbidden` message appears directly under the Delete button without erasing the listing details from view.
+- **Accepted:** Removing the temporary Activity 5 JSON file store (`server/data/`) once MySQL repositories took over so no stale data path remains in the repo.
+
+### Verification & Understanding
+- Ran `node --check` across every `.js` file in `server/` and `public/js/` with zero errors.
+- Traced the complete authentication and authorization flow from clicking **Log In** on `auth.html` → `POST /api/auth/login` → `bcrypt.compare()` → JWT issued → stored in `model.js` → sent as `Authorization: Bearer <token>` → verified by `requireAuth` → ownership checked (`listing.ownerId !== req.user.id`) returning `403 Forbidden` for other users' listings.

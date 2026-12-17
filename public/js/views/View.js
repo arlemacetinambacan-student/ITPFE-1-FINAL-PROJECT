@@ -31,6 +31,15 @@ export default class View {
   }
 
   /**
+   * Updates the header auth navigation link to show the signed-in user's name.
+   */
+  static renderAuthNav(user) {
+    const authLink = document.querySelector('.nav-list a[href="./auth.html"]');
+    if (!authLink) return;
+    authLink.textContent = user ? `Account (${user.fullName})` : "Log In / Register";
+  }
+
+  /**
    * Renders data into _parentElement, or delegates to renderError() if empty.
    */
   render(data) {

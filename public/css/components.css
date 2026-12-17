@@ -669,6 +669,22 @@
     align-items: start;
   }
 
+  .session-panel {
+    margin-block-end: var(--space-6);
+    border-inline-start: 4px solid var(--color-primary);
+  }
+
+  .detail-action-error {
+    margin-block-start: var(--space-3);
+    color: var(--color-error-text);
+    font-weight: 600;
+    font-size: var(--text-sm);
+  }
+
+  .detail-action-error:empty {
+    display: none;
+  }
+
   /* Alert Banner */
   .alert {
     padding: var(--space-4);

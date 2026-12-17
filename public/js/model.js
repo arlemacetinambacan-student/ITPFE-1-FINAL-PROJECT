@@ -1,6 +1,6 @@
 /**
- * MVC Model (Activity 5 — connected to Express REST API via fetch).
- * Holds application state and performs async CRUD calls to /api/listings.
+ * MVC Model (Activity 6 — connected to MySQL-backed Express API + JWT Auth).
+ * Holds application state and performs async fetch calls to /api/auth and /api/listings.
  * Contains ZERO DOM code.
  */
 
@@ -13,7 +13,9 @@ import {
   validateListingPayload,
 } from "./logic.js";
 
-const API_BASE = "/api/listings";
+const API_LISTINGS = "/api/listings";
+const API_AUTH = "/api/auth";
+const AUTH_STORAGE_KEY = "campusmart_auth_v1";
 const REQUEST_TIMEOUT_MS = 8_000;
 
 export const state = {
@@ -31,16 +33,63 @@ export const state = {
     groupSize: 1,
     includeDropoff: false,
   },
+  auth: {
+    token: null,
+    user: null,
+  },
+};
+
+const loadStoredAuth = () => {
+  if (typeof localStorage === "undefined") return;
+  try {
+    const raw = localStorage.getItem(AUTH_STORAGE_KEY);
+    if (!raw) return;
+    const parsed = JSON.parse(raw);
+    if (parsed?.token && parsed?.user) {
+      state.auth = { token: parsed.token, user: parsed.user };
+    }
+  } catch {
+    // Ignore malformed storage values
+  }
+};
+
+const saveStoredAuth = () => {
+  if (typeof localStorage === "undefined") return;
+  try {
+    if (state.auth.token && state.auth.user) {
+      localStorage.setItem(AUTH_STORAGE_KEY, JSON.stringify(state.auth));
+    } else {
+      localStorage.removeItem(AUTH_STORAGE_KEY);
+    }
+  } catch {
+    // Ignore storage quota issues
+  }
+};
+
+loadStoredAuth();
+
+export const getCurrentUser = () =>
+  state.auth.user ? structuredClone(state.auth.user) : null;
+
+export const logoutUser = () => {
+  state.auth = { token: null, user: null };
+  saveStoredAuth();
 };
 
 const apiRequest = async (url, options = {}) => {
+  const headers = {
+    "Content-Type": "application/json",
+    ...(options.headers ?? {}),
+  };
+
+  if (state.auth.token) {
+    headers.Authorization = `Bearer ${state.auth.token}`;
+  }
+
   try {
     const response = await fetch(url, {
       ...options,
-      headers: {
-        "Content-Type": "application/json",
-        ...(options.headers ?? {}),
-      },
+      headers,
       signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
     });
 
@@ -50,7 +99,9 @@ const apiRequest = async (url, options = {}) => {
 
     const payload = await response.json().catch(() => ({}));
     if (!response.ok) {
-      throw new Error(payload.error || `Request failed with HTTP ${response.status}.`);
+      const error = new Error(payload.error || `Request failed with HTTP ${response.status}.`);
+      error.status = response.status;
+      throw error;
     }
 
     return payload;
@@ -60,6 +111,28 @@ const apiRequest = async (url, options = {}) => {
     }
     throw err;
   }
+};
+
+export const loginUser = async ({ email, password }) => {
+  const result = await apiRequest(`${API_AUTH}/login`, {
+    method: "POST",
+    body: JSON.stringify({ email, password }),
+  });
+
+  state.auth = { token: result.token, user: result.user };
+  saveStoredAuth();
+  return getCurrentUser();
+};
+
+export const registerUser = async ({ fullName, email, password, department }) => {
+  const result = await apiRequest(`${API_AUTH}/register`, {
+    method: "POST",
+    body: JSON.stringify({ fullName, email, password, department }),
+  });
+
+  state.auth = { token: result.token, user: result.user };
+  saveStoredAuth();
+  return getCurrentUser();
 };
 
 export const formatListingForView = (listing) => {
@@ -108,7 +181,7 @@ export const applyFilters = () => {
 };
 
 export const loadListings = async () => {
-  const result = await apiRequest(API_BASE, { method: "GET" });
+  const result = await apiRequest(API_LISTINGS, { method: "GET" });
   state.listings = Array.isArray(result?.data) ? result.data : [];
   applyFilters();
   return getFilteredListings();
@@ -118,7 +191,9 @@ export const loadListingById = async (id) => {
   let listing = null;
 
   if (id) {
-    const result = await apiRequest(`${API_BASE}/${encodeURIComponent(id)}`, { method: "GET" });
+    const result = await apiRequest(`${API_LISTINGS}/${encodeURIComponent(id)}`, {
+      method: "GET",
+    });
     listing = result?.data ?? null;
   } else {
     const all = await loadListings();
@@ -195,7 +270,7 @@ export const saveListing = async (rawPayload, editId = null) => {
   const normalized = validateListingPayload(rawPayload);
 
   const isEdit = Boolean(editId);
-  const endpoint = isEdit ? `${API_BASE}/${encodeURIComponent(editId)}` : API_BASE;
+  const endpoint = isEdit ? `${API_LISTINGS}/${encodeURIComponent(editId)}` : API_LISTINGS;
   const method = isEdit ? "PUT" : "POST";
 
   const result = await apiRequest(endpoint, {
@@ -216,7 +291,7 @@ export const saveListing = async (rawPayload, editId = null) => {
 };
 
 export const deleteListing = async (id) => {
-  await apiRequest(`${API_BASE}/${encodeURIComponent(id)}`, { method: "DELETE" });
+  await apiRequest(`${API_LISTINGS}/${encodeURIComponent(id)}`, { method: "DELETE" });
   state.listings = state.listings.filter((item) => item.id !== id);
   if (state.selectedId === id) {
     state.selectedId = null;
