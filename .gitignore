@@ -28,3 +28,7 @@ __pycache__/
 
 # Draft exports (keep final documentation PDF tracked only if required)
 *.tmp
+
+# Runtime student-uploaded listing photos
+public/assets/uploads/*
+!public/assets/uploads/.gitkeep

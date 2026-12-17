@@ -162,29 +162,51 @@
           </div>
         </div>
 
-        <div class="image-preview-row">
+        <div class="image-upload-field">
           <div class="field">
-            <label for="item-image">Listing image preview</label>
-            <select id="item-image" name="image">
-              <option value="./assets/images/item-textbook.webp">Textbooks photo</option>
-              <option value="./assets/images/item-binder.webp">Math reviewer binder photo</option>
-              <option value="./assets/images/item-calculator.webp">Scientific calculator photo</option>
-              <option value="./assets/images/item-keyboard.webp">Mechanical keyboard photo</option>
-              <option value="./assets/images/item-mouse.webp">Wireless mouse photo</option>
-              <option value="./assets/images/item-uniform.webp">University PE uniform photo</option>
-              <option value="./assets/images/item-lamp.webp">Rechargeable desk lamp photo</option>
-              <option value="./assets/images/item-kettle.webp">Electric kettle photo</option>
-              <option value="./assets/images/item-drawing-kit.webp">Drawing board &amp; T-square photo</option>
-            </select>
+            <span class="field-label-text">Item photo</span>
+            <p id="image-hint" class="hint">Upload a clear photo of the item you want to sell (JPG, PNG, or WebP, max 4 MB).</p>
+
+            <label id="upload-dropzone" class="upload-dropzone" for="item-image-file">
+              <input
+                type="file"
+                id="item-image-file"
+                name="imageFile"
+                class="visually-hidden"
+                accept="image/jpeg,image/png,image/webp"
+                aria-describedby="image-hint image-error"
+              >
+              <span class="upload-icon-badge" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                  <polyline points="17 8 12 3 7 8" />
+                  <line x1="12" y1="3" x2="12" y2="15" />
+                </svg>
+              </span>
+              <span class="upload-title">Click to upload or drag &amp; drop a photo</span>
+              <span class="upload-meta">JPG, PNG, or WebP &middot; Up to 4 MB</span>
+            </label>
+
+            <p id="image-error" class="field-error" role="alert"></p>
           </div>
-          <img
-            id="image-preview"
-            class="image-preview-thumb"
-            src="./assets/images/item-textbook.webp"
-            alt="Selected listing preview"
-            width="640"
-            height="420"
-          >
+
+          <figure id="image-preview-wrap" class="image-preview-card" hidden>
+            <img
+              id="image-preview"
+              class="image-preview-thumb"
+              alt="Uploaded item photo preview"
+              width="640"
+              height="420"
+            >
+            <div class="image-preview-info">
+              <p id="image-file-name" class="image-file-name">Selected photo</p>
+              <p id="image-file-meta" class="muted">Ready to upload</p>
+              <div class="image-preview-actions">
+                <label for="item-image-file" class="btn btn-secondary btn-sm">Change photo</label>
+                <button type="button" id="clear-image-btn" class="btn btn-danger btn-sm">Remove</button>
+              </div>
+            </div>
+          </figure>
         </div>
 
         <div class="field">

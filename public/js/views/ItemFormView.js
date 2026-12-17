@@ -47,17 +47,106 @@ class ItemFormView extends View {
       ? [...this._form.querySelectorAll('input[name="condition"]')]
       : [];
     this._conditionError = document.getElementById("condition-error");
-    this._imageSelect = document.getElementById("item-image");
+    this._uploadDropzone = document.getElementById("upload-dropzone");
+    this._imageFileInput = document.getElementById("item-image-file");
+    this._imageError = document.getElementById("image-error");
+    this._imagePreviewWrap = document.getElementById("image-preview-wrap");
     this._imagePreview = document.getElementById("image-preview");
+    this._imageFileName = document.getElementById("image-file-name");
+    this._imageFileMeta = document.getElementById("image-file-meta");
+    this._clearImageBtn = document.getElementById("clear-image-btn");
+    this._pendingImageDataUrl = null;
+    this._existingImageUrl = null;
 
     this._bindInlineValidation();
-    this._bindImagePreview();
+    this._bindImageUpload();
   }
 
-  _bindImagePreview() {
-    if (!this._imageSelect || !this._imagePreview) return;
-    this._imageSelect.addEventListener("change", () => {
-      this._imagePreview.src = this._imageSelect.value;
+  _handleSelectedFile(file) {
+    const ALLOWED_TYPES = ["image/jpeg", "image/png", "image/webp"];
+    const MAX_BYTES = 4 * 1024 * 1024;
+
+    if (!file) {
+      this._pendingImageDataUrl = null;
+      this._clearFieldError(this._imageFileInput, this._imageError);
+      if (!this._existingImageUrl && this._imagePreviewWrap) {
+        this._imagePreviewWrap.hidden = true;
+      }
+      return;
+    }
+
+    if (!ALLOWED_TYPES.includes(file.type)) {
+      this._pendingImageDataUrl = null;
+      if (this._imageFileInput) this._imageFileInput.value = "";
+      this._setFieldError(
+        this._imageFileInput,
+        this._imageError,
+        "Only JPG, PNG, or WebP images are supported.",
+      );
+      return;
+    }
+
+    if (file.size > MAX_BYTES) {
+      this._pendingImageDataUrl = null;
+      if (this._imageFileInput) this._imageFileInput.value = "";
+      this._setFieldError(
+        this._imageFileInput,
+        this._imageError,
+        "Photo must be 4 MB or smaller.",
+      );
+      return;
+    }
+
+    this._clearFieldError(this._imageFileInput, this._imageError);
+    const sizeKb = Math.max(1, Math.round(file.size / 1024));
+    const reader = new FileReader();
+    reader.addEventListener("load", () => {
+      this._pendingImageDataUrl = String(reader.result ?? "");
+      if (this._imagePreview && this._imagePreviewWrap) {
+        this._imagePreview.src = this._pendingImageDataUrl;
+        if (this._imageFileName) this._imageFileName.textContent = file.name;
+        if (this._imageFileMeta) this._imageFileMeta.textContent = `${sizeKb} KB · Ready to upload`;
+        this._imagePreviewWrap.hidden = false;
+      }
+    });
+    reader.readAsDataURL(file);
+  }
+
+  _bindImageUpload() {
+    if (!this._imageFileInput) return;
+
+    this._imageFileInput.addEventListener("change", () => {
+      this._handleSelectedFile(this._imageFileInput.files?.[0] ?? null);
+    });
+
+    if (this._uploadDropzone) {
+      ["dragenter", "dragover"].forEach((evt) => {
+        this._uploadDropzone.addEventListener(evt, (event) => {
+          event.preventDefault();
+          this._uploadDropzone.dataset.dragging = "true";
+        });
+      });
+
+      ["dragleave", "drop"].forEach((evt) => {
+        this._uploadDropzone.addEventListener(evt, (event) => {
+          event.preventDefault();
+          delete this._uploadDropzone.dataset.dragging;
+        });
+      });
+
+      this._uploadDropzone.addEventListener("drop", (event) => {
+        const droppedFile = event.dataTransfer?.files?.[0] ?? null;
+        if (droppedFile) this._handleSelectedFile(droppedFile);
+      });
+    }
+
+    this._clearImageBtn?.addEventListener("click", () => {
+      this._pendingImageDataUrl = null;
+      this._existingImageUrl = null;
+      if (this._imageFileInput) this._imageFileInput.value = "";
+      if (this._imagePreviewWrap) this._imagePreviewWrap.hidden = true;
+      if (this._imagePreview) this._imagePreview.removeAttribute("src");
+      this._clearFieldError(this._imageFileInput, this._imageError);
     });
   }
 
@@ -133,9 +222,12 @@ class ItemFormView extends View {
     this._fieldMap.pickupLocation.control.value = listing.pickupLocation;
     this._fieldMap.pickupDate.control.value = listing.pickupDate;
     this._fieldMap.description.control.value = listing.description;
-    if (this._imageSelect) {
-      this._imageSelect.value = listing.image;
-      if (this._imagePreview) this._imagePreview.src = listing.image;
+    if (listing.image && this._imagePreview && this._imagePreviewWrap) {
+      this._existingImageUrl = listing.image;
+      this._imagePreview.src = listing.image;
+      if (this._imageFileName) this._imageFileName.textContent = "Current listing photo";
+      if (this._imageFileMeta) this._imageFileMeta.textContent = "Upload a new photo to replace it";
+      this._imagePreviewWrap.hidden = false;
     }
 
     const matchingRadio = this._conditionRadios.find((r) => r.value === listing.condition);
@@ -169,6 +261,10 @@ class ItemFormView extends View {
 
   resetForm() {
     this._form?.reset();
+    this._pendingImageDataUrl = null;
+    this._existingImageUrl = null;
+    if (this._imagePreviewWrap) this._imagePreviewWrap.hidden = true;
+    if (this._imagePreview) this._imagePreview.removeAttribute("src");
   }
 
   /**
@@ -205,7 +301,8 @@ class ItemFormView extends View {
         condition: this._getSelectedCondition(),
         pickupLocation: this._fieldMap.pickupLocation.control.value,
         pickupDate: this._fieldMap.pickupDate.control.value,
-        image: this._imageSelect?.value ?? "./assets/images/item-textbook.webp",
+        image: this._existingImageUrl ?? "./assets/images/item-textbook.webp",
+        imageDataUrl: this._pendingImageDataUrl,
         description: this._fieldMap.description.control.value,
       });
     });

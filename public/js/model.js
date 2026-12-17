@@ -296,7 +296,22 @@ export const computeSelectedDealBreakdown = () => {
 };
 
 export const saveListing = async (rawPayload, editId = null) => {
-  const normalized = validateListingPayload(rawPayload);
+  let imageUrl = rawPayload.image;
+
+  if (rawPayload.imageDataUrl) {
+    const uploaded = await apiRequest("/api/uploads", {
+      method: "POST",
+      body: JSON.stringify({ dataUrl: rawPayload.imageDataUrl }),
+    });
+    if (uploaded?.url) {
+      imageUrl = uploaded.url;
+    }
+  }
+
+  const normalized = validateListingPayload({
+    ...rawPayload,
+    image: imageUrl,
+  });
 
   const isEdit = Boolean(editId);
   const endpoint = isEdit ? `${API_LISTINGS}/${encodeURIComponent(editId)}` : API_LISTINGS;

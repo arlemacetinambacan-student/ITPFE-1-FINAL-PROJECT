@@ -18,6 +18,7 @@ import { requestLogger } from "./middleware/logger.js";
 import { notFoundHandler } from "./middleware/notFound.js";
 import authRouter from "./routes/auth.routes.js";
 import listingsRouter from "./routes/listings.routes.js";
+import uploadsRouter from "./routes/uploads.routes.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const publicDir = path.join(__dirname, "..", "public");
@@ -27,14 +28,15 @@ const app = express();
 // 1. Request logger
 app.use(requestLogger);
 
-// 2. JSON body parser
-app.use(express.json());
+// 2. JSON body parser (6mb limit supports validated 4 MB base64 image uploads)
+app.use(express.json({ limit: "6mb" }));
 
 // 3. Static frontend assets (serves only public/, never server code or .env)
 app.use(express.static(publicDir));
 
 // 4. REST API routers
 app.use("/api/auth", authRouter);
+app.use("/api/uploads", uploadsRouter);
 app.use("/api/listings", listingsRouter);
 
 // 5. 404 handler for unmatched routes
