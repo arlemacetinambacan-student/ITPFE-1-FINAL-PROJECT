@@ -13,7 +13,7 @@ This document records all meaningful AI assistance used during development of ou
 | 1 | 2026-12-17 | Arlem Ace Tinambacan | Project Setup | Antigravity (Gemini) | Git workflow, repo structure, `AI_LOG.md`, and vanilla HTML/CSS/JS starter architecture |
 | 2 | 2026-12-17 | Arlem Ace Tinambacan | `activity-1` | Antigravity (Gemini) | Built 4 semantic HTML5 pages, WebP images, captioned MP4 video, responsive CSS, and ES6+ form prevalidation |
 | 3 | 2026-12-17 | Arlem Ace Tinambacan | `activity-2` | Antigravity (Gemini) | Pure business-rules module (`logic.js`), `try/catch` UI calculator, `Intl.NumberFormat` PHP & `Intl.DateTimeFormat` |
-| 4 | YYYY-MM-DD | *(Member)* | `activity-3` | *(Tool)* | *(Brief topic)* |
+| 4 | 2026-12-17 | Arlem Ace Tinambacan | `activity-3` | Antigravity (Gemini) | Refactored frontend into strict MVC (`model.js`, `controller.js`, base `View` + 5 publisher–subscriber views) |
 | 5 | YYYY-MM-DD | *(Member)* | `activity-4` | *(Tool)* | *(Brief topic)* |
 | 6 | YYYY-MM-DD | *(Member)* | `activity-5` | *(Tool)* | *(Brief topic)* |
 | 7 | YYYY-MM-DD | *(Member)* | `activity-6` | *(Tool)* | *(Brief topic)* |
@@ -127,3 +127,30 @@ This document records all meaningful AI assistance used during development of ou
 ### Verification & Understanding
 - Executed `public/js/logic.js` directly in Node.js (`node --input-type=module`) with zero browser DOM globals to prove complete DOM independence and assert both valid outputs and thrown errors.
 - Confirmed understanding of why client-side validation improves UX only and why the Express server in Activities 5–6 must re-validate every payload for security.
+
+---
+
+## Entry 4 — Activity 3: MVC Refactor (`model.js`, `controller.js`, Base `View` & Publisher–Subscriber Views)
+
+- **Date:** 2026-12-17
+- **Team Member:** Arlem Ace Tinambacan (`@arlemacetinambacan-student`)
+- **Activity / Tag:** `activity-3`
+- **AI Tool Used:** Antigravity (Gemini)
+- **Files Affected:** `public/js/model.js`, `public/js/controller.js`, `public/js/views/View.js`, `public/js/views/ListingGridView.js`, `public/js/views/FilterView.js`, `public/js/views/DetailView.js`, `public/js/views/ItemFormView.js`, `public/js/views/AuthView.js`, `public/index.html`, `public/detail.html`, `public/item-form.html`, `public/auth.html`, `public/css/components.css`
+
+### Prompt / Goal
+> Refactored the DOrSU CampusMart frontend into strict MVC architecture for Activity 3: centralized state in `model.js`, connected layers through `controller.js`, created a base `View` class (`render`, `renderError`, `renderSpinner`) extended by all 5 views, wired publisher–subscriber `addHandler…` methods, and ensured targeted DOM updates preserve form input state.
+
+### What the AI Provided
+- Built `public/js/model.js` to own `state` (`listings`, `filtered`, `filters`, `selectedId`, `calculator`) and formatted view models with zero DOM calls.
+- Created `public/js/views/View.js` and 5 singleton subclasses (`ListingGridView`, `FilterView`, `DetailView`, `ItemFormView`, `AuthView`), overriding `renderError()` and `renderSpinner()` where semantic container elements differ (`<li>` inside `<ol>`).
+- Replaced the 4 standalone page scripts with `public/js/controller.js` routed via `<body data-page="...">`.
+
+### What We Accepted, Modified, or Rejected
+- **Accepted:** Exporting `View` as a class (to `extends`) while exporting concrete views as singleton instances (`export default new DetailView()`) so event listeners are never duplicated.
+- **Accepted:** Using `detailView.updateBreakdown()` to replace only `.calc-breakdown` on input events so typing in Quantity/Discount/Group Size never loses cursor focus.
+- **Noted for Activity 4 Review:** Observed leftover storage helpers in `data.js` and mixed DOM/pure functions in `validation.js` to clean up during Activity 4's consolidation audit.
+
+### Verification & Understanding
+- Verified `model.js` in Node.js (CRUD, filtering, calculator math, and error throwing) without any browser globals.
+- Ran static checks confirming zero DOM calls in `logic.js`/`model.js`, zero `model.js` imports inside `views/`, and zero `querySelector`/`addEventListener` calls in `controller.js`.

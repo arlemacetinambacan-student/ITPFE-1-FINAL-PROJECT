@@ -34,13 +34,18 @@
 │   │   ├── base.css        # Element defaults, accessibility, and form styles
 │   │   └── components.css  # Responsive layout & component styles
 │   ├── js/
-│   │   ├── data.js         # Seed listings & localStorage helpers
+│   │   ├── data.js         # Seed campus listings
 │   │   ├── logic.js        # Pure business rules (no DOM), Intl PHP & date formatters
-│   │   ├── validation.js   # ES6+ form prevalidation rules & inline error helpers
-│   │   ├── list.js         # Catalog rendering & filtering
-│   │   ├── detail.js       # Detail page loader via URLSearchParams
-│   │   ├── itemForm.js     # Create/Edit form wiring & prevalidation
-│   │   └── auth.js         # Login/Register form wiring & password reveal toggle
+│   │   ├── validation.js   # Form prevalidation rules & inline error helpers
+│   │   ├── model.js        # Centralized MVC application state (no DOM)
+│   │   ├── controller.js   # Pure MVC controller connecting model and views
+│   │   └── views/
+│   │       ├── View.js            # Base class (render, renderError, renderSpinner)
+│   │       ├── ListingGridView.js # Catalog card grid (extends View)
+│   │       ├── FilterView.js      # Search/filter bar & count (extends View)
+│   │       ├── DetailView.js      # Item detail & targeted breakdown updates (extends View)
+│   │       ├── ItemFormView.js    # Create/Edit listing form (extends View)
+│   │       └── AuthView.js        # Login/Register forms (extends View)
 │   └── assets/
 │       ├── images/         # Lightweight WebP hero, poster & product images
 │       └── media/          # Captioned MP4 safety guide + WebVTT track
@@ -103,7 +108,7 @@ git push origin main --tags
 
 - [x] `activity-1` — Web Essentials and Modern JavaScript (4 semantic HTML5 pages, responsive CSS, WebP images & captioned MP4 video, ES6+ modules, inline form prevalidation)
 - [x] `activity-2` — Client-side Application Logic (pure business rules module `logic.js`, throwing validation + `try/catch` UI handling, `Intl.NumberFormat` PHP & `Intl.DateTimeFormat`)
-- [ ] `activity-3` — Web Application Design with MVC (`model.js`, `controller.js`, base `View` class, publisher–subscriber views, targeted DOM updates)
+- [x] `activity-3` — Web Application Design with MVC (`model.js`, `controller.js`, base `View` class with `render`/`renderError`/`renderSpinner`, 5 publisher–subscriber views, targeted DOM updates)
 - [ ] `activity-4` — Consolidation and Review (architecture audit & before/after fixes)
 - [ ] `activity-5` — Node.js and Express (`express.static`, `/api` Router CRUD, middleware stack, `fetch`, `requests.http`)
 - [ ] `activity-6` — Database and Basic Auth (MySQL persistence, seed script, `bcrypt`, JWT auth, 403 ownership checks, `.env` & `.env.example`)

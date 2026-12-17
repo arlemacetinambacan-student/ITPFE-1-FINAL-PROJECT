@@ -140,6 +140,61 @@
     color: var(--color-primary-hover);
   }
 
+  .btn-danger {
+    background-color: var(--color-error-bg);
+    border-color: var(--color-error-border);
+    color: var(--color-error-text);
+  }
+
+  .btn-danger:hover:not(:disabled) {
+    background-color: var(--color-error-border);
+    border-color: var(--color-error-border);
+    color: #ffffff;
+  }
+
+  /* Base View Spinner & Error States (Activity 3) */
+  .spinner-wrap {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-3);
+    padding: var(--space-6);
+    color: var(--color-text-muted);
+    font-weight: 600;
+  }
+
+  .spinner {
+    display: inline-block;
+    inline-size: 1.25rem;
+    block-size: 1.25rem;
+    margin-inline-end: var(--space-2);
+    border: 2.5px solid var(--color-border);
+    border-block-start-color: var(--color-primary);
+    border-radius: 50%;
+    vertical-align: middle;
+    animation: campus-spin 0.75s linear infinite;
+  }
+
+  .view-error {
+    padding: var(--space-4);
+    border-radius: var(--radius-md);
+    border: 1.5px solid var(--color-error-border);
+    background-color: var(--color-error-bg);
+    color: var(--color-error-text);
+    font-weight: 600;
+  }
+
+  @keyframes campus-spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .spinner {
+      animation: none;
+    }
+  }
+
   .text-btn {
     padding-block: var(--space-1);
     padding-inline: var(--space-2);
