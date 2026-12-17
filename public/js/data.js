@@ -1,9 +1,7 @@
 /**
- * Sample student marketplace listings for DOrSU CampusMart (Activity 1).
- * Uses ES6+ exports and structuredClone() so callers never mutate seed data.
+ * Seed campus marketplace listings for DOrSU CampusMart.
+ * Single responsibility: provide read-only initial sample records for model.js.
  */
-
-const STORAGE_KEY = "campusmart_listings_v1";
 
 export const SEED_LISTINGS = [
   {
@@ -103,45 +101,3 @@ export const SEED_LISTINGS = [
       "Includes A3 drafting board, 24-inch T-square, 30/60 and 45-degree triangles, and zippered canvas carry bag. Light surface scuffs only.",
   },
 ];
-
-export const loadListings = () => {
-  try {
-    const saved = localStorage.getItem(STORAGE_KEY);
-    if (!saved) {
-      return structuredClone(SEED_LISTINGS);
-    }
-    const parsed = JSON.parse(saved);
-    return Array.isArray(parsed) && parsed.length > 0
-      ? parsed
-      : structuredClone(SEED_LISTINGS);
-  } catch {
-    return structuredClone(SEED_LISTINGS);
-  }
-};
-
-export const findListingById = (id) =>
-  loadListings().find((item) => item.id === id) ?? null;
-
-export const saveListing = (listingData) => {
-  const listings = loadListings();
-  const existingIndex = listings.findIndex((item) => item.id === listingData.id);
-
-  if (existingIndex >= 0) {
-    const updated = { ...listings[existingIndex], ...listingData };
-    const nextListings = listings.with(existingIndex, updated);
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(nextListings));
-    return updated;
-  }
-
-  const newListing = {
-    ...listingData,
-    id: `cm-${Date.now().toString().slice(-4)}`,
-    postedDate: new Date().toISOString().slice(0, 10),
-    sellerName: "Student Seller",
-    sellerDepartment: "DOrSU Student",
-    imageAlt: `${listingData.title} listing preview`,
-  };
-  const nextListings = [newListing, ...listings];
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(nextListings));
-  return newListing;
-};
