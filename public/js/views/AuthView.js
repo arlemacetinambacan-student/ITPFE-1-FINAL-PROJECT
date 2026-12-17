@@ -5,12 +5,7 @@
  */
 
 import View from "./View.js";
-import {
-  clearFieldError,
-  setFieldError,
-  validateLoginField,
-  validateRegisterField,
-} from "../validation.js";
+import { validateLoginField, validateRegisterField } from "../validation.js";
 
 class AuthView extends View {
   _parentElement = document.getElementById("auth-feedback");
@@ -81,12 +76,14 @@ class AuthView extends View {
         control.addEventListener("blur", () => {
           if (control.value !== "" || error?.textContent !== "") {
             const msg = validateLoginField(name, control.value);
-            msg ? setFieldError(control, error, msg) : clearFieldError(control, error);
+            msg
+              ? this._setFieldError(control, error, msg)
+              : this._clearFieldError(control, error);
           }
         });
         control.addEventListener("input", () => {
           if (error?.textContent !== "" && validateLoginField(name, control.value) === "") {
-            clearFieldError(control, error);
+            this._clearFieldError(control, error);
           }
         });
       });
@@ -98,7 +95,9 @@ class AuthView extends View {
         control.addEventListener("blur", () => {
           if (control.value !== "" || error?.textContent !== "") {
             const msg = validateRegisterField(name, control.value, this._getRegisterContext());
-            msg ? setFieldError(control, error, msg) : clearFieldError(control, error);
+            msg
+              ? this._setFieldError(control, error, msg)
+              : this._clearFieldError(control, error);
           }
         });
         control.addEventListener("input", () => {
@@ -106,7 +105,7 @@ class AuthView extends View {
             error?.textContent !== "" &&
             validateRegisterField(name, control.value, this._getRegisterContext()) === ""
           ) {
-            clearFieldError(control, error);
+            this._clearFieldError(control, error);
           }
         });
       });
@@ -140,10 +139,10 @@ class AuthView extends View {
       for (const [name, { control, error }] of Object.entries(this._loginFields)) {
         const msg = validateLoginField(name, control.value);
         if (msg) {
-          setFieldError(control, error, msg);
+          this._setFieldError(control, error, msg);
           if (!firstInvalid) firstInvalid = control;
         } else {
-          clearFieldError(control, error);
+          this._clearFieldError(control, error);
         }
       }
 
@@ -170,10 +169,10 @@ class AuthView extends View {
       for (const [name, { control, error }] of Object.entries(this._registerFields)) {
         const msg = validateRegisterField(name, control.value, this._getRegisterContext());
         if (msg) {
-          setFieldError(control, error, msg);
+          this._setFieldError(control, error, msg);
           if (!firstInvalid) firstInvalid = control;
         } else {
-          clearFieldError(control, error);
+          this._clearFieldError(control, error);
         }
       }
 

@@ -5,7 +5,7 @@
  */
 
 import View from "./View.js";
-import { clearFieldError, setFieldError, validateItemField } from "../validation.js";
+import { validateItemField } from "../validation.js";
 
 class ItemFormView extends View {
   _parentElement = document.getElementById("form-feedback");
@@ -62,10 +62,10 @@ class ItemFormView extends View {
 
     const message = validateItemField(fieldName, control.value);
     if (message) {
-      setFieldError(control, error, message);
+      this._setFieldError(control, error, message);
       return false;
     }
-    clearFieldError(control, error);
+    this._clearFieldError(control, error);
     return true;
   }
 
@@ -93,7 +93,7 @@ class ItemFormView extends View {
 
       control.addEventListener("input", () => {
         if (error?.textContent !== "" && validateItemField(name, control.value) === "") {
-          clearFieldError(control, error);
+          this._clearFieldError(control, error);
         }
       });
     });

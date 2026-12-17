@@ -1,5 +1,5 @@
 /**
- * Base MVC View class (Activity 3).
+ * Base MVC View class (Activities 3–4).
  * Exported as a class so every view subclass extends it.
  * Subclasses provide _parentElement, _errorMessage, and _generateContent().
  */
@@ -8,6 +8,27 @@ export default class View {
   _data;
   _parentElement = null;
   _errorMessage = "Something went wrong.";
+
+  /**
+   * Returns the active page identifier declared on <body data-page="..."> (View-layer DOM read).
+   */
+  static getActivePage() {
+    return document.body?.dataset.page ?? "";
+  }
+
+  /**
+   * Reads a URL query parameter from the browser location (View-layer browser helper).
+   */
+  static getQueryParam(key) {
+    return new URLSearchParams(window.location.search).get(key);
+  }
+
+  /**
+   * Navigates the browser to another page URL.
+   */
+  static navigateTo(url) {
+    window.location.assign(url);
+  }
 
   /**
    * Renders data into _parentElement, or delegates to renderError() if empty.
@@ -36,6 +57,27 @@ export default class View {
   _clear() {
     if (!this._parentElement) return;
     this._parentElement.replaceChildren();
+  }
+
+  /**
+   * Shared accessible form-field error helpers (moved out of pure validation.js in Activity 4).
+   */
+  _setFieldError(control, errorElement, message) {
+    if (errorElement) {
+      errorElement.textContent = message;
+    }
+    if (control) {
+      control.setAttribute("aria-invalid", "true");
+    }
+  }
+
+  _clearFieldError(control, errorElement) {
+    if (errorElement) {
+      errorElement.textContent = "";
+    }
+    if (control) {
+      control.removeAttribute("aria-invalid");
+    }
   }
 
   /**

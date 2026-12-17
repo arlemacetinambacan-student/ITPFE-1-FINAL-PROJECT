@@ -1,28 +1,12 @@
 /**
- * Client-side form prevalidation helpers (Activity 1).
- * Uses ES6+ arrow functions, destructuring, and template literals.
+ * Pure field-level form validation rules (consolidated in Activity 4).
+ * Contains ZERO DOM code and reuses price bounds from logic.js as a single source of truth.
  */
+
+import { MAX_LISTING_PRICE, MIN_LISTING_PRICE } from "./logic.js";
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const PASSWORD_PATTERN = /^(?=.*[A-Za-z])(?=.*\d).{8,}$/;
-
-export const setFieldError = (control, errorElement, message) => {
-  if (errorElement) {
-    errorElement.textContent = message;
-  }
-  if (control) {
-    control.setAttribute("aria-invalid", "true");
-  }
-};
-
-export const clearFieldError = (control, errorElement) => {
-  if (errorElement) {
-    errorElement.textContent = "";
-  }
-  if (control) {
-    control.removeAttribute("aria-invalid");
-  }
-};
 
 export const validateItemField = (name, value) => {
   const trimmed = String(value ?? "").trim();
@@ -40,8 +24,12 @@ export const validateItemField = (name, value) => {
     case "price": {
       if (trimmed === "") return "Enter a price in PHP.";
       const amount = Number(trimmed);
-      if (!Number.isInteger(amount) || amount < 20 || amount > 50000) {
-        return "Price must be a whole number between PHP 20 and PHP 50,000.";
+      if (
+        !Number.isInteger(amount) ||
+        amount < MIN_LISTING_PRICE ||
+        amount > MAX_LISTING_PRICE
+      ) {
+        return `Price must be a whole number between PHP ${MIN_LISTING_PRICE.toLocaleString("en-PH")} and PHP ${MAX_LISTING_PRICE.toLocaleString("en-PH")}.`;
       }
       return "";
     }
@@ -75,7 +63,9 @@ export const validateLoginField = (name, value) => {
 
   if (name === "email") {
     if (!trimmed) return "Enter your student email address.";
-    if (!EMAIL_PATTERN.test(trimmed)) return "Enter a valid email address (e.g. name@dorsu.edu.ph).";
+    if (!EMAIL_PATTERN.test(trimmed)) {
+      return "Enter a valid email address (e.g. name@dorsu.edu.ph).";
+    }
     return "";
   }
 
