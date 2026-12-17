@@ -228,23 +228,18 @@
     }
   }
 
-  /* Modern Glass Hero */
+  /* Open Expanded Hero (no white box or side image) */
   .hero {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
-    align-items: center;
-    gap: var(--space-8);
-    padding-block: var(--space-10) var(--space-6);
+    display: block;
+    padding-block: var(--space-12) var(--space-8);
   }
 
   .hero-copy {
-    padding: var(--space-6);
-    background-color: var(--color-surface);
-    backdrop-filter: var(--glass-blur);
-    -webkit-backdrop-filter: var(--glass-blur);
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-lg);
-    box-shadow: var(--glass-shadow);
+    max-inline-size: 56rem;
+    padding: 0;
+    background: transparent;
+    border: 0;
+    box-shadow: none;
   }
 
   .eyebrow {
@@ -270,6 +265,12 @@
     font-size: var(--text-lg);
   }
 
+  .hero-copy .lead {
+    max-inline-size: 66ch;
+    color: var(--color-text);
+    font-weight: 500;
+  }
+
   .hero-actions {
     display: flex;
     flex-wrap: wrap;
@@ -281,19 +282,23 @@
     list-style: none;
     display: flex;
     flex-wrap: wrap;
-    gap: var(--space-4);
+    gap: var(--space-3);
     margin-block-start: var(--space-6);
     padding-block-start: var(--space-4);
-    border-block-start: 1px solid var(--color-border);
+    border-block-start: 1px solid var(--color-border-subtle);
     font-size: var(--text-sm);
     font-weight: 600;
-    color: var(--color-text-muted);
+    color: var(--color-text);
   }
 
-  .hero-media img {
-    border-radius: var(--radius-lg);
-    box-shadow: var(--shadow-md);
-    border: 1px solid rgb(255 255 255 / 0.7);
+  .hero-highlights li {
+    padding-block: 0.3rem;
+    padding-inline: var(--space-3);
+    border-radius: var(--radius-pill);
+    background-color: var(--color-surface);
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
+    border: 1px solid var(--color-border);
   }
 
   /* Quick Category Pills */
