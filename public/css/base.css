@@ -64,20 +64,31 @@
 
 @layer base {
   body {
+    position: relative;
+    isolation: isolate;
     font-family: var(--font-sans);
     font-size: var(--text-base);
     line-height: 1.6;
     color: var(--color-text);
     background-color: var(--color-bg);
-    background-image: radial-gradient(
-      circle at 12% 0%,
-      rgb(16 185 129 / 0.08),
-      transparent 42%
-    );
     min-block-size: 100dvh;
     display: flex;
     flex-direction: column;
     -webkit-font-smoothing: antialiased;
+  }
+
+  /* Subtle DOrSU campus monument background layer (~25% visibility for clear readability) */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-image: url("../assets/images/campus-bg.webp");
+    background-size: cover;
+    background-position: center 22%;
+    background-repeat: no-repeat;
+    opacity: 0.25;
   }
 
   main {
