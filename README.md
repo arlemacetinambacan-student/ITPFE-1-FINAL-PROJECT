@@ -34,9 +34,9 @@
 │   │   ├── base.css        # Element defaults, accessibility, and form styles
 │   │   └── components.css  # Responsive layout & component styles
 │   ├── js/
-│   │   ├── data.js         # Seed campus listings
+│   │   ├── data.js         # Read-only seed campus listings (single responsibility)
 │   │   ├── logic.js        # Pure business rules (no DOM), Intl PHP & date formatters
-│   │   ├── validation.js   # Form prevalidation rules & inline error helpers
+│   │   ├── validation.js   # Pure field validation rules (no DOM; shares logic.js bounds)
 │   │   ├── model.js        # Centralized MVC application state (no DOM)
 │   │   ├── controller.js   # Pure MVC controller connecting model and views
 │   │   └── views/
@@ -109,7 +109,7 @@ git push origin main --tags
 - [x] `activity-1` — Web Essentials and Modern JavaScript (4 semantic HTML5 pages, responsive CSS, WebP images & captioned MP4 video, ES6+ modules, inline form prevalidation)
 - [x] `activity-2` — Client-side Application Logic (pure business rules module `logic.js`, throwing validation + `try/catch` UI handling, `Intl.NumberFormat` PHP & `Intl.DateTimeFormat`)
 - [x] `activity-3` — Web Application Design with MVC (`model.js`, `controller.js`, base `View` class with `render`/`renderError`/`renderSpinner`, 5 publisher–subscriber views, targeted DOM updates)
-- [ ] `activity-4` — Consolidation and Review (architecture audit & before/after fixes)
+- [x] `activity-4` — Consolidation and Review (audit & 4 before/after fixes: `438ef4c`, `c68df86`, `d7d9f46`, `74c3b7a`)
 - [ ] `activity-5` — Node.js and Express (`express.static`, `/api` Router CRUD, middleware stack, `fetch`, `requests.http`)
 - [ ] `activity-6` — Database and Basic Auth (MySQL persistence, seed script, `bcrypt`, JWT auth, 403 ownership checks, `.env` & `.env.example`)
 

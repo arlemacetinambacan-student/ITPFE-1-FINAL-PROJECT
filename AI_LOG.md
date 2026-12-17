@@ -14,7 +14,7 @@ This document records all meaningful AI assistance used during development of ou
 | 2 | 2026-12-17 | Arlem Ace Tinambacan | `activity-1` | Antigravity (Gemini) | Built 4 semantic HTML5 pages, WebP images, captioned MP4 video, responsive CSS, and ES6+ form prevalidation |
 | 3 | 2026-12-17 | Arlem Ace Tinambacan | `activity-2` | Antigravity (Gemini) | Pure business-rules module (`logic.js`), `try/catch` UI calculator, `Intl.NumberFormat` PHP & `Intl.DateTimeFormat` |
 | 4 | 2026-12-17 | Arlem Ace Tinambacan | `activity-3` | Antigravity (Gemini) | Refactored frontend into strict MVC (`model.js`, `controller.js`, base `View` + 5 publisher–subscriber views) |
-| 5 | YYYY-MM-DD | *(Member)* | `activity-4` | *(Tool)* | *(Brief topic)* |
+| 5 | 2026-12-17 | Arlem Ace Tinambacan | `activity-4` | Antigravity (Gemini) | Consolidation audit: removed dead storage code, purified `validation.js`, isolated `controller.js`, added delete confirm |
 | 6 | YYYY-MM-DD | *(Member)* | `activity-5` | *(Tool)* | *(Brief topic)* |
 | 7 | YYYY-MM-DD | *(Member)* | `activity-6` | *(Tool)* | *(Brief topic)* |
 | 8 | YYYY-MM-DD | *(Member)* | Polish & Docs | *(Tool)* | *(Accessibility/QA/Documentation review)* |
@@ -154,3 +154,31 @@ This document records all meaningful AI assistance used during development of ou
 ### Verification & Understanding
 - Verified `model.js` in Node.js (CRUD, filtering, calculator math, and error throwing) without any browser globals.
 - Ran static checks confirming zero DOM calls in `logic.js`/`model.js`, zero `model.js` imports inside `views/`, and zero `querySelector`/`addEventListener` calls in `controller.js`.
+
+---
+
+## Entry 5 — Activity 4: Consolidation Audit & Before/After Architecture Fixes
+
+- **Date:** 2026-12-17
+- **Team Member:** Arlem Ace Tinambacan (`@arlemacetinambacan-student`)
+- **Activity / Tag:** `activity-4`
+- **AI Tool Used:** Antigravity (Gemini)
+- **Files Affected:** `public/js/data.js`, `public/js/validation.js`, `public/js/model.js`, `public/js/controller.js`, `public/js/views/View.js`, `public/js/views/AuthView.js`, `public/js/views/ItemFormView.js`, `public/js/views/DetailView.js`
+
+### Prompt / Goal
+> Conducted an honest consolidation and code review audit for Activity 4 across all frontend modules to enforce single responsibility, zero DOM code in logic/validation/model, zero model calls in views, zero stray globals, and clean commit history documenting before-and-after fixes.
+
+### What the AI Provided
+- Identified 4 concrete issues left over after Activity 3's MVC refactor:
+  1. Leftover `localStorage` helpers in `data.js` duplicating `model.js` (`438ef4c`).
+  2. DOM-mutating helpers (`setFieldError`, `clearFieldError`) and duplicated price bounds (`20`, `50000`) inside `validation.js` (`c68df86`).
+  3. Direct `document.body` / `window.location` calls inside `controller.js` and unscoped `document.querySelectorAll` in `AuthView.js` (`d7d9f46`).
+  4. One-click deletion without confirmation in `DetailView.js` and unused `getSelectedListing()` in `model.js` (`74c3b7a`).
+
+### What We Accepted, Modified, or Rejected
+- **Accepted:** Splitting each finding into its own dedicated commit so Section 6.3 of the PDF documentation can cite real before-and-after Git commits.
+- **Accepted:** Using an accessible two-step inline confirmation (`Delete Listing` → `Confirm Delete?`, resetting on `focusout`) instead of a blocking `window.confirm()` popup.
+- **Noted (Honest Critique for Section 10.1):** During Activity 3, the initial AI-generated MVC refactor left `localStorage` helper functions behind in `data.js` and kept `setFieldError`/`clearFieldError` in `validation.js`, which violated strict single responsibility until caught during this Activity 4 review.
+
+### Verification & Understanding
+- Executed an automated Node.js audit script confirming zero `document`/`window` references in `data.js`, `logic.js`, `validation.js`, `model.js`, and `controller.js`, zero `model.js`/`data.js` imports in `views/`, zero `var` or global assignments, and passing unit tests on `logic.js`, `validation.js`, and `model.js`.
