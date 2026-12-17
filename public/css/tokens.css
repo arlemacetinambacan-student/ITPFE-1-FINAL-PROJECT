@@ -3,58 +3,59 @@
 
 @layer tokens {
   :root {
-    color-scheme: dark;
+    color-scheme: light;
 
-    /* Custom Midnight Navy & Teal Palette (#0b132b, #1c2541, #3a506b, #5bc0be) */
-    --color-bg: #0b132b;
-    --color-surface: #1c2541;
-    --color-surface-elevated: #232f52;
-    --color-surface-glass: rgb(11 19 43 / 0.84);
-    --color-surface-subtle: rgb(91 192 190 / 0.14);
-    --color-surface-muted: #141c34;
+    /* Official DOrSU Seal Palette — Royal Blue (#264da4), University Gold (#facb0b) & Crisp White */
+    --color-bg: #f4f7fc;
+    --color-surface: #ffffff;
+    --color-surface-elevated: #f8faff;
+    --color-surface-glass: rgb(255 255 255 / 0.86);
+    --color-surface-subtle: #ebf1fc;
+    --color-surface-muted: #eef3fb;
 
-    --color-border: rgb(91 192 190 / 0.20);
-    --color-border-subtle: rgb(255 255 255 / 0.08);
-    --color-border-strong: #3a506b;
+    --color-border: rgb(15 37 87 / 0.10);
+    --color-border-subtle: rgb(15 37 87 / 0.06);
+    --color-border-strong: rgb(38 77 164 / 0.28);
 
-    --color-text: #f8fafc;
-    --color-text-secondary: #cbd5e1;
-    --color-text-muted: #94a3b8;
+    --color-text: #0f1f44;
+    --color-text-secondary: #33466b;
+    --color-text-muted: #526587;
 
-    --color-primary: #5bc0be;
-    --color-primary-hover: #73d4d2;
-    --color-primary-soft: rgb(91 192 190 / 0.16);
-    --color-primary-contrast: #0b132b;
-    --color-accent: #5bc0be;
+    --color-primary: #264da4;
+    --color-primary-hover: #183578;
+    --color-primary-soft: #e6eefc;
+    --color-primary-contrast: #ffffff;
+    --color-accent: #facb0b;
+    --color-accent-dark: #a16207;
 
-    --color-success-bg: rgb(91 192 190 / 0.16);
-    --color-success-border: #5bc0be;
-    --color-success-text: #a7f3f0;
+    --color-success-bg: #ecfdf5;
+    --color-success-border: #059669;
+    --color-success-text: #065f46;
 
-    --color-error-bg: rgb(220 38 38 / 0.16);
-    --color-error-border: #f87171;
-    --color-error-text: #fecaca;
+    --color-error-bg: #fef2f2;
+    --color-error-border: #dc2626;
+    --color-error-text: #991b1b;
 
-    --color-focus: #5bc0be;
+    --color-focus: #264da4;
 
-    /* Gradients & Elevation */
-    --gradient-brand: linear-gradient(135deg, #5bc0be 0%, #3fa8a6 100%);
-    --gradient-brand-hover: linear-gradient(135deg, #73d4d2 0%, #5bc0be 100%);
-    --gradient-accent-bar: linear-gradient(90deg, #1c2541 0%, #3a506b 45%, #5bc0be 100%);
-    --gradient-headline: linear-gradient(135deg, #ffffff 0%, #e2e8f0 52%, #5bc0be 100%);
-    --gradient-footer: linear-gradient(180deg, #091024 0%, #060a18 100%);
+    /* Official DOrSU Gradients & Elevation */
+    --gradient-brand: linear-gradient(135deg, #163373 0%, #264da4 100%);
+    --gradient-brand-hover: linear-gradient(135deg, #0f2557 0%, #1d408f 100%);
+    --gradient-accent-bar: linear-gradient(90deg, #0f2557 0%, #264da4 55%, #facb0b 100%);
+    --gradient-headline: linear-gradient(135deg, #0f1f44 0%, #1a377a 55%, #264da4 100%);
+    --gradient-footer: linear-gradient(180deg, #12285c 0%, #0a183b 100%);
 
     --glass-blur: blur(16px) saturate(160%);
-    --shadow-xs: 0 2px 6px rgb(0 0 0 / 0.25);
+    --shadow-xs: 0 1px 2px rgb(15 31 68 / 0.05);
     --shadow-sm:
-      0 2px 6px rgb(0 0 0 / 0.25),
-      0 10px 24px -6px rgb(0 0 0 / 0.42);
+      0 1px 2px rgb(15 31 68 / 0.05),
+      0 6px 18px -4px rgb(38 77 164 / 0.08);
     --shadow-md:
-      0 4px 10px rgb(0 0 0 / 0.30),
-      0 18px 36px -8px rgb(0 0 0 / 0.50);
+      0 2px 6px rgb(15 31 68 / 0.06),
+      0 14px 32px -6px rgb(38 77 164 / 0.12);
     --shadow-hover:
-      0 6px 16px rgb(91 192 190 / 0.14),
-      0 20px 40px -8px rgb(0 0 0 / 0.55);
+      0 4px 12px rgb(38 77 164 / 0.12),
+      0 18px 36px -8px rgb(38 77 164 / 0.18);
 
     /* Typography */
     --font-display: "Plus Jakarta Sans", "Inter", system-ui, -apple-system, sans-serif;
