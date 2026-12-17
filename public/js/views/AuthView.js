@@ -50,15 +50,17 @@ class AuthView extends View {
   }
 
   _bindPasswordToggles() {
-    const buttons = document.querySelectorAll("[data-toggle-password]");
-    buttons.forEach((button) => {
-      button.addEventListener("click", () => {
-        const input = document.getElementById(button.dataset.togglePassword);
-        if (!input) return;
+    const forms = [this._loginForm, this._registerForm].filter(Boolean);
+    forms.forEach((form) => {
+      form.querySelectorAll("[data-toggle-password]").forEach((button) => {
+        button.addEventListener("click", () => {
+          const input = form.querySelector(`#${CSS.escape(button.dataset.togglePassword)}`);
+          if (!input) return;
 
-        const showing = input.type === "text";
-        input.type = showing ? "password" : "text";
-        button.setAttribute("aria-pressed", String(!showing));
+          const showing = input.type === "text";
+          input.type = showing ? "password" : "text";
+          button.setAttribute("aria-pressed", String(!showing));
+        });
       });
     });
   }

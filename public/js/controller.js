@@ -17,8 +17,7 @@ import detailView from "./views/DetailView.js";
 import filterView from "./views/FilterView.js";
 import itemFormView from "./views/ItemFormView.js";
 import listingGridView from "./views/ListingGridView.js";
-
-const getQueryParam = (key) => new URLSearchParams(window.location.search).get(key);
+import View from "./views/View.js";
 
 const buildBreakdownResult = () => {
   try {
@@ -54,7 +53,7 @@ const controlCalculatorChange = (partialInputs) => {
 const controlDeleteListing = (id) => {
   try {
     model.deleteListing(id);
-    window.location.assign("./index.html");
+    View.navigateTo("./index.html");
   } catch (err) {
     detailView.renderError(err.message);
   }
@@ -64,7 +63,7 @@ const controlLoadDetailPage = () => {
   detailView.renderSpinner("Loading listing details...");
   model.loadListings();
 
-  const requestedId = getQueryParam("id");
+  const requestedId = View.getQueryParam("id");
   const listing = model.selectListing(requestedId);
 
   if (!listing) {
@@ -120,7 +119,7 @@ const controlRegister = ({ fullName }) => {
 
 // --- Application Bootstrap ---
 const init = () => {
-  const page = document.body?.dataset.page;
+  const page = View.getActivePage();
 
   if (page === "list") {
     listingGridView.renderSpinner("Loading campus listings...");
@@ -140,7 +139,7 @@ const init = () => {
 
   if (page === "form") {
     model.loadListings();
-    const editId = getQueryParam("id");
+    const editId = View.getQueryParam("id");
     const existingItem = editId ? model.selectListing(editId) : null;
     if (existingItem) {
       itemFormView.populateForm(existingItem);
