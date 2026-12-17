@@ -1,9 +1,10 @@
 /**
- * Create / Edit Listing form controller with inline prevalidation (Activity 1).
- * Validates on blur (once touched), clears errors on input, and focuses the first invalid field on submit.
+ * Create / Edit Listing form controller (Activities 1–2).
+ * Runs inline prevalidation on blur/input/submit and enforces pure business rules via logic.js inside try/catch.
  */
 
 import { findListingById, saveListing } from "./data.js";
+import { formatCampusDate, formatPhp, validateListingPayload } from "./logic.js";
 import { clearFieldError, setFieldError, validateItemField } from "./validation.js";
 
 const initItemForm = () => {
@@ -92,7 +93,6 @@ const initItemForm = () => {
     return true;
   };
 
-  // Validate on blur after user interaction; clear error on input once valid
   Object.entries(fieldMap).forEach(([name, { control, error }]) => {
     control.addEventListener("blur", () => {
       if (control.value.trim() !== "" || error.textContent !== "") {
@@ -138,33 +138,44 @@ const initItemForm = () => {
       return;
     }
 
-    const saved = saveListing({
-      id: existingItem?.id,
-      title: fieldMap.title.control.value.trim(),
-      category: fieldMap.category.control.value,
-      price: Number(fieldMap.price.control.value),
-      condition: getSelectedCondition(),
-      pickupLocation: fieldMap.pickupLocation.control.value,
-      pickupDate: fieldMap.pickupDate.control.value,
-      image: imageSelect.value,
-      description: fieldMap.description.control.value.trim(),
-    });
+    try {
+      // Pure business-rule validation (throws Error if any domain rule fails)
+      const normalized = validateListingPayload({
+        title: fieldMap.title.control.value,
+        category: fieldMap.category.control.value,
+        price: fieldMap.price.control.value,
+        condition: getSelectedCondition(),
+        pickupLocation: fieldMap.pickupLocation.control.value,
+        pickupDate: fieldMap.pickupDate.control.value,
+        image: imageSelect.value,
+        description: fieldMap.description.control.value,
+      });
 
-    feedback.hidden = false;
-    feedback.className = "alert";
+      const saved = saveListing({
+        id: existingItem?.id,
+        ...normalized,
+      });
 
-    const viewLink = document.createElement("a");
-    viewLink.href = `./detail.html?id=${encodeURIComponent(saved.id)}`;
-    viewLink.textContent = "View listing details";
+      feedback.hidden = false;
+      feedback.className = "alert";
 
-    feedback.replaceChildren(
-      `${existingItem ? "Changes saved" : "Listing published"} for "${saved.title}". `,
-      viewLink,
-    );
-    feedback.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      const viewLink = document.createElement("a");
+      viewLink.href = `./detail.html?id=${encodeURIComponent(saved.id)}`;
+      viewLink.textContent = "View listing details";
 
-    if (!existingItem) {
-      form.reset();
+      feedback.replaceChildren(
+        `${existingItem ? "Changes saved" : "Listing published"} for "${saved.title}" (${formatPhp(saved.price)}, pickup ${formatCampusDate(saved.pickupDate)}). `,
+        viewLink,
+      );
+      feedback.scrollIntoView({ behavior: "smooth", block: "nearest" });
+
+      if (!existingItem) {
+        form.reset();
+      }
+    } catch (err) {
+      feedback.hidden = false;
+      feedback.className = "alert alert--error";
+      feedback.textContent = err.message;
     }
   });
 };

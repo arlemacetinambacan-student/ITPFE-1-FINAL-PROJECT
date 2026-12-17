@@ -1,12 +1,26 @@
 /**
- * Listings catalog page controller (Activity 1).
- * Renders listings with ES6+ features and safe DOM construction.
+ * Listings catalog page controller (Activities 1–2).
+ * Uses pure formatters from logic.js inside try/catch for safe PHP and date rendering.
  */
 
 import { loadListings } from "./data.js";
+import { computePickupStatus, formatCampusDate, formatPhp } from "./logic.js";
 
 const buildListingCard = (listing) => {
-  const { id, title, category, price, condition, pickupLocation, image, imageAlt } = listing;
+  const { id, title, category, price, condition, pickupLocation, pickupDate, image, imageAlt } =
+    listing;
+
+  let formattedPrice = "Invalid price";
+  let formattedPickup = pickupDate;
+  let pickupBadge = "";
+
+  try {
+    formattedPrice = formatPhp(Number(price));
+    formattedPickup = formatCampusDate(pickupDate);
+    pickupBadge = computePickupStatus(pickupDate).label;
+  } catch (err) {
+    pickupBadge = err.message;
+  }
 
   const listItem = document.createElement("li");
   listItem.className = "item-card";
@@ -43,11 +57,15 @@ const buildListingCard = (listing) => {
 
   const priceEl = document.createElement("p");
   priceEl.className = "price";
-  priceEl.textContent = `PHP ${price.toLocaleString("en-PH")}`;
+  priceEl.textContent = formattedPrice;
 
   const pickupEl = document.createElement("p");
   pickupEl.className = "muted";
-  pickupEl.textContent = `Pickup: ${pickupLocation}`;
+  pickupEl.textContent = `Pickup: ${pickupLocation} · ${formattedPickup}`;
+
+  const statusEl = document.createElement("p");
+  statusEl.className = "pickup-note";
+  statusEl.textContent = pickupBadge;
 
   const actions = document.createElement("div");
   actions.className = "item-card__actions";
@@ -63,7 +81,7 @@ const buildListingCard = (listing) => {
   editLink.textContent = "Edit";
 
   actions.append(viewLink, editLink);
-  body.append(topRow, heading, priceEl, pickupEl, actions);
+  body.append(topRow, heading, priceEl, pickupEl, statusEl, actions);
   listItem.append(mediaWrap, body);
 
   return listItem;
@@ -91,7 +109,8 @@ const initListingsPage = () => {
     if (items.length === 0) {
       const empty = document.createElement("li");
       empty.className = "empty-state";
-      empty.textContent = "No campus listings match your filter. Try clearing the search or raising the max price.";
+      empty.textContent =
+        "No campus listings match your filter. Try clearing the search or raising the max price.";
       grid.replaceChildren(empty);
       return;
     }
@@ -105,18 +124,20 @@ const initListingsPage = () => {
     const category = categorySelect.value;
     const maxPrice = maxPriceInput.value.trim();
 
-    const filtered = allListings.filter(({ title, sellerName, pickupLocation, category: itemCat, price }) => {
-      const matchesQuery =
-        query === "" ||
-        title.toLowerCase().includes(query) ||
-        sellerName.toLowerCase().includes(query) ||
-        pickupLocation.toLowerCase().includes(query);
+    const filtered = allListings.filter(
+      ({ title, sellerName, pickupLocation, category: itemCat, price }) => {
+        const matchesQuery =
+          query === "" ||
+          title.toLowerCase().includes(query) ||
+          sellerName.toLowerCase().includes(query) ||
+          pickupLocation.toLowerCase().includes(query);
 
-      const matchesCategory = category === "all" || itemCat === category;
-      const matchesPrice = maxPrice === "" || price <= Number(maxPrice);
+        const matchesCategory = category === "all" || itemCat === category;
+        const matchesPrice = maxPrice === "" || price <= Number(maxPrice);
 
-      return matchesQuery && matchesCategory && matchesPrice;
-    });
+        return matchesQuery && matchesCategory && matchesPrice;
+      },
+    );
 
     render(filtered);
   };

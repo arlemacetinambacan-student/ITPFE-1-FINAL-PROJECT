@@ -35,6 +35,7 @@
 │   │   └── components.css  # Responsive layout & component styles
 │   ├── js/
 │   │   ├── data.js         # Seed listings & localStorage helpers
+│   │   ├── logic.js        # Pure business rules (no DOM), Intl PHP & date formatters
 │   │   ├── validation.js   # ES6+ form prevalidation rules & inline error helpers
 │   │   ├── list.js         # Catalog rendering & filtering
 │   │   ├── detail.js       # Detail page loader via URLSearchParams
@@ -101,7 +102,7 @@ git push origin main --tags
 #### Activity Milestone Checklist
 
 - [x] `activity-1` — Web Essentials and Modern JavaScript (4 semantic HTML5 pages, responsive CSS, WebP images & captioned MP4 video, ES6+ modules, inline form prevalidation)
-- [ ] `activity-2` — Client-side Application Logic (pure business rules module, throw/try-catch, `Intl.NumberFormat` PHP & `Intl.DateTimeFormat`)
+- [x] `activity-2` — Client-side Application Logic (pure business rules module `logic.js`, throwing validation + `try/catch` UI handling, `Intl.NumberFormat` PHP & `Intl.DateTimeFormat`)
 - [ ] `activity-3` — Web Application Design with MVC (`model.js`, `controller.js`, base `View` class, publisher–subscriber views, targeted DOM updates)
 - [ ] `activity-4` — Consolidation and Review (architecture audit & before/after fixes)
 - [ ] `activity-5` — Node.js and Express (`express.static`, `/api` Router CRUD, middleware stack, `fetch`, `requests.http`)

@@ -12,7 +12,7 @@ This document records all meaningful AI assistance used during development of ou
 | :-: | :--- | :--- | :--- | :--- | :--- |
 | 1 | 2026-12-17 | Arlem Ace Tinambacan | Project Setup | Antigravity (Gemini) | Git workflow, repo structure, `AI_LOG.md`, and vanilla HTML/CSS/JS starter architecture |
 | 2 | 2026-12-17 | Arlem Ace Tinambacan | `activity-1` | Antigravity (Gemini) | Built 4 semantic HTML5 pages, WebP images, captioned MP4 video, responsive CSS, and ES6+ form prevalidation |
-| 3 | YYYY-MM-DD | *(Member)* | `activity-2` | *(Tool)* | *(Brief topic)* |
+| 3 | 2026-12-17 | Arlem Ace Tinambacan | `activity-2` | Antigravity (Gemini) | Pure business-rules module (`logic.js`), `try/catch` UI calculator, `Intl.NumberFormat` PHP & `Intl.DateTimeFormat` |
 | 4 | YYYY-MM-DD | *(Member)* | `activity-3` | *(Tool)* | *(Brief topic)* |
 | 5 | YYYY-MM-DD | *(Member)* | `activity-4` | *(Tool)* | *(Brief topic)* |
 | 6 | YYYY-MM-DD | *(Member)* | `activity-5` | *(Tool)* | *(Brief topic)* |
@@ -101,3 +101,29 @@ This document records all meaningful AI assistance used during development of ou
 ### Verification & Understanding
 - Ran `node --check` across all 6 ES module files in `public/js/` with zero syntax errors.
 - Confirmed how each page loads via `<script type="module">`, how `URLSearchParams` powers `detail.html?id=...` and edit mode on `item-form.html?id=...`, and how `validation.js` sets `aria-invalid="true"` and focuses the first invalid control on submit.
+
+---
+
+## Entry 3 — Activity 2: Pure Business Logic, `try/catch` Error Handling & `Intl` Formatting
+
+- **Date:** 2026-12-17
+- **Team Member:** Arlem Ace Tinambacan (`@arlemacetinambacan-student`)
+- **Activity / Tag:** `activity-2`
+- **AI Tool Used:** Antigravity (Gemini)
+- **Files Affected:** `public/js/logic.js`, `public/js/list.js`, `public/js/detail.js`, `public/js/itemForm.js`, `public/css/components.css`, `README.md`
+
+### Prompt / Goal
+> Built Activity 2 (Client-side Application Logic) for DOrSU CampusMart: isolated pure business rules with no DOM code in `public/js/logic.js`, input validation that throws descriptive `Error` objects, `try/catch` UI error handling, PHP currency formatting via `Intl.NumberFormat`, and date formatting via `Intl.DateTimeFormat`.
+
+### What the AI Provided
+- Implemented 6 pure functions in `public/js/logic.js`: `formatPhp`, `formatCampusDate`, `computePickupStatus`, `calculateDealSummary`, `calculatePerPersonShare`, and `validateListingPayload`.
+- Integrated `formatPhp`, `formatCampusDate`, and `computePickupStatus` across `list.js`, `detail.js`, and `itemForm.js` inside `try/catch` blocks.
+- Added an interactive Student Deal & Group Split Calculator to `detail.js` that catches thrown business-rule errors and displays accessible inline `.calc-error` messages without crashing.
+
+### What We Accepted, Modified, or Rejected
+- **Accepted:** Parsing `YYYY-MM-DD` dates in UTC (`Date.UTC`) and verifying round-trip year/month/day equality so invalid dates like `2026-02-30` throw instead of silently rolling over to March 2.
+- **Modified:** Converted empty numeric calculator inputs (`""`) to `Number.NaN` instead of letting `Number("")` silently become `0`, ensuring clearing the discount or quantity field properly triggers validation error messages.
+
+### Verification & Understanding
+- Executed `public/js/logic.js` directly in Node.js (`node --input-type=module`) with zero browser DOM globals to prove complete DOM independence and assert both valid outputs and thrown errors.
+- Confirmed understanding of why client-side validation improves UX only and why the Express server in Activities 5–6 must re-validate every payload for security.
