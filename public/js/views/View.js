@@ -31,12 +31,13 @@ export default class View {
   }
 
   /**
-   * Updates the header auth navigation link to show the signed-in user's name.
+   * Updates the header auth navigation label while preserving the Lordicon element.
    */
   static renderAuthNav(user) {
     const authLink = document.querySelector('.nav-list a[href="./auth.html"]');
     if (!authLink) return;
-    authLink.textContent = user ? `Account (${user.fullName})` : "Log In / Register";
+    const labelEl = authLink.querySelector(".nav-label") ?? authLink;
+    labelEl.textContent = user ? `Account (${user.fullName})` : "Log In / Register";
   }
 
   /**

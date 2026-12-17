@@ -5,32 +5,43 @@
   :root {
     color-scheme: light;
 
-    /* Modern Emerald & Slate Palette */
-    --color-bg: #f6f8f7;
-    --color-surface: #ffffff;
-    --color-surface-glass: rgb(255 255 255 / 0.86);
-    --color-surface-subtle: #ecf5f1;
-    --color-surface-muted: #f1f5f9;
-    --color-border: #e2e8f0;
-    --color-border-strong: #94a3b8;
+    /* Glassmorphism + DOrSU Emerald & Slate Palette */
+    --color-bg: #eef4f1;
+    --color-surface: rgb(255 255 255 / 0.72);
+    --color-surface-solid: #ffffff;
+    --color-surface-glass: rgb(255 255 255 / 0.62);
+    --color-surface-subtle: rgb(209 250 229 / 0.55);
+    --color-surface-muted: rgb(241 245 249 / 0.75);
+    --color-border: rgb(255 255 255 / 0.68);
+    --color-border-subtle: rgb(15 23 42 / 0.10);
+    --color-border-strong: rgb(15 23 42 / 0.24);
     --color-text: #0f172a;
-    --color-text-muted: #475569;
+    --color-text-muted: #334155;
 
     --color-primary: #065f46;
     --color-primary-hover: #064e3b;
-    --color-primary-soft: #d1fae5;
+    --color-primary-soft: rgb(209 250 229 / 0.78);
     --color-primary-contrast: #ffffff;
     --color-accent: #f59e0b;
 
-    --color-success-bg: #ecfdf5;
+    --color-success-bg: rgb(236 253 245 / 0.85);
     --color-success-border: #10b981;
     --color-success-text: #065f46;
 
-    --color-error-bg: #fef2f2;
+    --color-error-bg: rgb(254 242 242 / 0.88);
     --color-error-border: #dc2626;
     --color-error-text: #991b1b;
 
     --color-focus: #059669;
+
+    /* Glassmorphism Surfaces */
+    --glass-blur: blur(18px) saturate(170%);
+    --glass-shadow:
+      0 10px 30px rgb(15 23 42 / 0.10),
+      inset 0 1px 0 rgb(255 255 255 / 0.85);
+    --glass-shadow-hover:
+      0 18px 40px rgb(6 95 70 / 0.18),
+      inset 0 1px 0 rgb(255 255 255 / 0.92);
 
     /* Typography */
     --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
@@ -54,14 +65,13 @@
     --space-12: 3.25rem;
 
     /* Radii & Shadows */
-    --radius-sm: 0.5rem;
-    --radius-md: 0.875rem;
-    --radius-lg: 1.25rem;
+    --radius-sm: 0.625rem;
+    --radius-md: 1rem;
+    --radius-lg: 1.35rem;
     --radius-pill: 999px;
-    --shadow-xs: 0 1px 2px rgb(15 23 42 / 0.05);
-    --shadow-sm: 0 2px 8px rgb(15 23 42 / 0.06);
-    --shadow-md: 0 12px 32px rgb(15 23 42 / 0.09);
-    --shadow-hover: 0 16px 36px rgb(6 95 70 / 0.12);
+    --shadow-xs: 0 2px 6px rgb(15 23 42 / 0.06);
+    --shadow-sm: 0 4px 14px rgb(15 23 42 / 0.08);
+    --shadow-md: 0 14px 36px rgb(15 23 42 / 0.12);
     --container-max: 74rem;
   }
 }
