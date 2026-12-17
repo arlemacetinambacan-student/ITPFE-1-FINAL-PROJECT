@@ -48,6 +48,10 @@ const LISTING_OWNER_EMAILS = {
   "cm-104": "marco.villanueva@dorsu.edu.ph",
   "cm-105": "marco.villanueva@dorsu.edu.ph",
   "cm-106": "camille.reyes@dorsu.edu.ph",
+  "cm-107": "camille.reyes@dorsu.edu.ph",
+  "cm-108": "marco.villanueva@dorsu.edu.ph",
+  "cm-109": "camille.reyes@dorsu.edu.ph",
+  "cm-110": "marco.villanueva@dorsu.edu.ph",
 };
 
 const seed = async () => {
