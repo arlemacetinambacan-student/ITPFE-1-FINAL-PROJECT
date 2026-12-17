@@ -284,9 +284,20 @@
     animation: campus-flow 2.4s linear infinite;
   }
 
+  .radar-pulse {
+    transform-origin: 260px 180px;
+    animation: campus-radar-spin 28s linear infinite;
+  }
+
   @keyframes campus-flow {
     to {
       stroke-dashoffset: -24;
+    }
+  }
+
+  @keyframes campus-radar-spin {
+    to {
+      transform: rotate(360deg);
     }
   }
 
@@ -900,6 +911,7 @@
 
     .spinner,
     .flow-path,
+    .radar-pulse,
     .btn,
     .item-card,
     .item-card__media img {
