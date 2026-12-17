@@ -143,12 +143,6 @@ export const selectListing = (id) => {
   return found ? formatListingForView(found) : null;
 };
 
-export const getSelectedListing = () => {
-  if (!state.selectedId) return null;
-  const found = state.listings.find((item) => item.id === state.selectedId);
-  return found ? formatListingForView(found) : null;
-};
-
 export const updateCalculator = (partialInputs) => {
   state.calculator = { ...state.calculator, ...partialInputs };
 };

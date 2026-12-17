@@ -293,7 +293,7 @@ class DetailView extends View {
   }
 
   /**
-   * Publisher–subscriber: listens for clicks on the Delete Listing button via event delegation.
+   * Publisher–subscriber: uses two-step inline confirmation before firing delete handler.
    */
   addHandlerDelete(handler) {
     if (!this._parentElement) return;
@@ -301,7 +301,21 @@ class DetailView extends View {
     this._parentElement.addEventListener("click", (event) => {
       const btn = event.target.closest('button[data-action="delete-listing"]');
       if (!btn) return;
+
+      if (btn.dataset.confirm !== "true") {
+        btn.dataset.confirm = "true";
+        btn.textContent = "Confirm Delete?";
+        return;
+      }
+
       handler(btn.dataset.id);
+    });
+
+    this._parentElement.addEventListener("focusout", (event) => {
+      const btn = event.target.closest('button[data-action="delete-listing"]');
+      if (!btn || btn.dataset.confirm !== "true") return;
+      btn.dataset.confirm = "false";
+      btn.textContent = "Delete Listing";
     });
   }
 }
