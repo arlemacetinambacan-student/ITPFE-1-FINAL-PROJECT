@@ -1,0 +1,14 @@
+{
+  "name": "dorsu-campusmart",
+  "version": "1.0.0",
+  "description": "DOrSU CampusMart — ITPFE 1 Final Project (Vanilla JS MVC + Express REST API + MySQL)",
+  "type": "module",
+  "main": "server/server.js",
+  "scripts": {
+    "start": "node server/server.js",
+    "dev": "node --watch server/server.js"
+  },
+  "dependencies": {
+    "express": "^5.1.0"
+  }
+}

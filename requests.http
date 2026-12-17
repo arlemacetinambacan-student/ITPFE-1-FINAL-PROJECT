@@ -1,0 +1,99 @@
+@baseUrl = http://localhost:3000
+
+### 1. GET all listings (Expected: 200 OK)
+GET {{baseUrl}}/api/listings
+
+### 2. GET listings with search and category filters (Expected: 200 OK)
+GET {{baseUrl}}/api/listings?q=casio&category=Gadgets&maxPrice=1000
+
+### 3. GET listings with invalid maxPrice query (Expected: 400 Bad Request)
+GET {{baseUrl}}/api/listings?maxPrice=-50
+
+### 4. GET a single listing by ID (Expected: 200 OK)
+GET {{baseUrl}}/api/listings/cm-101
+
+### 5. GET a non-existent listing (Expected: 404 Not Found)
+GET {{baseUrl}}/api/listings/cm-does-not-exist
+
+### 6. POST create a new valid listing (Expected: 201 Created)
+# @name createListing
+POST {{baseUrl}}/api/listings
+Content-Type: application/json
+
+{
+  "title": "Arduino Uno R3 Lab Kit with Breadboard",
+  "category": "Gadgets",
+  "price": 780,
+  "condition": "Like New",
+  "pickupLocation": "FCET Building Entrance",
+  "pickupDate": "2026-12-26",
+  "image": "./assets/images/item-keyboard.webp",
+  "description": "Complete Arduino Uno R3 kit used for one lab course. Includes USB cable, breadboard, LEDs, and jumper wires."
+}
+
+### 7. POST invalid listing — short title & price too low (Expected: 400 Bad Request)
+POST {{baseUrl}}/api/listings
+Content-Type: application/json
+
+{
+  "title": "USB",
+  "category": "Gadgets",
+  "price": 5,
+  "condition": "Good",
+  "pickupLocation": "DOrSU Main Gate",
+  "pickupDate": "2026-12-26",
+  "description": "Too short"
+}
+
+### 8. POST malformed JSON body (Expected: 400 Bad Request from errorHandler)
+POST {{baseUrl}}/api/listings
+Content-Type: application/json
+
+{ "title": "Broken JSON",
+
+### 9. PUT full update on created listing (Expected: 200 OK)
+@createdId = {{createListing.response.body.data.id}}
+PUT {{baseUrl}}/api/listings/{{createdId}}
+Content-Type: application/json
+
+{
+  "title": "Arduino Uno R3 Lab Kit + Sensor Pack",
+  "category": "Gadgets",
+  "price": 850,
+  "condition": "Like New",
+  "pickupLocation": "University Library Lobby",
+  "pickupDate": "2026-12-27",
+  "image": "./assets/images/item-keyboard.webp",
+  "description": "Updated bundle now includes ultrasonic sensor and servo motor along with breadboard and USB cable."
+}
+
+### 10. PUT update on non-existent listing (Expected: 404 Not Found)
+PUT {{baseUrl}}/api/listings/cm-does-not-exist
+Content-Type: application/json
+
+{
+  "title": "Missing Listing Update",
+  "category": "Textbooks",
+  "price": 300,
+  "condition": "Good",
+  "pickupLocation": "DOrSU Main Gate",
+  "pickupDate": "2026-12-28",
+  "description": "Attempting to update an item ID that does not exist in the store."
+}
+
+### 11. PATCH partial price update on created listing (Expected: 200 OK)
+PATCH {{baseUrl}}/api/listings/{{createdId}}
+Content-Type: application/json
+
+{
+  "price": 820
+}
+
+### 12. DELETE created listing (Expected: 204 No Content)
+DELETE {{baseUrl}}/api/listings/{{createdId}}
+
+### 13. DELETE non-existent listing (Expected: 404 Not Found)
+DELETE {{baseUrl}}/api/listings/cm-does-not-exist
+
+### 14. GET unmatched API route (Expected: 404 Not Found from notFoundHandler)
+GET {{baseUrl}}/api/unknown-endpoint

@@ -1,10 +1,9 @@
 /**
- * MVC Model (Activity 3).
- * Holds all application state (listings, filters, selected item, calculator inputs)
- * and delegates business rules to logic.js. Contains ZERO DOM code.
+ * MVC Model (Activity 5 — connected to Express REST API via fetch).
+ * Holds application state and performs async CRUD calls to /api/listings.
+ * Contains ZERO DOM code.
  */
 
-import { SEED_LISTINGS } from "./data.js";
 import {
   calculateDealSummary,
   calculatePerPersonShare,
@@ -14,7 +13,8 @@ import {
   validateListingPayload,
 } from "./logic.js";
 
-const STORAGE_KEY = "campusmart_listings_v1";
+const API_BASE = "/api/listings";
+const REQUEST_TIMEOUT_MS = 8_000;
 
 export const state = {
   listings: [],
@@ -33,34 +33,35 @@ export const state = {
   },
 };
 
-const readStoredListings = () => {
+const apiRequest = async (url, options = {}) => {
   try {
-    if (typeof localStorage === "undefined") {
-      return structuredClone(SEED_LISTINGS);
+    const response = await fetch(url, {
+      ...options,
+      headers: {
+        "Content-Type": "application/json",
+        ...(options.headers ?? {}),
+      },
+      signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
+    });
+
+    if (response.status === 204) {
+      return null;
     }
-    const raw = localStorage.getItem(STORAGE_KEY);
-    if (!raw) return structuredClone(SEED_LISTINGS);
-    const parsed = JSON.parse(raw);
-    return Array.isArray(parsed) && parsed.length > 0
-      ? parsed
-      : structuredClone(SEED_LISTINGS);
-  } catch {
-    return structuredClone(SEED_LISTINGS);
+
+    const payload = await response.json().catch(() => ({}));
+    if (!response.ok) {
+      throw new Error(payload.error || `Request failed with HTTP ${response.status}.`);
+    }
+
+    return payload;
+  } catch (err) {
+    if (err instanceof DOMException && err.name === "TimeoutError") {
+      throw new Error("Server took too long to respond. Please try again.", { cause: err });
+    }
+    throw err;
   }
 };
 
-const persistListings = () => {
-  if (typeof localStorage === "undefined") return;
-  try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(state.listings));
-  } catch {
-    // Ignore storage quota errors in private browsing mode
-  }
-};
-
-/**
- * Enriches a raw listing with display-ready formatted PHP price & dates via logic.js.
- */
 export const formatListingForView = (listing) => {
   let formattedPrice = "Invalid price";
   let formattedPickupDate = listing.pickupDate;
@@ -106,10 +107,42 @@ export const applyFilters = () => {
   );
 };
 
-export const loadListings = () => {
-  state.listings = readStoredListings();
+export const loadListings = async () => {
+  const result = await apiRequest(API_BASE, { method: "GET" });
+  state.listings = Array.isArray(result?.data) ? result.data : [];
   applyFilters();
   return getFilteredListings();
+};
+
+export const loadListingById = async (id) => {
+  let listing = null;
+
+  if (id) {
+    const result = await apiRequest(`${API_BASE}/${encodeURIComponent(id)}`, { method: "GET" });
+    listing = result?.data ?? null;
+  } else {
+    const all = await loadListings();
+    listing = all[0] ?? null;
+  }
+
+  state.selectedId = listing ? listing.id : null;
+  state.calculator = {
+    quantity: 1,
+    discountPercent: 0,
+    groupSize: 1,
+    includeDropoff: false,
+  };
+
+  if (listing) {
+    const idx = state.listings.findIndex((item) => item.id === listing.id);
+    if (idx >= 0) {
+      state.listings = state.listings.with(idx, listing);
+    } else {
+      state.listings = [listing, ...state.listings];
+    }
+  }
+
+  return listing ? formatListingForView(listing) : null;
 };
 
 export const getFilteredListings = () =>
@@ -127,30 +160,10 @@ export const resetFilters = () => {
   return getFilteredListings();
 };
 
-export const selectListing = (id) => {
-  const found =
-    (id ? state.listings.find((item) => item.id === id) : state.listings[0]) ??
-    null;
-
-  state.selectedId = found ? found.id : null;
-  state.calculator = {
-    quantity: 1,
-    discountPercent: 0,
-    groupSize: 1,
-    includeDropoff: false,
-  };
-
-  return found ? formatListingForView(found) : null;
-};
-
 export const updateCalculator = (partialInputs) => {
   state.calculator = { ...state.calculator, ...partialInputs };
 };
 
-/**
- * Computes formatted breakdown values for the currently selected listing.
- * Throws a descriptive Error if calculator inputs violate business rules.
- */
 export const computeSelectedDealBreakdown = () => {
   const listing = state.listings.find((item) => item.id === state.selectedId);
   if (!listing) {
@@ -178,44 +191,36 @@ export const computeSelectedDealBreakdown = () => {
   };
 };
 
-export const saveListing = (rawPayload, editId = null) => {
+export const saveListing = async (rawPayload, editId = null) => {
   const normalized = validateListingPayload(rawPayload);
-  const existingIndex = editId
-    ? state.listings.findIndex((item) => item.id === editId)
-    : -1;
 
-  if (existingIndex >= 0) {
-    const updated = { ...state.listings[existingIndex], ...normalized };
-    state.listings = state.listings.with(existingIndex, updated);
-    persistListings();
-    applyFilters();
-    return formatListingForView(updated);
+  const isEdit = Boolean(editId);
+  const endpoint = isEdit ? `${API_BASE}/${encodeURIComponent(editId)}` : API_BASE;
+  const method = isEdit ? "PUT" : "POST";
+
+  const result = await apiRequest(endpoint, {
+    method,
+    body: JSON.stringify(normalized),
+  });
+
+  const saved = result?.data;
+  if (!saved) {
+    throw new Error("Server returned an unexpected response while saving listing.");
   }
 
-  const created = {
-    ...normalized,
-    id: `cm-${Date.now().toString().slice(-4)}`,
-    postedDate: new Date().toISOString().slice(0, 10),
-    sellerName: "Student Seller",
-    sellerDepartment: "DOrSU Student",
-    imageAlt: `${normalized.title} listing preview`,
-  };
-  state.listings = [created, ...state.listings];
-  persistListings();
+  const idx = state.listings.findIndex((item) => item.id === saved.id);
+  state.listings = idx >= 0 ? state.listings.with(idx, saved) : [saved, ...state.listings];
   applyFilters();
-  return formatListingForView(created);
+
+  return formatListingForView(saved);
 };
 
-export const deleteListing = (id) => {
-  const exists = state.listings.some((item) => item.id === id);
-  if (!exists) {
-    throw new Error("Listing not found.");
-  }
+export const deleteListing = async (id) => {
+  await apiRequest(`${API_BASE}/${encodeURIComponent(id)}`, { method: "DELETE" });
   state.listings = state.listings.filter((item) => item.id !== id);
   if (state.selectedId === id) {
     state.selectedId = null;
   }
-  persistListings();
   applyFilters();
   return true;
 };

@@ -1,7 +1,7 @@
 /**
- * MVC Controller (Activity 3).
+ * MVC Controller (Activity 5 — async/await wired to Express REST API).
  * Connects model.js to the views in public/js/views/.
- * Contains ZERO querySelector calls, ZERO DOM manipulation, and ZERO addEventListener calls.
+ * Contains ZERO direct document/window/DOM manipulation or addEventListener calls.
  */
 
 import * as model from "./model.js";
@@ -34,6 +34,17 @@ const controlRenderListings = () => {
   listingGridView.render(listings);
 };
 
+const controlLoadListings = async () => {
+  listingGridView.renderSpinner("Loading campus listings...");
+  try {
+    await model.loadListings();
+    controlRenderListings();
+  } catch (err) {
+    filterView.renderCount(0);
+    listingGridView.renderError(err.message);
+  }
+};
+
 const controlFilter = (filters) => {
   model.setFilters(filters);
   controlRenderListings();
@@ -50,44 +61,46 @@ const controlCalculatorChange = (partialInputs) => {
   detailView.updateBreakdown(buildBreakdownResult());
 };
 
-const controlDeleteListing = (id) => {
+const controlDeleteListing = async (id) => {
   try {
-    model.deleteListing(id);
+    await model.deleteListing(id);
     View.navigateTo("./index.html");
   } catch (err) {
     detailView.renderError(err.message);
   }
 };
 
-const controlLoadDetailPage = () => {
+const controlLoadDetailPage = async () => {
   detailView.renderSpinner("Loading listing details...");
-  model.loadListings();
+  try {
+    const requestedId = View.getQueryParam("id");
+    const listing = await model.loadListingById(requestedId);
 
-  const requestedId = View.getQueryParam("id");
-  const listing = model.selectListing(requestedId);
+    if (!listing) {
+      detailView.renderError();
+      return;
+    }
 
-  if (!listing) {
-    detailView.renderError();
-    return;
+    detailView.render({
+      listing,
+      calculator: structuredClone(model.state.calculator),
+      limits: {
+        maxQuantity: MAX_QUANTITY,
+        maxDiscountPercent: MAX_DISCOUNT_PERCENT,
+        maxGroupSize: MAX_GROUP_SIZE,
+        dropoffFeeFormatted: formatPhp(CAMPUS_DROPOFF_FEE),
+      },
+      breakdown: buildBreakdownResult(),
+    });
+  } catch (err) {
+    detailView.renderError(err.message);
   }
-
-  detailView.render({
-    listing,
-    calculator: structuredClone(model.state.calculator),
-    limits: {
-      maxQuantity: MAX_QUANTITY,
-      maxDiscountPercent: MAX_DISCOUNT_PERCENT,
-      maxGroupSize: MAX_GROUP_SIZE,
-      dropoffFeeFormatted: formatPhp(CAMPUS_DROPOFF_FEE),
-    },
-    breakdown: buildBreakdownResult(),
-  });
 };
 
 // --- Create / Edit Form Controllers ---
-const controlSaveListing = (rawPayload, editId) => {
+const controlSaveListing = async (rawPayload, editId) => {
   try {
-    const saved = model.saveListing(rawPayload, editId);
+    const saved = await model.saveListing(rawPayload, editId);
     const actionLabel = editId ? "Changes saved" : "Listing published";
     itemFormView.render({
       message: `${actionLabel} for "${saved.title}" (${saved.formattedPrice}, pickup ${saved.formattedPickupDate}).`,
@@ -101,6 +114,25 @@ const controlSaveListing = (rawPayload, editId) => {
   } catch (err) {
     itemFormView.renderError(err.message);
   }
+};
+
+const controlInitFormPage = async () => {
+  const editId = View.getQueryParam("id");
+  let activeEditId = null;
+
+  if (editId) {
+    try {
+      const existingItem = await model.loadListingById(editId);
+      if (existingItem) {
+        activeEditId = existingItem.id;
+        itemFormView.populateForm(existingItem);
+      }
+    } catch (err) {
+      itemFormView.renderError(err.message);
+    }
+  }
+
+  itemFormView.addHandlerSubmit((payload) => controlSaveListing(payload, activeEditId));
 };
 
 // --- Auth Page Controllers ---
@@ -118,35 +150,25 @@ const controlRegister = ({ fullName }) => {
 };
 
 // --- Application Bootstrap ---
-const init = () => {
+const init = async () => {
   const page = View.getActivePage();
 
   if (page === "list") {
-    listingGridView.renderSpinner("Loading campus listings...");
-    model.loadListings();
     filterView.addHandlerFilter(controlFilter);
     filterView.addHandlerReset(controlResetFilters);
-    controlRenderListings();
+    await controlLoadListings();
     return;
   }
 
   if (page === "detail") {
     detailView.addHandlerCalculatorChange(controlCalculatorChange);
     detailView.addHandlerDelete(controlDeleteListing);
-    controlLoadDetailPage();
+    await controlLoadDetailPage();
     return;
   }
 
   if (page === "form") {
-    model.loadListings();
-    const editId = View.getQueryParam("id");
-    const existingItem = editId ? model.selectListing(editId) : null;
-    if (existingItem) {
-      itemFormView.populateForm(existingItem);
-    }
-    itemFormView.addHandlerSubmit((payload) =>
-      controlSaveListing(payload, existingItem?.id ?? null),
-    );
+    await controlInitFormPage();
     return;
   }
 

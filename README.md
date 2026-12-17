@@ -13,10 +13,10 @@
 
 | Name | Role | GitHub Username |
 | :--- | :--- | :--- |
-| Arlem Ace Tinambacan | Team Lead / Repo Owner | `@arlemacetinambacan-student` |
-| *(Member 2)* | *(e.g., UI & Styling)* | `@username2` |
-| *(Member 3)* | *(e.g., JavaScript & Interactivity)* | `@username3` |
-| *(Member 4)* | *(e.g., Documentation & QA)* | `@username4` |
+| Arlem Ace Tinambacan | Team Lead / Repo Owner & Full-Stack Architecture | `@arlemacetinambacan-student` |
+| Von Cabrera | Frontend UI, Semantic HTML & Responsive Styling | *(add GitHub username)* |
+| Janslee Matucol | Client-Side Logic, MVC Views & Testing | *(add GitHub username)* |
+| Kenon Malintad | Backend REST API, MySQL Database & Documentation | *(add GitHub username)* |
 
 ---
 
@@ -24,21 +24,35 @@
 
 ```text
 .
+├── server/
+│   ├── server.js               # HTTP server entry point (PORT 3000)
+│   ├── app.js                  # Express app & explicit middleware order
+│   ├── routes/
+│   │   └── listings.routes.js  # express.Router CRUD endpoints under /api/listings
+│   ├── middleware/
+│   │   ├── logger.js           # Request logger (method, URL, status, latency)
+│   │   ├── notFound.js         # 404 JSON handler for unmatched routes
+│   │   └── errorHandler.js     # 4-argument centralized error handler
+│   ├── data/
+│   │   ├── listingsStore.js    # Async JSON-file store (swapped to MySQL in Activity 6)
+│   │   └── listings.json       # Seeded local JSON data store
+│   └── utils/
+│       └── httpError.js        # Custom HttpError class with status codes
 ├── public/
-│   ├── index.html          # List page: catalog, filters, captioned guide video
-│   ├── detail.html         # Detail page: full item view & safety checklist
-│   ├── item-form.html      # Create / Edit listing page with inline prevalidation
-│   ├── auth.html           # Login / Register page with inline prevalidation
+│   ├── index.html              # List page: catalog, filters, captioned guide video
+│   ├── detail.html             # Detail page: full item view, calculator & safety checklist
+│   ├── item-form.html          # Create / Edit listing page with inline prevalidation
+│   ├── auth.html               # Login / Register page with inline prevalidation
 │   ├── css/
-│   │   ├── tokens.css      # Cascade layers & DOrSU emerald design tokens
-│   │   ├── base.css        # Element defaults, accessibility, and form styles
-│   │   └── components.css  # Responsive layout & component styles
+│   │   ├── tokens.css          # Cascade layers & DOrSU emerald design tokens
+│   │   ├── base.css            # Element defaults, accessibility, and form styles
+│   │   └── components.css      # Responsive layout, calculator & spinner styles
 │   ├── js/
-│   │   ├── data.js         # Read-only seed campus listings (single responsibility)
-│   │   ├── logic.js        # Pure business rules (no DOM), Intl PHP & date formatters
-│   │   ├── validation.js   # Pure field validation rules (no DOM; shares logic.js bounds)
-│   │   ├── model.js        # Centralized MVC application state (no DOM)
-│   │   ├── controller.js   # Pure MVC controller connecting model and views
+│   │   ├── data.js             # Read-only seed campus listings (single responsibility)
+│   │   ├── logic.js            # Pure business rules (no DOM), Intl PHP & date formatters
+│   │   ├── validation.js       # Pure field validation rules (no DOM; shares logic.js bounds)
+│   │   ├── model.js            # MVC application state using fetch() against /api/listings
+│   │   ├── controller.js       # Async MVC controller connecting model and views
 │   │   └── views/
 │   │       ├── View.js            # Base class (render, renderError, renderSpinner)
 │   │       ├── ListingGridView.js # Catalog card grid (extends View)
@@ -47,29 +61,28 @@
 │   │       ├── ItemFormView.js    # Create/Edit listing form (extends View)
 │   │       └── AuthView.js        # Login/Register forms (extends View)
 │   └── assets/
-│       ├── images/         # Lightweight WebP hero, poster & product images
-│       └── media/          # Captioned MP4 safety guide + WebVTT track
-├── docs/                   # Documentation drafts, screenshots, and final PDF
-├── AI_LOG.md               # Log of all AI-assisted work (minimum 8 entries)
-├── .gitignore              # Ignored local/OS/editor files
-└── README.md               # Project overview and team workflow guide
+│       ├── images/             # Lightweight WebP hero, poster & product images
+│       └── media/              # Captioned MP4 safety guide + WebVTT track
+├── requests.http               # REST Client test file covering all endpoints & errors
+├── docs/                       # Documentation drafts, screenshots, and final PDF
+├── package.json                # Node.js ES modules config & Express dependency
+├── AI_LOG.md                   # Log of all AI-assisted work (minimum 8 entries)
+├── .gitignore                  # Ignored local/OS/editor/node_modules/.env files
+└── README.md                   # Project overview and team workflow guide
 ```
 
 ---
 
 ## Running Locally
 
-Because the frontend uses native ES modules (`<script type="module">`), serve the `public/` folder over HTTP rather than opening files directly via `file://`:
+Install dependencies and start the Express server (which serves both `public/` via `express.static` and the `/api/listings` REST API):
 
 ```bash
-# Option 1: Python (built-in)
-python -m http.server 8000 --directory public
-
-# Option 2: Node.js
-npx serve public
+npm install
+npm run dev
 ```
 
-Then open `http://localhost:8000` in your browser.
+Then open `http://localhost:3000` in your browser. *(On Windows PowerShell with restricted script policies, use `npm.cmd install` and `npm.cmd run dev`.)*
 
 ---
 
@@ -110,7 +123,7 @@ git push origin main --tags
 - [x] `activity-2` — Client-side Application Logic (pure business rules module `logic.js`, throwing validation + `try/catch` UI handling, `Intl.NumberFormat` PHP & `Intl.DateTimeFormat`)
 - [x] `activity-3` — Web Application Design with MVC (`model.js`, `controller.js`, base `View` class with `render`/`renderError`/`renderSpinner`, 5 publisher–subscriber views, targeted DOM updates)
 - [x] `activity-4` — Consolidation and Review (audit & 4 before/after fixes: `438ef4c`, `c68df86`, `d7d9f46`, `74c3b7a`)
-- [ ] `activity-5` — Node.js and Express (`express.static`, `/api` Router CRUD, middleware stack, `fetch`, `requests.http`)
+- [x] `activity-5` — Node.js and Express (`express.static('public')`, `/api/listings` `express.Router` CRUD, middleware stack, `async/await`, `fetch` in `model.js`, `requests.http`)
 - [ ] `activity-6` — Database and Basic Auth (MySQL persistence, seed script, `bcrypt`, JWT auth, 403 ownership checks, `.env` & `.env.example`)
 
 ---

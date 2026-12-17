@@ -15,7 +15,7 @@ This document records all meaningful AI assistance used during development of ou
 | 3 | 2026-12-17 | Arlem Ace Tinambacan | `activity-2` | Antigravity (Gemini) | Pure business-rules module (`logic.js`), `try/catch` UI calculator, `Intl.NumberFormat` PHP & `Intl.DateTimeFormat` |
 | 4 | 2026-12-17 | Arlem Ace Tinambacan | `activity-3` | Antigravity (Gemini) | Refactored frontend into strict MVC (`model.js`, `controller.js`, base `View` + 5 publisher–subscriber views) |
 | 5 | 2026-12-17 | Arlem Ace Tinambacan | `activity-4` | Antigravity (Gemini) | Consolidation audit: removed dead storage code, purified `validation.js`, isolated `controller.js`, added delete confirm |
-| 6 | YYYY-MM-DD | *(Member)* | `activity-5` | *(Tool)* | *(Brief topic)* |
+| 6 | 2026-12-17 | Arlem Ace Tinambacan | `activity-5` | Antigravity (Gemini) | Built Express ES-module server, `/api/listings` CRUD router, middleware stack, `fetch` integration, and `requests.http` |
 | 7 | YYYY-MM-DD | *(Member)* | `activity-6` | *(Tool)* | *(Brief topic)* |
 | 8 | YYYY-MM-DD | *(Member)* | Polish & Docs | *(Tool)* | *(Accessibility/QA/Documentation review)* |
 
@@ -182,3 +182,31 @@ This document records all meaningful AI assistance used during development of ou
 
 ### Verification & Understanding
 - Executed an automated Node.js audit script confirming zero `document`/`window` references in `data.js`, `logic.js`, `validation.js`, `model.js`, and `controller.js`, zero `model.js`/`data.js` imports in `views/`, zero `var` or global assignments, and passing unit tests on `logic.js`, `validation.js`, and `model.js`.
+
+---
+
+## Entry 6 — Activity 5: Express REST API, Middleware Pipeline, `fetch()` & `requests.http`
+
+- **Date:** 2026-12-17
+- **Team Member:** Arlem Ace Tinambacan (`@arlemacetinambacan-student`)
+- **Activity / Tag:** `activity-5`
+- **AI Tool Used:** Antigravity (Gemini)
+- **Files Affected:** `package.json`, `package-lock.json`, `server/app.js`, `server/server.js`, `server/routes/listings.routes.js`, `server/middleware/logger.js`, `server/middleware/notFound.js`, `server/middleware/errorHandler.js`, `server/data/listingsStore.js`, `server/utils/httpError.js`, `public/js/model.js`, `public/js/controller.js`, `requests.http`, `README.md`
+
+### Prompt / Goal
+> Built Activity 5 (Node.js and Express) for DOrSU CampusMart: initialized an ES-module Express server serving `public/` via `express.static`, created a Router-based `/api/listings` CRUD API with proper HTTP status codes and `async/await` handlers, wired logger/JSON/404/error middleware in explicit order, updated the MVC front-end `model.js` to load and persist data via `fetch`, and wrote `requests.http` covering both success and failure cases.
+
+### What the AI Provided
+- Built `server/app.js` with ordered middleware (`requestLogger` → `express.json()` → `express.static('public')` → `/api/listings` router → `notFoundHandler` → 4-argument `errorHandler`).
+- Implemented `server/routes/listings.routes.js` reusing the pure `validateListingPayload` validator from `public/js/logic.js` on the server so invalid payloads return `400 Bad Request` even when clients bypass browser forms.
+- Switched `public/js/model.js` and `public/js/controller.js` to `fetch()` + `async/await` with `AbortSignal.timeout(8_000)` — requiring zero edits to any of the 5 View classes.
+- Created `requests.http` testing `GET`, filtered `GET`, `GET /:id`, `POST`, `PUT`, `PATCH`, `DELETE`, invalid payloads (`400`), malformed JSON (`400`), missing IDs (`404`), and unknown routes (`404`).
+
+### What We Accepted, Modified, or Rejected
+- **Accepted:** Separating `server/app.js` from `server/server.js` so automated HTTP tests can import `app` on an ephemeral port without port conflicts.
+- **Accepted:** Reusing `public/js/logic.js` on the Node.js server to enforce identical business rules server-side without code duplication.
+- **Note on Tooling:** On Windows PowerShell with restricted `.ps1` execution policy, `npm install` failed with `UnauthorizedAccess`; using `npm.cmd install` resolved it cleanly and was documented in `README.md`.
+
+### Verification & Understanding
+- Executed a live HTTP test suite against `server/app.js` verifying 15 cases across static serving (`200`), `GET` (`200`/`400`), `GET /:id` (`200`/`404`), `POST` (`201`/`400`), malformed JSON (`400`), `PUT` (`200`/`404`), `PATCH` (`200`), `DELETE` (`204`/`404`), and unmatched routes (`404`).
+- Confirmed understanding of why middleware order matters: `requestLogger` must run first to log everything, `express.json()` before routers to populate `req.body`, `notFoundHandler` after all routes, and the 4-argument `errorHandler` last.
