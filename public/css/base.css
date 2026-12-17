@@ -70,9 +70,9 @@
     color: var(--color-text);
     background-color: var(--color-bg);
     background-image:
-      radial-gradient(ellipse 68% 48% at 10% -6%, rgb(6 95 70 / 0.11), transparent 65%),
-      radial-gradient(ellipse 52% 42% at 92% 4%, rgb(217 119 6 / 0.07), transparent 60%),
-      radial-gradient(ellipse 60% 50% at 50% 100%, rgb(15 118 110 / 0.06), transparent 65%);
+      radial-gradient(ellipse 68% 48% at 12% -8%, rgb(58 80 107 / 0.42), transparent 65%),
+      radial-gradient(ellipse 52% 42% at 90% 6%, rgb(91 192 190 / 0.16), transparent 60%),
+      radial-gradient(ellipse 60% 50% at 50% 100%, rgb(28 37 65 / 0.75), transparent 68%);
     background-attachment: fixed;
     min-block-size: 100dvh;
     display: flex;
@@ -145,21 +145,22 @@
     padding-inline: 0.875rem;
     border: 1.5px solid var(--color-border-strong);
     border-radius: var(--radius-sm);
-    background-color: var(--color-surface);
+    background-color: var(--color-surface-muted);
+    color: var(--color-text);
     transition: border-color 0.16s ease, box-shadow 0.16s ease;
   }
 
   input:not([type="radio"]):not([type="checkbox"]):hover,
   select:hover,
   textarea:hover {
-    border-color: rgb(6 95 70 / 0.55);
+    border-color: rgb(91 192 190 / 0.65);
   }
 
   input:not([type="radio"]):not([type="checkbox"]):focus,
   select:focus,
   textarea:focus {
     border-color: var(--color-primary);
-    box-shadow: 0 0 0 3px rgb(6 95 70 / 0.14);
+    box-shadow: 0 0 0 3px rgb(91 192 190 / 0.22);
   }
 
   textarea {

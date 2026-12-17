@@ -3,58 +3,58 @@
 
 @layer tokens {
   :root {
-    color-scheme: light;
+    color-scheme: dark;
 
-    /* Formal University Marketplace Palette — Deep Emerald, Slate Ink & Alabaster */
-    --color-bg: #f6f9f8;
-    --color-surface: #ffffff;
-    --color-surface-elevated: rgb(255 255 255 / 0.88);
-    --color-surface-glass: rgb(255 255 255 / 0.82);
-    --color-surface-subtle: #ecfdf5;
-    --color-surface-muted: #f1f5f9;
+    /* Custom Midnight Navy & Teal Palette (#0b132b, #1c2541, #3a506b, #5bc0be) */
+    --color-bg: #0b132b;
+    --color-surface: #1c2541;
+    --color-surface-elevated: #232f52;
+    --color-surface-glass: rgb(11 19 43 / 0.84);
+    --color-surface-subtle: rgb(91 192 190 / 0.14);
+    --color-surface-muted: #141c34;
 
-    --color-border: rgb(15 23 42 / 0.09);
-    --color-border-subtle: rgb(15 23 42 / 0.06);
-    --color-border-strong: rgb(15 23 42 / 0.22);
+    --color-border: rgb(91 192 190 / 0.20);
+    --color-border-subtle: rgb(255 255 255 / 0.08);
+    --color-border-strong: #3a506b;
 
-    --color-text: #0f172a;
-    --color-text-secondary: #334155;
-    --color-text-muted: #475569;
+    --color-text: #f8fafc;
+    --color-text-secondary: #cbd5e1;
+    --color-text-muted: #94a3b8;
 
-    --color-primary: #065f46;
-    --color-primary-hover: #064e3b;
-    --color-primary-soft: #d1fae5;
-    --color-primary-contrast: #ffffff;
-    --color-accent: #b45309;
+    --color-primary: #5bc0be;
+    --color-primary-hover: #73d4d2;
+    --color-primary-soft: rgb(91 192 190 / 0.16);
+    --color-primary-contrast: #0b132b;
+    --color-accent: #5bc0be;
 
-    --color-success-bg: #ecfdf5;
-    --color-success-border: #059669;
-    --color-success-text: #065f46;
+    --color-success-bg: rgb(91 192 190 / 0.16);
+    --color-success-border: #5bc0be;
+    --color-success-text: #a7f3f0;
 
-    --color-error-bg: #fef2f2;
-    --color-error-border: #dc2626;
-    --color-error-text: #991b1b;
+    --color-error-bg: rgb(220 38 38 / 0.16);
+    --color-error-border: #f87171;
+    --color-error-text: #fecaca;
 
-    --color-focus: #059669;
+    --color-focus: #5bc0be;
 
-    /* Refined Gradients & Elevation */
-    --gradient-brand: linear-gradient(135deg, #065f46 0%, #047857 55%, #0f766e 100%);
-    --gradient-brand-hover: linear-gradient(135deg, #064e3b 0%, #065f46 60%, #115e59 100%);
-    --gradient-accent-bar: linear-gradient(90deg, #064e3b 0%, #059669 55%, #d97706 100%);
-    --gradient-headline: linear-gradient(135deg, #0f172a 0%, #0f172a 48%, #065f46 100%);
-    --gradient-footer: linear-gradient(180deg, #0b241d 0%, #071914 100%);
+    /* Gradients & Elevation */
+    --gradient-brand: linear-gradient(135deg, #5bc0be 0%, #3fa8a6 100%);
+    --gradient-brand-hover: linear-gradient(135deg, #73d4d2 0%, #5bc0be 100%);
+    --gradient-accent-bar: linear-gradient(90deg, #1c2541 0%, #3a506b 45%, #5bc0be 100%);
+    --gradient-headline: linear-gradient(135deg, #ffffff 0%, #e2e8f0 52%, #5bc0be 100%);
+    --gradient-footer: linear-gradient(180deg, #091024 0%, #060a18 100%);
 
     --glass-blur: blur(16px) saturate(160%);
-    --shadow-xs: 0 1px 2px rgb(15 23 42 / 0.05);
+    --shadow-xs: 0 2px 6px rgb(0 0 0 / 0.25);
     --shadow-sm:
-      0 1px 2px rgb(15 23 42 / 0.04),
-      0 6px 18px -4px rgb(15 23 42 / 0.07);
+      0 2px 6px rgb(0 0 0 / 0.25),
+      0 10px 24px -6px rgb(0 0 0 / 0.42);
     --shadow-md:
-      0 2px 6px rgb(15 23 42 / 0.05),
-      0 14px 32px -6px rgb(15 23 42 / 0.10);
+      0 4px 10px rgb(0 0 0 / 0.30),
+      0 18px 36px -8px rgb(0 0 0 / 0.50);
     --shadow-hover:
-      0 4px 12px rgb(6 95 70 / 0.08),
-      0 18px 36px -8px rgb(6 95 70 / 0.16);
+      0 6px 16px rgb(91 192 190 / 0.14),
+      0 20px 40px -8px rgb(0 0 0 / 0.55);
 
     /* Typography */
     --font-display: "Plus Jakarta Sans", "Inter", system-ui, -apple-system, sans-serif;
