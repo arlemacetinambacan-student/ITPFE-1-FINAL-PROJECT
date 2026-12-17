@@ -269,8 +269,9 @@
 
   .hero-diagram {
     display: flex;
-    justify-content: center;
+    justify-content: flex-end;
     align-items: center;
+    transform: translateX(2.5rem);
   }
 
   .ecosystem-svg {
@@ -880,6 +881,11 @@
     .auth-grid,
     .calc-controls {
       grid-template-columns: minmax(0, 1fr);
+    }
+
+    .hero-diagram {
+      justify-content: center;
+      transform: none;
     }
 
     .filter-bar {
