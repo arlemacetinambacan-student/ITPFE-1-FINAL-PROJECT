@@ -1,0 +1,1948 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DOrSU CampusMart — ITPFE 1 Project Documentation</title>
+  <style>
+    @page {
+      size: A4;
+      margin: 18mm 18mm 18mm 18mm;
+      @top-left {
+        content: "ITPFE 1 – Web Systems and Technologies 2";
+        font-family: "Segoe UI", Arial, sans-serif;
+        font-size: 8.5pt;
+        color: #5a6573;
+      }
+      @top-right {
+        content: "Project Documentation — DOrSU CampusMart";
+        font-family: "Segoe UI", Arial, sans-serif;
+        font-size: 8.5pt;
+        color: #5a6573;
+      }
+      @bottom-center {
+        content: "Page " counter(page);
+        font-family: "Segoe UI", Arial, sans-serif;
+        font-size: 8.5pt;
+        color: #5a6573;
+      }
+    }
+
+    @page :first {
+      @top-left { content: none; }
+      @top-right { content: none; }
+      @bottom-center { content: none; }
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: "Segoe UI", Arial, Helvetica, sans-serif;
+      font-size: 10pt;
+      line-height: 1.48;
+      color: #1f2937;
+      margin: 0;
+      padding: 0;
+      background: #ffffff;
+    }
+
+    .page-break {
+      page-break-before: always;
+      break-before: page;
+    }
+
+    .avoid-break {
+      page-break-inside: avoid;
+      break-inside: avoid;
+    }
+
+    /* Cover Page */
+    .cover {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 252mm;
+      padding: 8mm 2mm;
+    }
+
+    .cover-header {
+      text-align: center;
+      margin-top: 8mm;
+    }
+
+    .cover-header p,
+    .cover-title-block p {
+      text-align: center;
+    }
+
+    .cover-univ {
+      font-size: 13pt;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: #111827;
+      margin: 0;
+    }
+
+    .cover-sub {
+      font-size: 10.5pt;
+      color: #374151;
+      margin: 3px 0;
+    }
+
+    .cover-title-block {
+      text-align: center;
+      margin: 14mm 0 12mm;
+    }
+
+    .cover-doc-label {
+      font-size: 15pt;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      color: #2e7d32;
+      margin: 0 0 8px;
+    }
+
+    .cover-system-name {
+      font-size: 24pt;
+      font-weight: 800;
+      color: #163373;
+      margin: 0 0 8px;
+    }
+
+    .cover-tagline {
+      font-size: 10.5pt;
+      font-style: italic;
+      color: #4b5563;
+      max-width: 148mm;
+      margin: 0 auto;
+    }
+
+    /* Headings */
+    h1 {
+      font-size: 14.5pt;
+      font-weight: 700;
+      color: #2e7d32;
+      border-bottom: 1.5px solid #c8e6c9;
+      padding-bottom: 4px;
+      margin: 0 0 10px;
+    }
+
+    h2 {
+      font-size: 11pt;
+      font-weight: 700;
+      color: #111827;
+      margin: 12px 0 6px;
+      page-break-after: avoid;
+      break-after: avoid;
+    }
+
+    p {
+      margin: 0 0 8px;
+      text-align: justify;
+    }
+
+    ul, ol {
+      margin: 4px 0 10px 18px;
+      padding: 0;
+    }
+
+    li {
+      margin-bottom: 4px;
+    }
+
+    .meta-line {
+      font-size: 9.5pt;
+      color: #374151;
+      margin: 0 0 6px;
+      text-align: left;
+    }
+
+    .meta-line strong {
+      color: #111827;
+    }
+
+    .meta-line a {
+      color: #1d4ed8;
+      text-decoration: none;
+      word-break: break-all;
+    }
+
+    /* Tables */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 6px 0 12px;
+      font-size: 9pt;
+    }
+
+    th, td {
+      border: 1px solid #cbd5e1;
+      padding: 6px 8px;
+      vertical-align: top;
+      text-align: left;
+    }
+
+    th {
+      background: #e6f2e8;
+      color: #1b4332;
+      font-weight: 700;
+    }
+
+    tr:nth-child(even) td {
+      background: #fafcfb;
+    }
+
+    table.blank-form td {
+      background: #ffffff !important;
+      padding: 4.5px 7px;
+      height: 20px;
+    }
+
+    table.eval-table th,
+    table.eval-table td {
+      padding: 4px 7px;
+      font-size: 8.6pt;
+    }
+
+    .center {
+      text-align: center;
+    }
+
+    /* Code blocks */
+    pre {
+      background: #f3f4f6;
+      border: 1px solid #d1d5db;
+      border-left: 3px solid #2e7d32;
+      border-radius: 4px;
+      padding: 8px 10px;
+      font-family: Consolas, "Courier New", monospace;
+      font-size: 8.2pt;
+      line-height: 1.4;
+      overflow-x: hidden;
+      white-space: pre-wrap;
+      word-break: break-word;
+      margin: 6px 0 8px;
+      color: #111827;
+    }
+
+    code {
+      font-family: Consolas, "Courier New", monospace;
+      font-size: 8.6pt;
+      background: #f1f5f9;
+      padding: 1px 3px;
+      border-radius: 3px;
+      color: #0f172a;
+    }
+
+    /* Figures */
+    figure {
+      margin: 8px 0 12px;
+      text-align: center;
+      page-break-inside: avoid;
+      break-inside: avoid;
+    }
+
+    figure img {
+      max-width: 100%;
+      max-height: 98mm;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
+      object-fit: contain;
+    }
+
+    figcaption {
+      font-size: 8.8pt;
+      color: #374151;
+      margin-top: 5px;
+    }
+
+    .feedback-box {
+      border: 1px solid #cbd5e1;
+      height: 44mm;
+      margin: 6px 0 14px;
+      background: #ffffff;
+    }
+
+    .small-note {
+      font-size: 8.5pt;
+      color: #4b5563;
+      font-style: italic;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== COVER PAGE ==================== -->
+  <section class="cover">
+    <div>
+      <div class="cover-header">
+        <p class="cover-univ">DAVAO ORIENTAL STATE UNIVERSITY</p>
+        <p class="cover-sub">Faculty of Computing, Engineering, and Technology</p>
+        <p class="cover-sub">ITPFE 1 – Web Systems and Technologies 2</p>
+        <p class="cover-sub">1st Semester, A.Y. 2026–2027</p>
+      </div>
+
+      <div class="cover-title-block">
+        <p class="cover-doc-label">PROJECT DOCUMENTATION</p>
+        <p class="cover-system-name">DOrSU CampusMart</p>
+        <p class="cover-tagline">
+          A student-to-student campus marketplace where Davao Oriental State University students easily list, price in PHP, and sell pre-loved academic and boarding-house essentials to classmates.
+        </p>
+      </div>
+
+      <h2>Team members</h2>
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 30%;">Name</th>
+            <th style="width: 40%;">Role</th>
+            <th style="width: 30%;">GitHub username</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Arlem Ace Tinambacan</strong> (Lead)</td>
+            <td>Team lead / repo owner &amp; Full-Stack Architecture</td>
+            <td><code>@arlemacetinambacan-student</code></td>
+          </tr>
+          <tr>
+            <td>Von Cabrera</td>
+            <td>Frontend UI, Semantic HTML &amp; Responsive Styling</td>
+            <td><code>@vonptc</code></td>
+          </tr>
+          <tr>
+            <td>Janslee Matucol</td>
+            <td>Client-Side Logic, MVC Views &amp; Testing</td>
+            <td><code>@jansleematucol-bit</code></td>
+          </tr>
+          <tr>
+            <td>Kenon Malintad</td>
+            <td>Backend REST API, MySQL Database &amp; Documentation</td>
+            <td><code>@kenonmalintad-dotcom</code></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <table style="margin-top: 14px;">
+        <thead>
+          <tr>
+            <th style="width: 32%;">Item</th>
+            <th style="width: 68%;">Details</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Section</td>
+            <td>BSIT 3E</td>
+          </tr>
+          <tr>
+            <td>Repository URL</td>
+            <td>https://github.com/arlemacetinambacan-student/ITPFE-1-FINAL-PROJECT</td>
+          </tr>
+          <tr>
+            <td>Deployed URL (optional)</td>
+            <td>Local Node.js + XAMPP MySQL (<code>http://localhost:3000</code>)</td>
+          </tr>
+          <tr>
+            <td>Date submitted</td>
+            <td>December 18, 2026</td>
+          </tr>
+          <tr>
+            <td>Instructor</td>
+            <td>Kaarlo Ruy P. Sasiang</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ==================== SECTION 1: PROJECT OVERVIEW ==================== -->
+  <section class="page-break">
+    <h1>1. Project Overview</h1>
+
+    <h2>1.1 Problem statement</h2>
+    <p>
+      Every semester at Davao Oriental State University (DOrSU), students accumulate textbooks, scientific calculators, laboratory gowns, uniforms, drafting kits, and boarding-house gear that they no longer need. Without a dedicated campus platform, students rely on scattered Facebook groups and Messenger threads where posts quickly get buried, prices and conditions are inconsistent, and meetup locations are unclear. DOrSU CampusMart solves this by providing a structured, searchable student marketplace priced transparently in Philippine Pesos (PHP) with designated safe daytime campus meetup spots.
+    </p>
+
+    <h2>1.2 Target users</h2>
+    <table>
+      <thead>
+        <tr>
+          <th style="width: 28%;">User type</th>
+          <th style="width: 72%;">What they need to do in the system</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Student (Buyer / Seller)</strong></td>
+          <td>Browse and filter campus listings by keyword, category, and condition; inspect item details and compute shared group/discount costs in PHP; register and log in; upload a real item photo to post a listing; and edit or delete only their own listings.</td>
+        </tr>
+        <tr>
+          <td><strong>Admin</strong></td>
+          <td>Review campus listings, moderate or remove inappropriate or outdated posts across accounts when needed, and verify seeded catalog data.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>1.3 Objectives</h2>
+    <ol>
+      <li>Allow DOrSU students to post items they no longer need with a real uploaded photo, PHP price, condition, and campus pickup spot.</li>
+      <li>Provide fast search, category pills, condition filtering, and pagination so classmates can find affordable essentials quickly.</li>
+      <li>Include a pure client-side PHP Deal &amp; Group Split Calculator with <code>Intl.NumberFormat</code> and <code>Intl.DateTimeFormat</code> formatting.</li>
+      <li>Implement a clean vanilla JavaScript MVC frontend connected to a Node.js + Express REST API backed by a relational MySQL database.</li>
+      <li>Protect user accounts and write operations using <code>bcrypt</code> password hashing, JWT authentication, and <code>403 Forbidden</code> ownership enforcement.</li>
+    </ol>
+
+    <h2>1.4 Scope and limitations</h2>
+    <p>
+      <strong>Scope:</strong> DOrSU CampusMart covers user registration/login, browsing paginated and filtered listings, viewing item details with a shared-cost calculator, uploading item photos (JPG, PNG, WebP up to 4 MB), and full CRUD management of student listings persisted in MySQL.
+    </p>
+    <p>
+      <strong>Limitations:</strong> The system deliberately does not process online payments, escrow, courier shipping, or real-time chat. All transactions are completed in person at public on-campus meetup locations (Main Gate, University Library, FCET Building, Student Center, or Covered Court). It is a responsive web application rather than a native mobile app.
+    </p>
+
+    <h2>1.5 Tech stack</h2>
+    <table>
+      <thead>
+        <tr>
+          <th style="width: 28%;">Layer</th>
+          <th style="width: 72%;">What we used</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Front end</td>
+          <td>Semantic HTML5, layered CSS3, vanilla JavaScript (ES modules, strict MVC)</td>
+        </tr>
+        <tr>
+          <td>CSS framework (if any)</td>
+          <td>None (custom responsive CSS using <code>@layer</code>, CSS Grid, Flexbox, and DOrSU Seal Royal Blue &amp; Gold tokens; Plus Jakarta Sans + Inter fonts; Lordicon nav icons)</td>
+        </tr>
+        <tr>
+          <td>Server</td>
+          <td>Node.js, Express 5 (ES modules, <code>"type": "module"</code>)</td>
+        </tr>
+        <tr>
+          <td>Database</td>
+          <td>MySQL (XAMPP / MySQL 8) with <code>mysql2/promise</code> connection pool</td>
+        </tr>
+        <tr>
+          <td>Authentication</td>
+          <td><code>bcrypt</code> (10 salt rounds) + JSON Web Tokens (<code>jsonwebtoken</code>) via <code>Authorization: Bearer</code></td>
+        </tr>
+        <tr>
+          <td>Other packages</td>
+          <td><code>dotenv</code> for environment variables</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- ==================== SECTION 2: SYSTEM FEATURES ==================== -->
+  <section class="page-break">
+    <h1>2. System Features</h1>
+    <table>
+      <thead>
+        <tr>
+          <th style="width: 6%;" class="center">#</th>
+          <th style="width: 26%;">Feature</th>
+          <th style="width: 56%;">Description</th>
+          <th style="width: 12%;" class="center">Activity</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="center">1</td>
+          <td>Responsive 4-Page Marketplace UI</td>
+          <td>Semantic HTML5 pages for Catalog (<code>index.html</code>), Item Detail (<code>detail.html</code>), Post/Edit Form (<code>item-form.html</code>), and Account Auth (<code>auth.html</code>) styled with DOrSU Royal Blue &amp; Gold.</td>
+          <td class="center">1</td>
+        </tr>
+        <tr>
+          <td class="center">2</td>
+          <td>Inline Form Prevalidation</td>
+          <td>Real-time validation on blur/input/submit with accessible <code>aria-invalid</code> states and inline error messages for both item and auth forms.</td>
+          <td class="center">1</td>
+        </tr>
+        <tr>
+          <td class="center">3</td>
+          <td>PHP Deal &amp; Group Split Calculator</td>
+          <td>Pure business-logic calculator on the item detail page computing subtotals, negotiated discounts, and per-person split shares formatted via <code>Intl.NumberFormat</code> (PHP) and <code>Intl.DateTimeFormat</code>.</td>
+          <td class="center">2</td>
+        </tr>
+        <tr>
+          <td class="center">4</td>
+          <td>Search, Category Pills &amp; Condition Filters</td>
+          <td>Instant filtering by keyword, quick category pill, and item condition, rendered via targeted MVC DOM updates without reloading the page.</td>
+          <td class="center">3, 6</td>
+        </tr>
+        <tr>
+          <td class="center">5</td>
+          <td>Two-Step Inline Delete Confirmation</td>
+          <td>Accessible in-place confirmation ("Delete Listing" → "Confirm Delete?") on the detail page that prevents accidental deletion without blocking browser popups.</td>
+          <td class="center">4</td>
+        </tr>
+        <tr>
+          <td class="center">6</td>
+          <td>RESTful CRUD API &amp; <code>fetch()</code> Sync</td>
+          <td>Express Router endpoints under <code>/api/listings</code> supporting full Create, Read, Update (PUT/PATCH), and Delete with proper HTTP status codes.</td>
+          <td class="center">5</td>
+        </tr>
+        <tr>
+          <td class="center">7</td>
+          <td>MySQL Persistence &amp; Database Seeding</td>
+          <td>Relational <code>users</code> and <code>listings</code> tables linked by <code>owner_id</code> foreign key, reproducible via <code>npm run seed</code> (3 users, 10 listings).</td>
+          <td class="center">6</td>
+        </tr>
+        <tr>
+          <td class="center">8</td>
+          <td>Student Registration, Login &amp; Session UI</td>
+          <td><code>bcrypt</code>-hashed credentials, JWT Bearer token issuance, persistent session panel with Log Out, and live header account indicator across all pages.</td>
+          <td class="center">6</td>
+        </tr>
+        <tr>
+          <td class="center">9</td>
+          <td>Ownership Enforcement (<code>403</code>) &amp; Roles</td>
+          <td>Server verifies JWT (<code>401</code> if missing/invalid) and ensures only the listing owner or an <code>admin</code> can edit or delete a record (<code>403 Forbidden</code> otherwise).</td>
+          <td class="center">6</td>
+        </tr>
+        <tr>
+          <td class="center">10</td>
+          <td>Drag-and-Drop Item Photo Upload</td>
+          <td>Students upload a real photo of their item (JPG, PNG, WebP up to 4 MB) via a drag-and-drop card with live preview and protected <code>POST /api/uploads</code> storage.</td>
+          <td class="center">6</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- ==================== SECTION 3: ACTIVITY 1 ==================== -->
+  <section class="page-break">
+    <h1>3. Activity 1 — Web Essentials and Modern JavaScript</h1>
+    <p class="meta-line"><strong>Syllabus coverage:</strong> Weeks 2–3</p>
+    <p class="meta-line">
+      <strong>Git tag:</strong> <code>activity-1</code> &nbsp;|&nbsp;
+      <strong>Commit link:</strong>
+      <a href="https://github.com/arlemacetinambacan-student/ITPFE-1-FINAL-PROJECT/commit/436a3c8c892864275a002d402b3f4fecde2afc8d">github.com/arlemacetinambacan-student/ITPFE-1-FINAL-PROJECT/commit/436a3c8</a>
+    </p>
+
+    <h2>3.1 Requirements checklist</h2>
+    <table>
+      <thead>
+        <tr>
+          <th style="width: 44%;">Requirement</th>
+          <th style="width: 12%;" class="center">Done</th>
+          <th style="width: 44%;">Where in the code (file)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Semantic HTML5 pages: list, detail, create/edit form, login/register</td>
+          <td class="center">Yes</td>
+          <td><code>public/index.html</code>, <code>public/detail.html</code>, <code>public/item-form.html</code>, <code>public/auth.html</code></td>
+        </tr>
+        <tr>
+          <td>Responsive CSS</td>
+          <td class="center">Yes</td>
+          <td><code>public/css/tokens.css</code>, <code>public/css/base.css</code>, <code>public/css/components.css</code></td>
+        </tr>
+        <tr>
+          <td>At least one image and one <code>&lt;video&gt;</code> or <code>&lt;audio&gt;</code> element, with alt text or captions</td>
+          <td class="center">Yes</td>
+          <td><code>public/assets/images/*.webp</code> (descriptive <code>alt</code>); captioned <code>&lt;video&gt;</code> + <code>campus-guide.vtt</code> at tag <code>activity-1</code> (<code>public/assets/media/</code>)</td>
+        </tr>
+        <tr>
+          <td>JavaScript loaded as ES modules (<code>type="module"</code>)</td>
+          <td class="center">Yes</td>
+          <td>All 4 HTML pages load <code>&lt;script type="module" src="./js/controller.js"&gt;</code> (initially page modules at tag <code>activity-1</code>)</td>
+        </tr>
+        <tr>
+          <td>ES6+ syntax: <code>let</code>/<code>const</code>, arrow functions, template literals, destructuring, <code>import</code>/<code>export</code></td>
+          <td class="center">Yes</td>
+          <td><code>public/js/validation.js</code>, <code>public/js/data.js</code>, <code>public/js/logic.js</code>, <code>public/js/model.js</code></td>
+        </tr>
+        <tr>
+          <td>Form prevalidation with inline error messages</td>
+          <td class="center">Yes</td>
+          <td><code>public/js/validation.js</code>, <code>public/js/views/ItemFormView.js</code>, <code>public/js/views/AuthView.js</code></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>3.2 What we built</h2>
+    <p>
+      In Activity 1, we created the four semantic HTML5 pages of DOrSU CampusMart inside <code>public/</code> so that client assets remain cleanly separated from future backend code. Each page uses landmark elements (<code>&lt;header&gt;</code>, <code>&lt;nav&gt;</code>, <code>&lt;main&gt;</code>, <code>&lt;section&gt;</code>, <code>&lt;article&gt;</code>, <code>&lt;footer&gt;</code>) and a skip link for keyboard users. Styling is organized into three layered stylesheets (<code>tokens.css</code>, <code>base.css</code>, <code>components.css</code>) using CSS custom properties, CSS Grid, and Flexbox so the layout adapts smoothly from mobile screens to desktop monitors.
+    </p>
+    <p>
+      All JavaScript runs as native ES modules (<code>type="module"</code>) using modern ES6+ features. Both the Post/Edit Item form and the Login/Register forms validate inputs inline on blur, input, and submit, displaying descriptive error messages next to invalid fields and focusing the first invalid control.
+    </p>
+
+    <h2>3.3 Media used</h2>
+    <table>
+      <thead>
+        <tr>
+          <th style="width: 34%;">Media file</th>
+          <th style="width: 24%;">Type and format</th>
+          <th style="width: 42%;">Why this format</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><code>public/assets/images/item-*.webp</code> (10 photos)</td>
+          <td>Image (WebP)</td>
+          <td>Provides crisp photographic item previews at much smaller file sizes than PNG/JPEG for fast loading on student mobile data.</td>
+        </tr>
+        <tr>
+          <td><code>public/assets/media/campus-guide.mp4</code> &amp; <code>campus-guide.vtt</code></td>
+          <td>Video (MP4 H.264/AAC) + WebVTT captions</td>
+          <td>Universally supported across modern browsers with synchronized captions and transcript for accessibility (preserved in repo and tag <code>activity-1</code>).</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="avoid-break">
+      <h2>3.4 Key code</h2>
+      <pre>// public/js/validation.js — ES6+ inline field validation rules
+export const validateItemField = (name, value) =&gt; {
+  const trimmed = String(value ?? "").trim();
+
+  switch (name) {
+    case "title":
+      if (trimmed.length === 0) return "Enter an item title.";
+      if (trimmed.length &lt; 5) return "Item title must be at least 5 characters.";
+      if (trimmed.length &gt; 80) return "Item title must be 80 characters or fewer.";
+      return "";
+    case "price": {
+      if (trimmed === "") return "Enter a price in PHP.";
+      const amount = Number(trimmed);
+      if (!Number.isInteger(amount) || amount &lt; MIN_LISTING_PRICE || amount &gt; MAX_LISTING_PRICE) {
+        return `Price must be a whole number between PHP ${MIN_LISTING_PRICE} and PHP ${MAX_LISTING_PRICE}.`;
+      }
+      return "";
+    }
+    default:
+      return trimmed ? "" : "This field is required.";
+  }
+};</pre>
+      <p>
+        <strong>Explanation:</strong> The function uses <code>const</code>, arrow syntax, nullish coalescing (<code>??</code>), and template literals to check each form field. Returning an empty string signals a valid field, while returning a text message tells the view to mark the input with <code>aria-invalid="true"</code> and show the message inline.
+      </p>
+    </div>
+
+    <h2>3.5 Screenshots</h2>
+    <figure>
+      <img src="./screenshots/fig1-home.png" alt="DOrSU CampusMart homepage showing hero section, Buy/Sell diagram, and navigation bar" />
+      <figcaption><strong>Figure 1.</strong> DOrSU CampusMart homepage (<code>public/index.html</code>) featuring semantic layout, DOrSU Royal Blue &amp; Gold styling, Lordicon navigation, and custom Buy/Sell campus hub diagram.</figcaption>
+    </figure>
+
+    <h2>3.6 Challenges and solutions</h2>
+    <table>
+      <thead>
+        <tr>
+          <th style="width: 45%;">Challenge we met</th>
+          <th style="width: 55%;">How we solved it</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Password toggle button changed both its text label and <code>aria-pressed</code>, causing confusing screen-reader output.</td>
+          <td>Kept a consistent accessible label ("Show password") paired with <code>aria-pressed="true"/"false"</code> so assistive tech announces state cleanly.</td>
+        </tr>
+        <tr>
+          <td>Deciding where to place frontend files before adding the Node.js server later.</td>
+          <td>Placed all frontend assets inside <code>public/</code> from Activity 1 so <code>express.static("public")</code> in Activity 5 never exposes server code or <code>.env</code>.</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- ==================== SECTION 4: ACTIVITY 2 ==================== -->
+  <section class="page-break">
+    <h1>4. Activity 2 — Client-side Application Logic</h1>
+    <p class="meta-line"><strong>Syllabus coverage:</strong> Week 4</p>
+    <p class="meta-line">
+      <strong>Git tag:</strong> <code>activity-2</code> &nbsp;|&nbsp;
+      <strong>Commit link:</strong>
+      <a href="https://github.com/arlemacetinambacan-student/ITPFE-1-FINAL-PROJECT/commit/68c25e49ca3978ef966d0c787b86d2309a088941">github.com/arlemacetinambacan-student/ITPFE-1-FINAL-PROJECT/commit/68c25e4</a>
+    </p>
+
+    <h2>4.1 Requirements checklist</h2>
+    <table>
+      <thead>
+        <tr>
+          <th style="width: 48%;">Requirement</th>
+          <th style="width: 12%;" class="center">Done</th>
+          <th style="width: 40%;">Where in the code (file)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Business rules written as pure functions in their own module (no DOM code)</td>
+          <td class="center">Yes</td>
+          <td><code>public/js/logic.js</code></td>
+        </tr>
+        <tr>
+          <td>Functions validate inputs and throw errors for invalid values</td>
+          <td class="center">Yes</td>
+          <td><code>public/js/logic.js</code></td>
+        </tr>
+        <tr>
+          <td>UI catches errors with <code>try/catch</code> and shows a message</td>
+          <td class="center">Yes</td>
+          <td><code>public/js/controller.js</code>, <code>public/js/views/DetailView.js</code></td>
+        </tr>
+        <tr>
+          <td>Money formatted with <code>Intl.NumberFormat</code> (PHP)</td>
+          <td class="center">Yes</td>
+          <td><code>public/js/logic.js</code> (<code>formatPhp</code>)</td>
+        </tr>
+        <tr>
+          <td>Dates formatted with <code>Intl.DateTimeFormat</code></td>
+          <td class="center">Yes</td>
+          <td><code>public/js/logic.js</code> (<code>formatCampusDate</code>)</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>4.2 What we built</h2>
+    <p>
+      In Activity 2, we isolated all marketplace business calculations and formatting rules into <code>public/js/logic.js</code> with zero DOM references. This allows the exact same module to run in both the browser and Node.js (and later be reused directly on our Express server in Activity 5). On the item detail page, students can use the Student Deal &amp; Group Split Calculator to enter quantity, a negotiated discount percentage, and the number of classmates splitting the cost.
+    </p>
+    <p>
+      Whenever an invalid value is entered—such as a negative price, a discount above 50%, or a group size of 0—the pure function throws a descriptive <code>Error</code>. The controller catches the error inside a <code>try/catch</code> block and tells <code>DetailView</code> to display a friendly inline warning without crashing the page.
+    </p>
+
+    <h2>4.3 Pure functions</h2>
+    <table>
+      <thead>
+        <tr>
+          <th style="width: 24%;">Function</th>
+          <th style="width: 24%;">Inputs</th>
+          <th style="width: 22%;">Returns</th>
+          <th style="width: 30%;">Throws an error when</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><code>formatPhp</code></td>
+          <td><code>amount</code> (number)</td>
+          <td>Formatted PHP string (e.g. <code>₱1,250.00</code>)</td>
+          <td><code>amount</code> is not finite or is negative</td>
+        </tr>
+        <tr>
+          <td><code>formatCampusDate</code></td>
+          <td><code>dateStr</code> (<code>YYYY-MM-DD</code>)</td>
+          <td>Readable date (e.g. <code>Dec 20, 2026</code>)</td>
+          <td>Date string is malformed or impossible (e.g. <code>2026-02-30</code>)</td>
+        </tr>
+        <tr>
+          <td><code>computePickupStatus</code></td>
+          <td><code>pickupDateStr</code>, optional <code>referenceDateStr</code></td>
+          <td><code>{ daysRemaining, label }</code></td>
+          <td>Either date string fails calendar validation</td>
+        </tr>
+        <tr>
+          <td><code>calculateDealSummary</code></td>
+          <td><code>unitPrice</code>, <code>quantity</code>, <code>discountPercent</code></td>
+          <td><code>{ subtotal, discountAmount, finalTotal }</code></td>
+          <td>Price &lt; 0, quantity not integer 1–20, or discount outside 0–50%</td>
+        </tr>
+        <tr>
+          <td><code>calculatePerPersonShare</code></td>
+          <td><code>totalAmount</code>, <code>groupSize</code></td>
+          <td>Per-student share rounded to 2 decimals</td>
+          <td>Total &lt; 0 or <code>groupSize</code> not integer 1–10</td>
+        </tr>
+        <tr>
+          <td><code>validateListingPayload</code></td>
+          <td><code>raw</code> listing object</td>
+          <td>Sanitized listing payload object</td>
+          <td>Title length, category, price (PHP 20–50,000), pickup spot, date, or description is invalid</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>4.4 Why client-side validation is not enough</h2>
+    <p>
+      Client-side validation improves user experience by catching typos immediately, but it provides zero real security because anyone can disable JavaScript, edit DOM attributes in DevTools, or send raw HTTP requests directly to the API using <code>curl</code>, Postman, or <code>requests.http</code>. A malicious user could submit a negative price, an empty title, or spoof another user's identity if only the browser checked the inputs. Therefore, the Express server must independently re-validate every incoming request body, verify the JWT signature, and enforce record ownership before touching the MySQL database.
+    </p>
+
+    <div class="avoid-break">
+      <h2>4.5 Key code</h2>
+      <pre>// public/js/logic.js — Strict UTC calendar parsing &amp; Intl.DateTimeFormat
+const parseIsoCalendarDate = (dateStr) =&gt; {
+  if (typeof dateStr !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(dateStr.trim())) {
+    throw new Error("Date must use the YYYY-MM-DD format.");
+  }
+  const [year, month, day] = dateStr.trim().split("-").map(Number);
+  const parsed = new Date(Date.UTC(year, month - 1, day));
+  if (
+    Number.isNaN(parsed.getTime()) ||
+    parsed.getUTCFullYear() !== year ||
+    parsed.getUTCMonth() !== month - 1 ||
+    parsed.getUTCDate() !== day
+  ) {
+    throw new Error(`"${dateStr}" is not a valid calendar date.`);
+  }
+  return parsed;
+};
+
+export const formatCampusDate = (dateStr) =&gt; campusDateFormatter.format(parseIsoCalendarDate(dateStr));</pre>
+      <p>
+        <strong>Explanation:</strong> JavaScript's <code>Date</code> normally rolls invalid dates like February 30 into March 2. By constructing the date in UTC and verifying that year, month, and day round-trip identically, <code>parseIsoCalendarDate</code> throws an explicit error on impossible dates before formatting with <code>Intl.DateTimeFormat</code>.
+      </p>
+    </div>
+
+    <h2>4.6 Screenshots</h2>
+    <figure>
+      <img src="./screenshots/fig2-detail.png" alt="DOrSU CampusMart item detail page with PHP pricing and Deal & Group Split Calculator" />
+      <figcaption><strong>Figure 2.</strong> Item Detail page (<code>public/detail.html?id=cm-101</code>) displaying <code>Intl.NumberFormat</code> PHP pricing, <code>Intl.DateTimeFormat</code> pickup dates, and the interactive Student Deal &amp; Group Split Calculator.</figcaption>
+    </figure>
+
+    <h2>4.7 Challenges and solutions</h2>
+    <table>
+      <thead>
+        <tr>
+          <th style="width: 45%;">Challenge we met</th>
+          <th style="width: 55%;">How we solved it</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Clearing a numeric calculator input passed <code>""</code>, which <code>Number("")</code> silently coerced into <code>0</code> instead of triggering validation.</td>
+          <td>Mapped empty strings explicitly to <code>Number.NaN</code> before calling <code>calculateDealSummary</code> so empty inputs throw and display a clear inline error.</td>
+        </tr>
+        <tr>
+          <td>Proving <code>logic.js</code> had zero hidden browser dependencies.</td>
+          <td>Ran <code>public/js/logic.js</code> directly in Node.js (<code>node --input-type=module</code>) with unit assertions covering both valid outputs and thrown errors.</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- ==================== SECTION 5: ACTIVITY 3 ==================== -->
+  <section class="page-break">
+    <h1>5. Activity 3 — Web Application Design with MVC</h1>
+    <p class="meta-line"><strong>Syllabus coverage:</strong> Week 5</p>
+    <p class="meta-line">
+      <strong>Git tag:</strong> <code>activity-3</code> &nbsp;|&nbsp;
+      <strong>Commit link:</strong>
+      <a href="https://github.com/arlemacetinambacan-student/ITPFE-1-FINAL-PROJECT/commit/1744b263edb0477cfa85879b778c5113a9deda43">github.com/arlemacetinambacan-student/ITPFE-1-FINAL-PROJECT/commit/1744b26</a>
+    </p>
+
+    <h2>5.1 Requirements checklist</h2>
+    <table>
+      <thead>
+        <tr>
+          <th style="width: 48%;">Requirement</th>
+          <th style="width: 12%;" class="center">Done</th>
+          <th style="width: 40%;">Where in the code (file)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><code>model.js</code> holds the application state</td>
+          <td class="center">Yes</td>
+          <td><code>public/js/model.js</code></td>
+        </tr>
+        <tr>
+          <td><code>controller.js</code> connects the model and the views</td>
+          <td class="center">Yes</td>
+          <td><code>public/js/controller.js</code></td>
+        </tr>
+        <tr>
+          <td>Base <code>View</code> class (<code>render</code>, <code>renderError</code>, <code>renderSpinner</code>) extended by every view</td>
+          <td class="center">Yes</td>
+          <td><code>public/js/views/View.js</code> and all 5 subclasses</td>
+        </tr>
+        <tr>
+          <td>Publisher–subscriber: views expose <code>addHandler…</code> methods; views never call the model</td>
+          <td class="center">Yes</td>
+          <td><code>public/js/views/*.js</code> wired by <code>public/js/controller.js</code></td>
+        </tr>
+        <tr>
+          <td>Targeted DOM updates that keep form input state</td>
+          <td class="center">Yes</td>
+          <td><code>DetailView.updateBreakdown()</code>, <code>ListingGridView</code>, <code>FilterView.updateResultCount()</code></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>5.2 What we built</h2>
+    <p>
+      In Activity 3, we refactored the four standalone page scripts into a strict Model–View–Controller (MVC) architecture. <code>public/js/model.js</code> owns all application state (listings, active filters, pagination metadata, selected item, calculator state, and authenticated user session) without touching the DOM. A single entry point, <code>public/js/controller.js</code>, detects the current page via <code>View.getActivePage()</code> and connects the model to five view classes that all inherit from <code>View</code>.
+    </p>
+    <p>
+      Because every view uses the publisher–subscriber pattern, views only listen for DOM events and invoke controller callbacks—they never import <code>model.js</code>. When a student types in the search box or adjusts calculator inputs, only the target container (<code>#listing-grid</code> or <code>.calc-breakdown</code>) updates, keeping cursor focus intact.
+    </p>
+
+    <h2>5.3 Folder structure</h2>
+    <pre>public/
+├── index.html, detail.html, item-form.html, auth.html
+├── css/
+│   ├── tokens.css, base.css, components.css
+└── js/
+    ├── data.js          # Seed catalog data &amp; campus option constants
+    ├── logic.js         # Pure business rules &amp; Intl formatters (no DOM)
+    ├── validation.js    # Pure form-field validation rules (no DOM)
+    ├── model.js         # Central state, fetch() API calls &amp; auth session
+    ├── controller.js    # Connects model and views via publisher–subscriber
+    └── views/
+        ├── View.js             # Base class (render, renderError, renderSpinner)
+        ├── ListingGridView.js  # Catalog cards &amp; pagination bar
+        ├── FilterView.js       # Search, category pills, condition &amp; reset
+        ├── DetailView.js       # Item detail, calculator &amp; inline delete
+        ├── ItemFormView.js     # Create/edit form + drag-and-drop photo upload
+        └── AuthView.js         # Login/register tabs &amp; active session panel</pre>
+
+    <h2>5.4 Classes and modules</h2>
+    <table>
+      <thead>
+        <tr>
+          <th style="width: 24%;">Class / module</th>
+          <th style="width: 14%;">Extends</th>
+          <th style="width: 62%;">Responsibility</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><code>View</code></td>
+          <td>—</td>
+          <td>Base class providing <code>render()</code>, <code>renderError()</code>, <code>renderSpinner()</code>, field-error helpers, and shared header auth nav updates.</td>
+        </tr>
+        <tr>
+          <td><code>ListingGridView</code></td>
+          <td><code>View</code></td>
+          <td>Renders paginated listing cards into <code>#listing-grid</code> and exposes <code>addHandlerPageChange()</code>.</td>
+        </tr>
+        <tr>
+          <td><code>FilterView</code></td>
+          <td><code>View</code></td>
+          <td>Manages keyword search, category pills, condition dropdown, and reset button via <code>addHandlerFilter()</code> and <code>addHandlerReset()</code>.</td>
+        </tr>
+        <tr>
+          <td><code>DetailView</code></td>
+          <td><code>View</code></td>
+          <td>Renders full item details, runs targeted <code>updateBreakdown()</code> for the calculator, copy pickup info, and two-step delete via <code>addHandlerDelete()</code>.</td>
+        </tr>
+        <tr>
+          <td><code>ItemFormView</code></td>
+          <td><code>View</code></td>
+          <td>Handles create/edit item form, inline validation, and drag-and-drop photo upload via <code>addHandlerSubmit()</code>.</td>
+        </tr>
+        <tr>
+          <td><code>AuthView</code></td>
+          <td><code>View</code></td>
+          <td>Manages Login/Register tab switching, password reveal, session summary, and <code>addHandlerLogin()</code> / <code>addHandlerRegister()</code> / <code>addHandlerLogout()</code>.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>5.5 Publisher–subscriber flow</h2>
+    <p>
+      <strong>Example (Posting a listing):</strong> User fills out the form and clicks <em>Publish Listing</em> → <code>ItemFormView.addHandlerSubmit</code> validates fields and passes the payload to the subscriber → <code>controlSaveItem</code> in <code>controller.js</code> calls <code>model.saveListing(payload)</code> → <code>model.js</code> uploads the image (if selected) and sends <code>POST /api/listings</code> → controller calls <code>View.navigateTo("./detail.html?id=...")</code> so the newly created listing renders immediately.
+    </p>
+
+    <div class="avoid-break">
+      <h2>5.6 Key code</h2>
+      <pre>// public/js/views/View.js — Base class render() using atomic DOM replacement
+export default class View {
+  _data;
+  _parentElement = null;
+  _errorMessage = "Something went wrong.";
+
+  render(data) {
+    if (!this._parentElement) return;
+    if (!data || (Array.isArray(data) &amp;&amp; data.length === 0)) {
+      this.renderError();
+      return;
+    }
+    this._data = data;
+    const content = this._generateContent();
+    this._clear();
+    if (Array.isArray(content)) {
+      this._parentElement.replaceChildren(...content);
+    } else if (content) {
+      this._parentElement.replaceChildren(content);
+    }
+  }
+}</pre>
+      <p>
+        <strong>Explanation:</strong> Every view subclass inherits <code>render()</code> and only implements <code>_generateContent()</code>. Using <code>replaceChildren()</code> updates the container with real DOM nodes rather than <code>innerHTML</code>, preventing XSS vulnerabilities and keeping rendering consistent across all five views.
+      </p>
+    </div>
+
+    <h2>5.7 Screenshots</h2>
+    <figure>
+      <img src="./screenshots/fig5-catalog.png" alt="DOrSU CampusMart live catalog with category pills, search bar, and paginated item cards" />
+      <figcaption><strong>Figure 3.</strong> MVC Catalog View (<code>ListingGridView</code> + <code>FilterView</code>) displaying quick category pills, keyword search, condition filter, and photorealistic PHP-priced student item cards.</figcaption>
+    </figure>
+
+    <h2>5.8 Challenges and solutions</h2>
+    <table>
+      <thead>
+        <tr>
+          <th style="width: 45%;">Challenge we met</th>
+          <th style="width: 55%;">How we solved it</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Re-rendering the whole detail section on calculator input caused the input field to lose keyboard focus.</td>
+          <td>Added targeted <code>DetailView.updateBreakdown()</code> so only the result list refreshes while the user continues typing smoothly.</td>
+        </tr>
+        <tr>
+          <td>Preventing duplicate event listeners if a view were instantiated multiple times.</td>
+          <td>Exported <code>View</code> as a class to extend, while exporting each concrete view as a singleton instance (<code>export default new DetailView()</code>).</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- ==================== SECTION 6: ACTIVITY 4 ==================== -->
+  <section class="page-break">
+    <h1>6. Activity 4 — Consolidation and Review</h1>
+    <p class="meta-line"><strong>Syllabus coverage:</strong> Week 6</p>
+    <p class="meta-line">
+      <strong>Git tag:</strong> <code>activity-4</code> &nbsp;|&nbsp;
+      <strong>Commit link:</strong>
+      <a href="https://github.com/arlemacetinambacan-student/ITPFE-1-FINAL-PROJECT/commit/c1741aa6a082778539b47d164550801aa480f8a0">github.com/arlemacetinambacan-student/ITPFE-1-FINAL-PROJECT/commit/c1741aa</a>
+    </p>
+
+    <h2>6.1 Requirements checklist</h2>
+    <table>
+      <thead>
+        <tr>
+          <th style="width: 48%;">Requirement</th>
+          <th style="width: 12%;" class="center">Done</th>
+          <th style="width: 40%;">Where in the code (file)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>No DOM code in the logic module</td>
+          <td class="center">Yes</td>
+          <td><code>public/js/logic.js</code>, <code>public/js/validation.js</code></td>
+        </tr>
+        <tr>
+          <td>No model calls inside views</td>
+          <td class="center">Yes</td>
+          <td>All 6 files under <code>public/js/views/</code></td>
+        </tr>
+        <tr>
+          <td>No stray global variables</td>
+          <td class="center">Yes</td>
+          <td>All modules use ES module scope + <code>const</code>/<code>let</code></td>
+        </tr>
+        <tr>
+          <td>One responsibility per module; consistent naming</td>
+          <td class="center">Yes</td>
+          <td><code>data.js</code>, <code>logic.js</code>, <code>validation.js</code>, <code>model.js</code>, <code>controller.js</code></td>
+        </tr>
+        <tr>
+          <td>Problems found are fixed and recorded below</td>
+          <td class="center">Yes</td>
+          <td>4 separate commits recorded in Section 6.3 and <code>AI_LOG.md</code> Entry 5</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>6.2 What we built</h2>
+    <p>
+      Activity 4 focused on an honest architectural audit of the codebase before introducing a backend server. Instead of adding new features, we inspected every module against MVC boundaries, purity rules, and single-responsibility guidelines. We discovered four concrete issues left behind after Activity 3's rapid refactor, fixed each one in its own dedicated commit, and verified the result with an automated Node.js boundary check.
+    </p>
+
+    <h2>6.3 Review findings (before and after)</h2>
+    <table>
+      <thead>
+        <tr>
+          <th style="width: 18%;">Principle checked</th>
+          <th style="width: 32%;">Problem found (before)</th>
+          <th style="width: 36%;">Fix applied (after)</th>
+          <th style="width: 14%;">Commit</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Single responsibility</td>
+          <td><code>data.js</code> still contained old Activity 1 <code>localStorage</code> read/write helpers duplicating <code>model.js</code>.</td>
+          <td>Removed storage functions from <code>data.js</code> so it exports only static seed data and campus option constants.</td>
+          <td><code>438ef4c</code></td>
+        </tr>
+        <tr>
+          <td>Pure logic &amp; DRY</td>
+          <td><code>validation.js</code> mixed DOM helpers (<code>setFieldError</code>, <code>clearFieldError</code>) and duplicated price bounds (<code>20</code>, <code>50000</code>).</td>
+          <td>Moved DOM error helpers to base <code>View.js</code> and imported <code>MIN_LISTING_PRICE</code> / <code>MAX_LISTING_PRICE</code> from <code>logic.js</code>.</td>
+          <td><code>c68df86</code></td>
+        </tr>
+        <tr>
+          <td>Strict MVC boundary</td>
+          <td><code>controller.js</code> directly accessed <code>document.body</code> and <code>window.location</code>; <code>AuthView</code> queried <code>document</code> globally.</td>
+          <td>Moved browser reads/navigation into static <code>View</code> helpers and scoped <code>AuthView</code> queries to <code>this._parentElement</code>.</td>
+          <td><code>d7d9f46</code></td>
+        </tr>
+        <tr>
+          <td>Dead code &amp; UX safety</td>
+          <td><code>model.js</code> had an unused <code>getSelectedListing()</code> export, and clicking Delete immediately erased an item.</td>
+          <td>Removed the unused export and added an accessible two-step inline confirmation ("Delete Listing" → "Confirm Delete?").</td>
+          <td><code>74c3b7a</code></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="avoid-break">
+      <h2>6.4 Key code</h2>
+      <pre>// public/js/views/View.js — Browser &amp; DOM helpers moved out of controller.js
+static getActivePage() {
+  return document.body?.dataset.page ?? "";
+}
+
+static getQueryParam(key) {
+  return new URLSearchParams(window.location.search).get(key);
+}
+
+static navigateTo(url) {
+  window.location.assign(url);
+}</pre>
+      <p>
+        <strong>Explanation:</strong> Moving page detection, URL query parsing, and navigation into static helpers on <code>View</code> keeps <code>controller.js</code> focused purely on coordinating state and views without touching <code>document</code> or <code>window</code> directly.
+      </p>
+    </div>
+
+    <h2>6.5 Screenshots</h2>
+    <figure>
+      <img src="./screenshots/fig3-item-form.png" alt="DOrSU CampusMart Post or Edit Item form with aligned fields and drag-and-drop photo upload" />
+      <figcaption><strong>Figure 4.</strong> Consolidated Post/Edit Item form (<code>public/item-form.html</code>) powered by pure <code>validation.js</code> rules, aligned form controls, and drag-and-drop photo upload.</figcaption>
+    </figure>
+
+    <h2>6.6 Challenges and solutions</h2>
+    <table>
+      <thead>
+        <tr>
+          <th style="width: 45%;">Challenge we met</th>
+          <th style="width: 55%;">How we solved it</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Making delete confirmation safe without using blocking <code>window.confirm()</code> dialogs.</td>
+          <td>Implemented an inline two-step button toggle in <code>DetailView.js</code> that automatically resets to "Delete Listing" on <code>focusout</code>.</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- ==================== SECTION 7: ACTIVITY 5 ==================== -->
+  <section class="page-break">
+    <h1>7. Activity 5 — Node.js and Express</h1>
+    <p class="meta-line"><strong>Syllabus coverage:</strong> Weeks 7–8</p>
+    <p class="meta-line">
+      <strong>Git tag:</strong> <code>activity-5</code> &nbsp;|&nbsp;
+      <strong>Commit link:</strong>
+      <a href="https://github.com/arlemacetinambacan-student/ITPFE-1-FINAL-PROJECT/commit/c064bd2c117ec351e4ecf6f70986a0018e7a79c6">github.com/arlemacetinambacan-student/ITPFE-1-FINAL-PROJECT/commit/c064bd2</a>
+    </p>
+
+    <h2>7.1 Requirements checklist</h2>
+    <table>
+      <thead>
+        <tr>
+          <th style="width: 48%;">Requirement</th>
+          <th style="width: 12%;" class="center">Done</th>
+          <th style="width: 40%;">Where in the code (file)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Express server (ES modules) serves the front end with <code>express.static</code></td>
+          <td class="center">Yes</td>
+          <td><code>package.json</code> (<code>"type": "module"</code>), <code>server/app.js</code>, <code>server/server.js</code></td>
+        </tr>
+        <tr>
+          <td>REST API under <code>/api</code>, routes grouped with <code>express.Router</code></td>
+          <td class="center">Yes</td>
+          <td><code>server/routes/listings.routes.js</code>, <code>auth.routes.js</code>, <code>uploads.routes.js</code></td>
+        </tr>
+        <tr>
+          <td>Full CRUD on the main resource with correct verbs and status codes</td>
+          <td class="center">Yes</td>
+          <td><code>server/routes/listings.routes.js</code> (<code>200</code>, <code>201</code>, <code>204</code>, <code>400</code>, <code>401</code>, <code>403</code>, <code>404</code>)</td>
+        </tr>
+        <tr>
+          <td>Middleware: <code>express.json()</code>, request logger, 404 handler, error-handling middleware</td>
+          <td class="center">Yes</td>
+          <td><code>server/app.js</code>, <code>server/middleware/logger.js</code>, <code>notFound.js</code>, <code>errorHandler.js</code></td>
+        </tr>
+        <tr>
+          <td>Async route handlers with <code>async/await</code></td>
+          <td class="center">Yes</td>
+          <td><code>server/routes/listings.routes.js</code>, <code>auth.routes.js</code>, <code>uploads.routes.js</code></td>
+        </tr>
+        <tr>
+          <td>Front-end model loads and saves data with <code>fetch</code></td>
+          <td class="center">Yes</td>
+          <td><code>public/js/model.js</code> (<code>apiRequest()</code> with <code>AbortSignal.timeout</code>)</td>
+        </tr>
+        <tr>
+          <td><code>requests.http</code> tests every endpoint, including failure cases</td>
+          <td class="center">Yes</td>
+          <td><code>requests.http</code> (19 requests covering success &amp; 400/401/403/404/409 errors)</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>7.2 What we built</h2>
+    <p>
+      In Activity 5, we replaced browser-only storage with a real Node.js + Express 5 backend using ES modules. We separated the Express application factory (<code>server/app.js</code>) from the HTTP listener (<code>server/server.js</code>) so automated tests can import the app cleanly. All listing routes live in an <code>express.Router</code> mounted at <code>/api/listings</code> and reuse <code>validateListingPayload</code> from <code>public/js/logic.js</code> to enforce identical validation rules server-side.
+    </p>
+    <p>
+      Because our frontend already followed strict MVC, switching <code>public/js/model.js</code> to <code>fetch()</code> + <code>async/await</code> required zero edits to any of the five View classes.
+    </p>
+
+    <h2>7.3 API endpoints</h2>
+    <table>
+      <thead>
+        <tr>
+          <th style="width: 10%;">Method</th>
+          <th style="width: 24%;">Endpoint</th>
+          <th style="width: 9%;" class="center">Auth?</th>
+          <th style="width: 31%;">Request body</th>
+          <th style="width: 11%;" class="center">Success</th>
+          <th style="width: 15%;" class="center">Errors</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><code>GET</code></td>
+          <td><code>/api/listings</code></td>
+          <td class="center">No</td>
+          <td>Query: <code>?q=&amp;category=&amp;condition=&amp;page=&amp;limit=</code></td>
+          <td class="center">200</td>
+          <td class="center">400</td>
+        </tr>
+        <tr>
+          <td><code>GET</code></td>
+          <td><code>/api/listings/:id</code></td>
+          <td class="center">No</td>
+          <td>—</td>
+          <td class="center">200</td>
+          <td class="center">404</td>
+        </tr>
+        <tr>
+          <td><code>POST</code></td>
+          <td><code>/api/listings</code></td>
+          <td class="center">JWT</td>
+          <td><code>{ title, category, price, condition, pickupLocation, pickupDate, image, description }</code></td>
+          <td class="center">201</td>
+          <td class="center">400, 401</td>
+        </tr>
+        <tr>
+          <td><code>PUT/PATCH</code></td>
+          <td><code>/api/listings/:id</code></td>
+          <td class="center">JWT + Owner</td>
+          <td>Full (PUT) or partial (PATCH) listing fields</td>
+          <td class="center">200</td>
+          <td class="center">400, 401, 403, 404</td>
+        </tr>
+        <tr>
+          <td><code>DELETE</code></td>
+          <td><code>/api/listings/:id</code></td>
+          <td class="center">JWT + Owner</td>
+          <td>—</td>
+          <td class="center">204</td>
+          <td class="center">401, 403, 404</td>
+        </tr>
+        <tr>
+          <td><code>POST</code></td>
+          <td><code>/api/auth/register</code></td>
+          <td class="center">No</td>
+          <td><code>{ fullName, email, department, password }</code></td>
+          <td class="center">201</td>
+          <td class="center">400, 409</td>
+        </tr>
+        <tr>
+          <td><code>POST</code></td>
+          <td><code>/api/auth/login</code></td>
+          <td class="center">No</td>
+          <td><code>{ email, password }</code></td>
+          <td class="center">200</td>
+          <td class="center">400, 401</td>
+        </tr>
+        <tr>
+          <td><code>GET</code></td>
+          <td><code>/api/auth/me</code></td>
+          <td class="center">JWT</td>
+          <td>—</td>
+          <td class="center">200</td>
+          <td class="center">401</td>
+        </tr>
+        <tr>
+          <td><code>POST</code></td>
+          <td><code>/api/uploads</code></td>
+          <td class="center">JWT</td>
+          <td><code>{ dataUrl }</code> (JPG/PNG/WebP up to 4 MB)</td>
+          <td class="center">201</td>
+          <td class="center">400, 401</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>7.4 Middleware order</h2>
+    <ol>
+      <li><code>requestLogger</code> — Runs first to record method, URL, status code, and response time for every request (including 404s and errors).</li>
+      <li><code>express.json({ limit: "6mb" })</code> — Parses incoming JSON bodies into <code>req.body</code> before API routes read them; malformed JSON forwards to the error handler.</li>
+      <li><code>express.static(publicDir)</code> — Serves static HTML, CSS, JS, and images from <code>public/</code> only, keeping backend code and <code>.env</code> private.</li>
+      <li>API Routers (<code>/api/auth</code>, <code>/api/uploads</code>, <code>/api/listings</code>) — Handle business logic and database queries; protected routes run <code>requireAuth</code> first.</li>
+      <li><code>notFoundHandler</code> — Runs only when no static file or route matched, forwarding a <code>404</code> <code>HttpError</code>.</li>
+      <li><code>errorHandler(err, req, res, next)</code> — 4-argument Express error middleware; must be registered last so it catches all forwarded errors and returns consistent JSON.</li>
+    </ol>
+
+    <div class="avoid-break">
+      <h2>7.5 Key code</h2>
+      <pre>// server/app.js — Ordered Express middleware pipeline
+const app = express();
+
+app.use(requestLogger);                         // 1. Log every request
+app.use(express.json({ limit: "6mb" }));        // 2. Parse JSON request bodies
+app.use(express.static(publicDir));             // 3. Serve vanilla frontend from public/
+
+app.use("/api/auth", authRouter);               // 4. Auth, upload, and listings routers
+app.use("/api/uploads", uploadsRouter);
+app.use("/api/listings", listingsRouter);
+
+app.use(notFoundHandler);                       // 5. Unmatched routes -&gt; 404 JSON
+app.use(errorHandler);                          // 6. Centralized 4-arg error handler (last)</pre>
+      <p>
+        <strong>Explanation:</strong> Express executes middleware top-to-bottom. Placing <code>express.json()</code> before the routers guarantees <code>req.body</code> is populated, while placing <code>notFoundHandler</code> and the 4-argument <code>errorHandler</code> at the end guarantees every error produces clean JSON instead of raw HTML stack traces.
+      </p>
+    </div>
+
+    <h2>7.6 Screenshots</h2>
+    <figure>
+      <img src="./screenshots/fig6-api-json.png" alt="Live JSON response from GET /api/listings?page=1&limit=3" />
+      <figcaption><strong>Figure 5.</strong> Live Express REST API response from <code>GET /api/listings?page=1&amp;limit=3</code> returning MySQL-backed listing records with pagination metadata.</figcaption>
+    </figure>
+
+    <h2>7.7 Challenges and solutions</h2>
+    <table>
+      <thead>
+        <tr>
+          <th style="width: 45%;">Challenge we met</th>
+          <th style="width: 55%;">How we solved it</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Windows PowerShell execution policy blocked <code>npm.ps1</code> during package installation.</td>
+          <td>Used <code>npm.cmd install</code> and <code>npm.cmd run dev</code>, and documented the Windows note in Setup &amp; Installation.</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- ==================== SECTION 8: ACTIVITY 6 ==================== -->
+  <section class="page-break">
+    <h1>8. Activity 6 — Database and Basic Auth</h1>
+    <p class="meta-line"><strong>Syllabus coverage:</strong> Self-directed (not covered in lecture)</p>
+    <p class="meta-line">
+      <strong>Git tag:</strong> <code>activity-6</code> &nbsp;|&nbsp;
+      <strong>Commit link:</strong>
+      <a href="https://github.com/arlemacetinambacan-student/ITPFE-1-FINAL-PROJECT/commit/24917d4b40506977f35a63df2be99afbce716f53">github.com/arlemacetinambacan-student/ITPFE-1-FINAL-PROJECT/commit/24917d4</a>
+    </p>
+
+    <h2>8.1 Requirements checklist</h2>
+    <table>
+      <thead>
+        <tr>
+          <th style="width: 48%;">Requirement</th>
+          <th style="width: 12%;" class="center">Done</th>
+          <th style="width: 40%;">Where in the code (file)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Data stored in a real database and survives a server restart</td>
+          <td class="center">Yes</td>
+          <td>MySQL <code>dorsu_campusmart</code> via <code>server/db/connection.js</code></td>
+        </tr>
+        <tr>
+          <td>At least two related entities (<code>users</code> + main resource)</td>
+          <td class="center">Yes</td>
+          <td><code>server/db/schema.sql</code> (<code>users</code> 1→many <code>listings</code>)</td>
+        </tr>
+        <tr>
+          <td>Seed script fills the database with sample data</td>
+          <td class="center">Yes</td>
+          <td><code>server/db/seed.js</code> (<code>npm run seed</code>)</td>
+        </tr>
+        <tr>
+          <td>Register and login; passwords hashed with <code>bcrypt</code></td>
+          <td class="center">Yes</td>
+          <td><code>server/routes/auth.routes.js</code>, <code>server/db/usersRepo.js</code></td>
+        </tr>
+        <tr>
+          <td>Create, update and delete protected with JWT or session</td>
+          <td class="center">Yes</td>
+          <td><code>server/middleware/auth.js</code> (<code>requireAuth</code>)</td>
+        </tr>
+        <tr>
+          <td>Users can only edit or delete their own records (<code>403</code> otherwise)</td>
+          <td class="center">Yes</td>
+          <td><code>server/routes/listings.routes.js</code> (<code>assertOwnership</code>)</td>
+        </tr>
+        <tr>
+          <td>Database URL and secrets in <code>.env</code>; <code>.env.example</code> committed</td>
+          <td class="center">Yes</td>
+          <td><code>.env</code> (gitignored), <code>.env.example</code>, <code>.gitignore</code></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>8.2 What we built</h2>
+    <p>
+      In Activity 6, we connected Express to a relational MySQL database (<code>dorsu_campusmart</code>) using <code>mysql2/promise</code> parameterized queries to prevent SQL injection. Running <code>npm run seed</code> automatically creates the database, applies <code>schema.sql</code>, hashes 3 sample user passwords with <code>bcrypt</code> (10 rounds), and populates 10 student listings distributed across two student sellers so ownership rules can be verified immediately.
+    </p>
+    <p>
+      We also wired the frontend account page (<code>auth.html</code>) to <code>/api/auth/register</code> and <code>/api/auth/login</code>, stored the signed JWT in <code>model.js</code>, attached <code>Authorization: Bearer &lt;token&gt;</code> on protected requests, and added drag-and-drop photo upload via <code>POST /api/uploads</code>.
+    </p>
+
+    <h2>8.3 Database choice</h2>
+    <p>
+      We chose <strong>MySQL</strong> (via XAMPP + <code>mysql2/promise</code>) because our team already had XAMPP installed for campus coursework, phpMyAdmin makes inspecting tables straightforward, and relational foreign keys enforce strict integrity between <code>users</code> and <code>listings</code>. We learned how to parse a <code>DATABASE_URL</code> connection string, configure <code>mysql2</code> connection pools, avoid reserved SQL keywords (naming the column <code>item_condition</code> instead of <code>condition</code>), and handle MySQL 8's <code>caching_sha2_password</code> handshake using official <code>mysql2</code> and MySQL documentation.
+    </p>
+
+    <h2>8.4 Data model</h2>
+    <table>
+      <thead>
+        <tr>
+          <th style="width: 15%;">Entity</th>
+          <th style="width: 22%;">Field</th>
+          <th style="width: 21%;">Type</th>
+          <th style="width: 42%;">Rules (required, unique, default, reference)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><code>users</code></td>
+          <td><code>id</code></td>
+          <td><code>INT</code></td>
+          <td>Primary key, auto-increment</td>
+        </tr>
+        <tr>
+          <td><code>users</code></td>
+          <td><code>full_name</code></td>
+          <td><code>VARCHAR(100)</code></td>
+          <td>Required (<code>NOT NULL</code>)</td>
+        </tr>
+        <tr>
+          <td><code>users</code></td>
+          <td><code>email</code></td>
+          <td><code>VARCHAR(191)</code></td>
+          <td>Required, <code>UNIQUE</code></td>
+        </tr>
+        <tr>
+          <td><code>users</code></td>
+          <td><code>department</code></td>
+          <td><code>VARCHAR(80)</code></td>
+          <td>Required, default <code>'DOrSU Student'</code></td>
+        </tr>
+        <tr>
+          <td><code>users</code></td>
+          <td><code>role</code></td>
+          <td><code>ENUM('student','admin')</code></td>
+          <td>Required, default <code>'student'</code></td>
+        </tr>
+        <tr>
+          <td><code>users</code></td>
+          <td><code>password_hash</code></td>
+          <td><code>VARCHAR(255)</code></td>
+          <td>Required (<code>bcrypt</code> hash, never plaintext)</td>
+        </tr>
+        <tr>
+          <td><code>listings</code></td>
+          <td><code>id</code></td>
+          <td><code>VARCHAR(32)</code></td>
+          <td>Primary key (e.g. <code>cm-101</code>)</td>
+        </tr>
+        <tr>
+          <td><code>listings</code></td>
+          <td><code>owner_id</code></td>
+          <td><code>INT</code></td>
+          <td>Required, FK → <code>users(id)</code> <code>ON DELETE CASCADE</code></td>
+        </tr>
+        <tr>
+          <td><code>listings</code></td>
+          <td><code>title</code>, <code>category</code>, <code>price</code></td>
+          <td><code>VARCHAR</code>, <code>INT</code></td>
+          <td>Required; price validated PHP 20–50,000</td>
+        </tr>
+        <tr>
+          <td><code>listings</code></td>
+          <td><code>item_condition</code>, <code>pickup_location</code>, <code>pickup_date</code></td>
+          <td><code>VARCHAR</code>, <code>DATE</code></td>
+          <td>Required; <code>item_condition</code> mapped to JSON <code>condition</code></td>
+        </tr>
+        <tr>
+          <td><code>listings</code></td>
+          <td><code>image</code>, <code>image_alt</code>, <code>description</code></td>
+          <td><code>VARCHAR(255)</code>, <code>TEXT</code></td>
+          <td>Required; stores relative path to item photo</td>
+        </tr>
+      </tbody>
+    </table>
+    <p><strong>Relationship:</strong> One-to-many (<code>1:N</code>) — one user in <code>users</code> can own many items in <code>listings</code>; each listing belongs to exactly one owner via <code>listings.owner_id</code>.</p>
+
+    <h2>8.5 Authentication and authorization flow</h2>
+    <ol>
+      <li>The student enters email and password on <code>auth.html</code> and clicks <strong>Log In</strong>; <code>model.js</code> sends <code>POST /api/auth/login</code>.</li>
+      <li><code>auth.routes.js</code> looks up the user by email in MySQL and verifies the password against <code>password_hash</code> using <code>bcrypt.compare()</code> (returning <code>401</code> if invalid).</li>
+      <li>On success, <code>signAuthToken()</code> signs a JWT containing <code>sub</code> (user ID), <code>email</code>, <code>fullName</code>, and <code>role</code> with <code>JWT_SECRET</code> and returns it to the client.</li>
+      <li>When the user edits or deletes a listing, <code>model.js</code> sends <code>Authorization: Bearer &lt;token&gt;</code>; <code>requireAuth</code> verifies the signature and attaches <code>req.user</code> (or returns <code>401</code>).</li>
+      <li><strong>Stopping User A from editing User B's record:</strong> <code>listings.routes.js</code> fetches the target listing from MySQL and runs <code>assertOwnership(existing, req.user)</code>. If <code>existing.ownerId !== req.user.id</code> and <code>req.user.role !== "admin"</code>, the server throws an <code>HttpError(403, "You can only modify or delete your own listings.")</code> and aborts the update or delete.</li>
+    </ol>
+
+    <div class="avoid-break">
+      <h2>8.6 Key code</h2>
+      <pre>// server/middleware/auth.js — JWT verification middleware
+export const requireAuth = (req, res, next) =&gt; {
+  const header = req.headers.authorization ?? "";
+  const [scheme, token] = header.split(" ");
+
+  if (scheme !== "Bearer" || !token) {
+    return next(new HttpError(401, "Authentication required. Please log in first."));
+  }
+  try {
+    const payload = jwt.verify(token, getJwtSecret());
+    req.user = {
+      id: Number(payload.sub),
+      email: payload.email,
+      fullName: payload.fullName,
+      role: payload.role || "student",
+    };
+    return next();
+  } catch (err) {
+    return next(new HttpError(401, "Invalid or expired authentication token.", { cause: err }));
+  }
+};</pre>
+      <p>
+        <strong>Explanation:</strong> <code>requireAuth</code> extracts the Bearer token, validates its cryptographic signature with <code>JWT_SECRET</code>, and populates <code>req.user</code> so downstream route handlers can securely check ownership without trusting any client-supplied user ID.
+      </p>
+    </div>
+
+    <h2>8.7 Screenshots</h2>
+    <figure>
+      <img src="./screenshots/fig4-auth.png" alt="DOrSU CampusMart Student Account login and registration page" />
+      <figcaption><strong>Figure 6.</strong> Student Account page (<code>public/auth.html</code>) supporting <code>bcrypt</code> + JWT login, registration, accessible password reveal, and active session status.</figcaption>
+    </figure>
+
+    <h2>8.8 Challenges and solutions</h2>
+    <table>
+      <thead>
+        <tr>
+          <th style="width: 45%;">Challenge we met</th>
+          <th style="width: 55%;">How we solved it</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>MySQL 8 returned a <code>caching_sha2_password</code> error on non-TLS local XAMPP connections.</td>
+          <td>Added <code>allowPublicKeyRetrieval: true</code> to the MySQL connection config in <code>connection.js</code> and <code>seed.js</code>.</td>
+        </tr>
+        <tr>
+          <td><code>CONDITION</code> is a reserved keyword in MySQL, causing a syntax error when creating the table.</td>
+          <td>Named the SQL column <code>item_condition</code> in <code>schema.sql</code> and mapped it back to <code>condition</code> in <code>listingsRepo.js</code>.</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- ==================== SECTION 9: SETUP & INSTALLATION ==================== -->
+  <section class="page-break">
+    <h1>9. Setup and Installation</h1>
+    <p>Follow these steps on a fresh machine with <strong>Node.js (v18+)</strong> and <strong>MySQL / XAMPP</strong> running:</p>
+    <pre>git clone https://github.com/arlemacetinambacan-student/ITPFE-1-FINAL-PROJECT.git
+cd ITPFE-1-FINAL-PROJECT
+npm install          # On Windows PowerShell, use: npm.cmd install
+cp .env.example .env # Then fill in your local MySQL password and JWT_SECRET
+npm run seed         # Creates dorsu_campusmart DB, tables, 3 users, and 10 listings
+npm run dev          # Starts server on http://localhost:3000</pre>
+
+    <h2>9.1 Environment variables</h2>
+    <table>
+      <thead>
+        <tr>
+          <th style="width: 22%;">Variable</th>
+          <th style="width: 44%;">Purpose</th>
+          <th style="width: 34%;">Example value (not the real one)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><code>PORT</code></td>
+          <td>Port the Express server listens on</td>
+          <td><code>3000</code></td>
+        </tr>
+        <tr>
+          <td><code>DATABASE_URL</code></td>
+          <td>MySQL connection string (user, password, host, port, database)</td>
+          <td><code>mysql://root:@localhost:3306/dorsu_campusmart</code></td>
+        </tr>
+        <tr>
+          <td><code>JWT_SECRET</code></td>
+          <td>Secret signing key for JSON Web Tokens</td>
+          <td><code>change-me-to-a-long-random-secret-key</code></td>
+        </tr>
+        <tr>
+          <td><code>JWT_EXPIRES_IN</code></td>
+          <td>Token expiration duration</td>
+          <td><code>2h</code></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>9.2 Sample accounts from the seed</h2>
+    <table>
+      <thead>
+        <tr>
+          <th style="width: 36%;">Email / username</th>
+          <th style="width: 24%;">Password</th>
+          <th style="width: 40%;">Notes</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><code>camille.reyes@dorsu.edu.ph</code></td>
+          <td><code>Password123</code></td>
+          <td>Student seller (owns 5 seeded listings, e.g. <code>cm-101</code>)</td>
+        </tr>
+        <tr>
+          <td><code>marco.villanueva@dorsu.edu.ph</code></td>
+          <td><code>Password123</code></td>
+          <td>Student seller (owns 5 seeded listings, e.g. <code>cm-102</code>; use to test <code>403</code>)</td>
+        </tr>
+        <tr>
+          <td><code>arlem.tinambacan@dorsu.edu.ph</code></td>
+          <td><code>AdminPassword123</code></td>
+          <td>Admin account (<code>role: "admin"</code>; can moderate any listing)</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- ==================== SECTION 10: AI USAGE SUMMARY ==================== -->
+  <section class="page-break">
+    <h1>10. AI Usage Summary</h1>
+    <p class="meta-line"><strong>AI tools used:</strong> Antigravity (Google Gemini)</p>
+    <p>Below is a summary of our 9 logged AI sessions. Full prompts, edits, and verification steps are preserved in <code>AI_LOG.md</code> in the repository root.</p>
+
+    <table>
+      <thead>
+        <tr>
+          <th style="width: 5%;" class="center">#</th>
+          <th style="width: 12%;">Activity</th>
+          <th style="width: 26%;">What we asked</th>
+          <th style="width: 25%;">What the AI gave</th>
+          <th style="width: 11%;" class="center">Decision</th>
+          <th style="width: 21%;">Why</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="center">1</td>
+          <td>Setup</td>
+          <td>Set up Git workflow, <code>.gitignore</code>, <code>AI_LOG.md</code>, and vanilla starter layout.</td>
+          <td>Layered CSS + ES-module JS starter and clean Git config steps.</td>
+          <td class="center">Kept</td>
+          <td>Clear structure easy for every member to explain.</td>
+        </tr>
+        <tr>
+          <td class="center">2</td>
+          <td>Activity 1</td>
+          <td>Build 4 semantic HTML5 pages, WebP images, captioned MP4 video, and inline validation.</td>
+          <td><code>public/</code> structure, 4 pages, media assets, and validation module.</td>
+          <td class="center">Changed</td>
+          <td>Refined password reveal <code>aria-pressed</code> label for better accessibility.</td>
+        </tr>
+        <tr>
+          <td class="center">3</td>
+          <td>Activity 2</td>
+          <td>Create pure DOM-free logic module with <code>Intl</code> formatting and <code>try/catch</code> UI.</td>
+          <td>6 pure functions in <code>logic.js</code> and Deal &amp; Split Calculator.</td>
+          <td class="center">Changed</td>
+          <td>Converted empty input strings to <code>NaN</code> so clearing fields throws properly.</td>
+        </tr>
+        <tr>
+          <td class="center">4</td>
+          <td>Activity 3</td>
+          <td>Refactor frontend into strict MVC with base <code>View</code> and publisher–subscriber wiring.</td>
+          <td><code>model.js</code>, <code>controller.js</code>, <code>View.js</code>, and 5 singleton views.</td>
+          <td class="center">Kept</td>
+          <td>Targeted <code>updateBreakdown()</code> preserved calculator input focus.</td>
+        </tr>
+        <tr>
+          <td class="center">5</td>
+          <td>Activity 4</td>
+          <td>Audit codebase for MVC violations, dead code, and single responsibility.</td>
+          <td>Found 4 concrete issues and split fixes into 4 separate commits.</td>
+          <td class="center">Kept</td>
+          <td>Provided honest before-and-after Git history for grading.</td>
+        </tr>
+        <tr>
+          <td class="center">6</td>
+          <td>Activity 5</td>
+          <td>Build Express ES-module REST API, middleware stack, <code>fetch()</code> model, and <code>requests.http</code>.</td>
+          <td><code>server/app.js</code>, <code>/api/listings</code> router, and 15-case test suite.</td>
+          <td class="center">Kept</td>
+          <td>Reused <code>logic.js</code> on the server to avoid duplicated validation.</td>
+        </tr>
+        <tr>
+          <td class="center">7</td>
+          <td>Activity 6</td>
+          <td>Add MySQL schema, <code>npm run seed</code>, <code>bcrypt</code> + JWT auth, and <code>403</code> checks.</td>
+          <td><code>schema.sql</code>, repos, seed script, and <code>requireAuth</code> middleware.</td>
+          <td class="center">Changed</td>
+          <td>Renamed SQL column to <code>item_condition</code> to avoid MySQL reserved keyword.</td>
+        </tr>
+        <tr>
+          <td class="center">8</td>
+          <td>Activity 6</td>
+          <td>Connect frontend auth UI with Bearer tokens and non-destructive error banners.</td>
+          <td>Session panel, header status, and 19-request <code>requests.http</code> suite.</td>
+          <td class="center">Changed</td>
+          <td>Switched delete failure to inline <code>renderActionError()</code> so item details stay visible.</td>
+        </tr>
+        <tr>
+          <td class="center">9</td>
+          <td>Activity 6 Polish</td>
+          <td>Fix local MySQL 8 handshake, apply DOrSU Seal palette, and add student photo upload.</td>
+          <td>Added <code>allowPublicKeyRetrieval</code>, Royal Blue &amp; Gold UI, and <code>POST /api/uploads</code>.</td>
+          <td class="center">Changed</td>
+          <td>Fixed hidden preview card CSS (<code>[hidden]</code>) and gitignored runtime uploads.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>10.1 What the AI got wrong</h2>
+    <p>
+      <strong>Example 1 (Activity 3 → caught in Activity 4):</strong> During the initial MVC refactor, the AI left legacy <code>localStorage</code> helper functions inside <code>public/js/data.js</code> and left DOM-mutating functions (<code>setFieldError</code>, <code>clearFieldError</code>) inside <code>public/js/validation.js</code>. We caught this during our Activity 4 consolidation audit when checking module purity in Node.js, moved the DOM helpers into <code>View.js</code>, and removed the duplicate storage code in commits <code>438ef4c</code> and <code>c68df86</code>.
+    </p>
+    <p>
+      <strong>Example 2 (Photo Upload UI):</strong> When first building the item photo upload preview card, the AI's CSS rule <code>.image-preview-wrap { display: flex; }</code> overrode the HTML <code>hidden</code> attribute, causing an empty broken-image placeholder to show before any file was selected. We caught it visually in the browser and fixed it by adding <code>[hidden] { display: none !important; }</code> in <code>public/css/base.css</code> and removing the empty <code>src=""</code> attribute.
+    </p>
+  </section>
+
+  <!-- ==================== SECTION 11, 12, 13 ==================== -->
+  <section class="page-break">
+    <h1>11. Team Contributions</h1>
+    <table>
+      <thead>
+        <tr>
+          <th style="width: 24%;">Member</th>
+          <th style="width: 34%;">Activities and files worked on</th>
+          <th style="width: 42%;">Contribution summary</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Arlem Ace Tinambacan</strong></td>
+          <td>Activities 1–6; <code>server/</code>, <code>public/js/model.js</code>, <code>controller.js</code>, <code>AI_LOG.md</code>, Git tags</td>
+          <td>Repository owner; led full-stack architecture, Express REST API, MySQL + JWT integration, Activity 1–6 tagging, and live testing.</td>
+        </tr>
+        <tr>
+          <td><strong>Von Cabrera</strong></td>
+          <td>Activities 1, 3, 6; <code>public/css/*.css</code>, <code>public/*.html</code></td>
+          <td>Frontend UI design, semantic HTML5 structure, responsive CSS styling, and visual refinements (including commit <code>cd6c58f</code>).</td>
+        </tr>
+        <tr>
+          <td><strong>Janslee Matucol</strong></td>
+          <td>Activities 2, 3, 4; <code>public/js/logic.js</code>, <code>validation.js</code>, <code>public/js/views/*.js</code></td>
+          <td>Client-side pure business logic, PHP calculator validation, MVC view verification, and consolidation review testing.</td>
+        </tr>
+        <tr>
+          <td><strong>Kenon Malintad</strong></td>
+          <td>Activities 5, 6; <code>server/routes/</code>, <code>server/db/</code>, <code>requests.http</code>, documentation</td>
+          <td>REST API endpoint design, MySQL relational schema and seeding review, HTTP endpoint testing, and project documentation.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h1>12. References</h1>
+    <ol>
+      <li>OpenJS Foundation. (n.d.). <em>Express — Node.js web application framework (v5)</em>. https://expressjs.com/</li>
+      <li>Mozilla Developer Network (MDN). (n.d.). <em>Intl.NumberFormat &amp; Intl.DateTimeFormat — JavaScript Web Docs</em>. https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl</li>
+      <li>Mozilla Developer Network (MDN). (n.d.). <em>Using the Fetch API &amp; JavaScript Modules</em>. https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API</li>
+      <li>MySQL2 Contributors. (n.d.). <em>mysql2 — Fast MySQL driver for Node.js (Promise Wrapper)</em>. https://sidorares.github.io/node-mysql2/</li>
+      <li>Auth0. (n.d.). <em>jsonwebtoken — JSON Web Token implementation for Node.js</em>. https://github.com/auth0/node-jsonwebtoken</li>
+      <li>bcrypt.js / node.bcrypt.js Contributors. (n.d.). <em>bcrypt — Password hashing library for Node.js</em>. https://github.com/kelektiv/node.bcrypt.js</li>
+    </ol>
+
+    <h1>13. Certification</h1>
+    <p>
+      We certify that this project is our team's own work, that every member can explain the code we submitted, and that all AI assistance is recorded in our AI log.
+    </p>
+    <table class="blank-form">
+      <thead>
+        <tr>
+          <th style="width: 42%;">Member name</th>
+          <th style="width: 34%;">Signature</th>
+          <th style="width: 24%;">Date</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Arlem Ace Tinambacan</td>
+          <td></td>
+          <td>December 18, 2026</td>
+        </tr>
+        <tr>
+          <td>Von Cabrera</td>
+          <td></td>
+          <td>December 18, 2026</td>
+        </tr>
+        <tr>
+          <td>Janslee Matucol</td>
+          <td></td>
+          <td>December 18, 2026</td>
+        </tr>
+        <tr>
+          <td>Kenon Malintad</td>
+          <td></td>
+          <td>December 18, 2026</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- ==================== INSTRUCTOR EVALUATION (BLANK PAGE 1) ==================== -->
+  <section class="page-break">
+    <h1>Instructor Evaluation</h1>
+    <p><strong>For instructor use only.</strong> Students: leave this page blank and keep it in your submission.</p>
+
+    <table class="blank-form eval-table">
+      <thead>
+        <tr>
+          <th style="width: 50%;">Criterion</th>
+          <th style="width: 9%;" class="center">Max</th>
+          <th style="width: 11%;" class="center">Score</th>
+          <th style="width: 30%;">Remarks</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Activity 1 — Web essentials and ES6+</strong><br /><span class="small-note">Semantic, responsive pages; media element; ES modules and ES6+ syntax; working form prevalidation</span></td>
+          <td class="center">15</td>
+          <td></td>
+          <td></td>
+        </tr>
+        <tr>
+          <td><strong>Activity 2 — Client-side logic</strong><br /><span class="small-note">Rules are pure functions with no DOM; invalid input throws and is caught; Intl formatting; security explanation</span></td>
+          <td class="center">15</td>
+          <td></td>
+          <td></td>
+        </tr>
+        <tr>
+          <td><strong>Activity 3 — MVC design</strong><br /><span class="small-note">Model, views and controller separated; base View class extended; publisher–subscriber wiring; targeted updates</span></td>
+          <td class="center">15</td>
+          <td></td>
+          <td></td>
+        </tr>
+        <tr>
+          <td><strong>Activity 4 — Consolidation</strong><br /><span class="small-note">Honest review with problems found and fixed, recorded before and after</span></td>
+          <td class="center">5</td>
+          <td></td>
+          <td></td>
+        </tr>
+        <tr>
+          <td><strong>Activity 5 — Node.js and Express</strong><br /><span class="small-note">Router-based REST API with full CRUD and correct status codes; logger, 404 and error middleware; front end uses fetch; requests.http complete</span></td>
+          <td class="center">20</td>
+          <td></td>
+          <td></td>
+        </tr>
+        <tr>
+          <td><strong>Activity 6 — Database and auth</strong><br /><span class="small-note">Data persists; two related entities and a seed; bcrypt and JWT or session; ownership returns 403; secrets in .env</span></td>
+          <td class="center">15</td>
+          <td></td>
+          <td></td>
+        </tr>
+        <tr>
+          <td><strong>Project documentation</strong><br /><span class="small-note">Template complete; each activity explained in the team's own words with code and screenshots</span></td>
+          <td class="center">10</td>
+          <td></td>
+          <td></td>
+        </tr>
+        <tr>
+          <td><strong>AI log and repo practice</strong><br /><span class="small-note">At least 8 honest AI log entries; commits from every member; activity tags present</span></td>
+          <td class="center">5</td>
+          <td></td>
+          <td></td>
+        </tr>
+        <tr>
+          <td><strong>Subtotal</strong></td>
+          <td class="center"><strong>100</strong></td>
+          <td></td>
+          <td></td>
+        </tr>
+        <tr>
+          <td><strong>Bonus</strong><br /><span class="small-note">Deployed online, search or pagination, or user roles</span></td>
+          <td class="center">5</td>
+          <td></td>
+          <td></td>
+        </tr>
+        <tr>
+          <td><strong>Team score (subtotal + bonus, capped at 100)</strong></td>
+          <td class="center"><strong>100</strong></td>
+          <td></td>
+          <td></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>Individual scores</h2>
+    <table class="blank-form eval-table">
+      <thead>
+        <tr>
+          <th style="width: 28%;">Member</th>
+          <th style="width: 12%;" class="center">Team score</th>
+          <th style="width: 14%;" class="center">Adjustment (&plusmn;)</th>
+          <th style="width: 12%;" class="center">Final score</th>
+          <th style="width: 12%;" class="center">Grade (30%)</th>
+          <th style="width: 22%;">Notes</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Arlem Ace Tinambacan</td><td></td><td></td><td></td><td></td><td></td></tr>
+        <tr><td>Von Cabrera</td><td></td><td></td><td></td><td></td><td></td></tr>
+        <tr><td>Janslee Matucol</td><td></td><td></td><td></td><td></td><td></td></tr>
+        <tr><td>Kenon Malintad</td><td></td><td></td><td></td><td></td><td></td></tr>
+      </tbody>
+    </table>
+    <p class="small-note">Adjust a member's score only when peer evaluations and commit history show little contribution. Grade (30%) = Final score &times; 0.30.</p>
+  </section>
+
+  <!-- ==================== INSTRUCTOR EVALUATION (BLANK PAGE 2) ==================== -->
+  <section class="page-break">
+    <h2>Overall feedback</h2>
+    <div class="feedback-box"></div>
+
+    <table class="blank-form">
+      <thead>
+        <tr>
+          <th style="width: 44%;">Evaluated by</th>
+          <th style="width: 34%;">Signature</th>
+          <th style="width: 22%;">Date</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Kaarlo Ruy P. Sasiang</td>
+          <td></td>
+          <td></td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+</body>
+</html>

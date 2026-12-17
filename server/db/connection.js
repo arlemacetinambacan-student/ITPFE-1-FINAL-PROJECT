@@ -19,12 +19,22 @@ export const parseDatabaseUrl = (rawUrl = process.env.DATABASE_URL) => {
     throw new Error("DATABASE_URL must include a database name (e.g. /dorsu_campusmart).");
   }
 
+  const sslParam = (parsed.searchParams.get("ssl-mode") || parsed.searchParams.get("ssl") || "")
+    .trim()
+    .toLowerCase();
+  const useSsl =
+    process.env.DB_SSL === "true" ||
+    sslParam === "required" ||
+    sslParam === "true" ||
+    sslParam === "1";
+
   return {
     host: parsed.hostname || "localhost",
     port: Number(parsed.port) || 3306,
     user: decodeURIComponent(parsed.username || "root"),
     password: decodeURIComponent(parsed.password || ""),
     database,
+    ...(useSsl ? { ssl: { rejectUnauthorized: false } } : {}),
   };
 };
 
