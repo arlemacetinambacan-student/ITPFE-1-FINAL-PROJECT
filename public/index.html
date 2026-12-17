@@ -32,16 +32,21 @@
   <main id="main-content" class="container">
     <section class="hero">
       <div class="hero-copy">
-        <p class="eyebrow">DOrSU Student-to-Student Marketplace</p>
+        <p class="eyebrow">DOrSU Student Marketplace</p>
         <h1 id="main-heading" tabindex="-1">Pre-loved campus essentials, priced in PHP</h1>
         <p class="lead">
-          Browse textbooks, calculators, uniforms, and dorm gear posted by fellow students,
-          then meet safely inside campus for pickup.
+          Discover textbooks, calculators, uniforms, and dorm gear listed by fellow students,
+          then meet safely inside campus for daytime pickup.
         </p>
         <div class="hero-actions">
-          <a class="btn" href="./item-form.html">Post an Item</a>
-          <a class="btn btn-secondary" href="#campus-guide">Watch Safety Guide</a>
+          <a class="btn" href="#catalog">Browse Listings</a>
+          <a class="btn btn-secondary" href="./item-form.html">Post an Item</a>
         </div>
+        <ul class="hero-highlights">
+          <li>Student-to-student</li>
+          <li>Transparent PHP pricing</li>
+          <li>On-campus meetup spots</li>
+        </ul>
       </div>
       <figure class="hero-media">
         <img
@@ -54,12 +59,21 @@
       </figure>
     </section>
 
-    <section class="section" aria-labelledby="catalog-heading">
+    <section id="catalog" class="section" aria-labelledby="catalog-heading">
       <div class="section-header">
         <div>
           <h2 id="catalog-heading">Available Campus Listings</h2>
           <p id="results-count" class="muted">Loading listings...</p>
         </div>
+      </div>
+
+      <div id="category-pills" class="category-pills" role="group" aria-label="Quick category filter">
+        <button type="button" class="pill-btn" data-category="all" aria-pressed="true">All</button>
+        <button type="button" class="pill-btn" data-category="Textbooks" aria-pressed="false">Textbooks</button>
+        <button type="button" class="pill-btn" data-category="Gadgets" aria-pressed="false">Gadgets</button>
+        <button type="button" class="pill-btn" data-category="Uniforms" aria-pressed="false">Uniforms</button>
+        <button type="button" class="pill-btn" data-category="Dorm Gear" aria-pressed="false">Dorm Gear</button>
+        <button type="button" class="pill-btn" data-category="Supplies" aria-pressed="false">Supplies</button>
       </div>
 
       <search>
@@ -111,6 +125,15 @@
       </search>
 
       <ol id="listing-grid" class="card-grid" role="list"></ol>
+
+      <nav id="pagination-bar" class="pagination-bar" aria-label="Listings pagination" hidden>
+        <p id="pagination-info" class="muted">Page 1 of 1</p>
+        <div class="pagination-controls">
+          <button id="prev-page-btn" type="button" class="btn btn-secondary">Previous</button>
+          <button id="next-page-btn" type="button" class="btn btn-secondary">Next</button>
+        </div>
+      </nav>
+
       <p id="list-status" class="visually-hidden" aria-live="polite" aria-atomic="true"></p>
     </section>
 
@@ -119,7 +142,7 @@
         <div>
           <h2 id="guide-heading">How Safe Campus Pickup Works</h2>
           <p class="lead">
-            Watch this 9-second captioned quick guide before meeting a buyer or seller at
+            Watch this quick captioned guide before meeting a buyer or seller at
             DOrSU Main Gate, Library, or Student Center.
           </p>
           <details class="transcript">
@@ -150,7 +173,7 @@
             >
             Your browser does not support embedded HTML5 video. Read the transcript beside this player.
           </video>
-          <figcaption class="muted">Figure: Three-step DOrSU CampusMart quick guide with English captions.</figcaption>
+          <figcaption class="muted">Three-step DOrSU CampusMart safety guide with English captions.</figcaption>
         </figure>
       </div>
     </section>
@@ -158,8 +181,8 @@
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <p>DOrSU CampusMart &middot; ITPFE 1 Final Project (HTML5, CSS3 &amp; Vanilla ES Modules)</p>
-      <p class="muted">For campus student use &middot; In-person daytime pickup only</p>
+      <p><strong>DOrSU CampusMart</strong> &middot; Student-to-Student Campus Marketplace</p>
+      <p class="muted">Safe daytime on-campus pickup &middot; Mati City</p>
     </div>
   </footer>
 </body>

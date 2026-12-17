@@ -82,12 +82,7 @@ class ListingGridView extends View {
     viewLink.href = `./detail.html?id=${encodeURIComponent(id)}`;
     viewLink.textContent = "View Details";
 
-    const editLink = document.createElement("a");
-    editLink.className = "btn btn-secondary";
-    editLink.href = `./item-form.html?id=${encodeURIComponent(id)}`;
-    editLink.textContent = "Edit";
-
-    actions.append(viewLink, editLink);
+    actions.append(viewLink);
     body.append(topRow, heading, priceEl, pickupEl, statusEl, actions);
     listItem.append(mediaWrap, body);
 

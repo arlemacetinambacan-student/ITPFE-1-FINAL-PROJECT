@@ -29,9 +29,15 @@ const buildBreakdownResult = () => {
 
 // --- List Page Controllers ---
 const controlRenderListings = () => {
-  const listings = model.getFilteredListings();
-  filterView.renderCount(listings.length);
-  listingGridView.render(listings);
+  const { items, totalCount, page, totalPages } = model.getPaginatedListings();
+  filterView.renderCount(totalCount);
+  filterView.renderPagination({ page, totalPages });
+  listingGridView.render(items);
+};
+
+const controlPageChange = (delta) => {
+  model.setPage(delta);
+  controlRenderListings();
 };
 
 const controlLoadListings = async () => {
@@ -189,6 +195,7 @@ const init = async () => {
   if (page === "list") {
     filterView.addHandlerFilter(controlFilter);
     filterView.addHandlerReset(controlResetFilters);
+    filterView.addHandlerPageChange(controlPageChange);
     await controlLoadListings();
     return;
   }

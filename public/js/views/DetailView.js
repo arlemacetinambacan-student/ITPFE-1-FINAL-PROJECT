@@ -124,6 +124,13 @@ class DetailView extends View {
     editLink.href = `./item-form.html?id=${encodeURIComponent(id)}`;
     editLink.textContent = "Edit This Listing";
 
+    const copyBtn = document.createElement("button");
+    copyBtn.type = "button";
+    copyBtn.className = "btn btn-secondary";
+    copyBtn.dataset.action = "copy-pickup";
+    copyBtn.dataset.summary = `${title} (${formattedPrice}) — Seller: ${sellerName}, Pickup: ${pickupLocation} (${formattedPickupDate})`;
+    copyBtn.textContent = "Copy Pickup Info";
+
     const deleteBtn = document.createElement("button");
     deleteBtn.type = "button";
     deleteBtn.className = "btn btn-danger";
@@ -136,13 +143,17 @@ class DetailView extends View {
     backLink.href = "./index.html";
     backLink.textContent = "Back to Listings";
 
-    actions.append(editLink, deleteBtn, backLink);
+    actions.append(editLink, copyBtn, deleteBtn, backLink);
+
+    const copyStatus = document.createElement("p");
+    copyStatus.className = "detail-copy-status";
+    copyStatus.setAttribute("aria-live", "polite");
 
     const actionFeedback = document.createElement("p");
     actionFeedback.className = "detail-action-error";
     actionFeedback.setAttribute("role", "alert");
 
-    info.append(badge, heading, priceEl, descEl, metaList, actions, actionFeedback);
+    info.append(badge, heading, priceEl, descEl, metaList, actions, copyStatus, actionFeedback);
     grid.append(figure, info);
 
     // Calculator panel
@@ -310,12 +321,24 @@ class DetailView extends View {
   }
 
   /**
-   * Publisher–subscriber: uses two-step inline confirmation before firing delete handler.
+   * Publisher–subscriber: handles Copy Pickup Info and two-step inline Delete confirmation.
    */
   addHandlerDelete(handler) {
     if (!this._parentElement) return;
 
-    this._parentElement.addEventListener("click", (event) => {
+    this._parentElement.addEventListener("click", async (event) => {
+      const copyBtn = event.target.closest('button[data-action="copy-pickup"]');
+      if (copyBtn) {
+        const statusEl = this._parentElement.querySelector(".detail-copy-status");
+        try {
+          await navigator.clipboard.writeText(copyBtn.dataset.summary ?? "");
+          if (statusEl) statusEl.textContent = "Pickup details copied to clipboard!";
+        } catch {
+          if (statusEl) statusEl.textContent = copyBtn.dataset.summary ?? "";
+        }
+        return;
+      }
+
       const btn = event.target.closest('button[data-action="delete-listing"]');
       if (!btn) return;
 

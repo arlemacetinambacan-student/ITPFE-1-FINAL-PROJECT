@@ -48,8 +48,17 @@ class ItemFormView extends View {
       : [];
     this._conditionError = document.getElementById("condition-error");
     this._imageSelect = document.getElementById("item-image");
+    this._imagePreview = document.getElementById("image-preview");
 
     this._bindInlineValidation();
+    this._bindImagePreview();
+  }
+
+  _bindImagePreview() {
+    if (!this._imageSelect || !this._imagePreview) return;
+    this._imageSelect.addEventListener("change", () => {
+      this._imagePreview.src = this._imageSelect.value;
+    });
   }
 
   _getSelectedCondition() {
@@ -124,7 +133,10 @@ class ItemFormView extends View {
     this._fieldMap.pickupLocation.control.value = listing.pickupLocation;
     this._fieldMap.pickupDate.control.value = listing.pickupDate;
     this._fieldMap.description.control.value = listing.description;
-    if (this._imageSelect) this._imageSelect.value = listing.image;
+    if (this._imageSelect) {
+      this._imageSelect.value = listing.image;
+      if (this._imagePreview) this._imagePreview.src = listing.image;
+    }
 
     const matchingRadio = this._conditionRadios.find((r) => r.value === listing.condition);
     if (matchingRadio) matchingRadio.checked = true;

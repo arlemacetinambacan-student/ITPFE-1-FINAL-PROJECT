@@ -145,16 +145,26 @@
           </div>
         </div>
 
-        <div class="field">
-          <label for="item-image">Listing image preview</label>
-          <select id="item-image" name="image">
-            <option value="./assets/images/item-textbook.webp">Textbook illustration</option>
-            <option value="./assets/images/item-calculator.webp">Calculator illustration</option>
-            <option value="./assets/images/item-uniform.webp">Uniform illustration</option>
-            <option value="./assets/images/item-lamp.webp">Study lamp illustration</option>
-            <option value="./assets/images/item-keyboard.webp">Keyboard illustration</option>
-            <option value="./assets/images/item-drawing-kit.webp">Drawing kit illustration</option>
-          </select>
+        <div class="image-preview-row">
+          <div class="field">
+            <label for="item-image">Listing image preview</label>
+            <select id="item-image" name="image">
+              <option value="./assets/images/item-textbook.webp">Textbook illustration</option>
+              <option value="./assets/images/item-calculator.webp">Calculator illustration</option>
+              <option value="./assets/images/item-uniform.webp">Uniform illustration</option>
+              <option value="./assets/images/item-lamp.webp">Study lamp illustration</option>
+              <option value="./assets/images/item-keyboard.webp">Keyboard illustration</option>
+              <option value="./assets/images/item-drawing-kit.webp">Drawing kit illustration</option>
+            </select>
+          </div>
+          <img
+            id="image-preview"
+            class="image-preview-thumb"
+            src="./assets/images/item-textbook.webp"
+            alt="Selected listing preview"
+            width="640"
+            height="420"
+          >
         </div>
 
         <div class="field">
@@ -182,8 +192,8 @@
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <p>DOrSU CampusMart &middot; ITPFE 1 Final Project (HTML5, CSS3 &amp; Vanilla ES Modules)</p>
-      <p class="muted">For campus student use &middot; In-person daytime pickup only</p>
+      <p><strong>DOrSU CampusMart</strong> &middot; Student-to-Student Campus Marketplace</p>
+      <p class="muted">Safe daytime on-campus pickup &middot; Mati City</p>
     </div>
   </footer>
 </body>

@@ -18,6 +18,7 @@ This document records all meaningful AI assistance used during development of ou
 | 6 | 2026-12-17 | Arlem Ace Tinambacan | `activity-5` | Antigravity (Gemini) | Built Express ES-module server, `/api/listings` CRUD router, middleware stack, `fetch` integration, and `requests.http` |
 | 7 | 2026-12-17 | Arlem Ace Tinambacan | `activity-6` | Antigravity (Gemini) | Built MySQL schema (`users` + `listings` FK), `mysql2` repos, `npm run seed`, `bcrypt` + JWT auth, and `403` ownership checks |
 | 8 | 2026-12-17 | Arlem Ace Tinambacan | `activity-6` (Frontend Auth & QA) | Antigravity (Gemini) | Wired frontend login/register/logout session UI, Bearer token requests, `requests.http` auth suite, and `.env` safety verification |
+| 9 | 2026-12-18 | Arlem Ace Tinambacan | `activity-6` (MySQL + UI Polish) | Antigravity (Gemini) | Fixed MySQL 8 `caching_sha256` handshake (`allowPublicKeyRetrieval`), modernized UI with category pills/pagination/live preview, and hardened repo privacy |
 
 ---
 
@@ -263,3 +264,29 @@ This document records all meaningful AI assistance used during development of ou
 ### Verification & Understanding
 - Ran `node --check` across every `.js` file in `server/` and `public/js/` with zero errors.
 - Traced the complete authentication and authorization flow from clicking **Log In** on `auth.html` → `POST /api/auth/login` → `bcrypt.compare()` → JWT issued → stored in `model.js` → sent as `Authorization: Bearer <token>` → verified by `requireAuth` → ownership checked (`listing.ownerId !== req.user.id`) returning `403 Forbidden` for other users' listings.
+
+---
+
+## Entry 9 — Live MySQL 8 Connection Fix, Modern UI Polish & Repository Hygiene
+
+- **Date:** 2026-12-18
+- **Team Member:** Arlem Ace Tinambacan (`@arlemacetinambacan-student`)
+- **Activity / Tag:** `activity-6` (Polish & Live MySQL Verification)
+- **AI Tool Used:** Antigravity (Gemini)
+- **Files Affected:** `server/db/connection.js`, `server/db/seed.js`, `public/css/tokens.css`, `public/css/base.css`, `public/css/components.css`, `public/index.html`, `public/detail.html`, `public/item-form.html`, `public/auth.html`, `public/js/model.js`, `public/js/controller.js`, `public/js/views/FilterView.js`, `public/js/views/ListingGridView.js`, `public/js/views/DetailView.js`, `public/js/views/ItemFormView.js`, `.gitignore`, `README.md`
+
+### Prompt / Goal
+> Connected the Express backend to the local XAMPP MySQL server, upgraded the UI to a modern uncluttered design with every button functional, and cleaned up `README.md` and `.gitignore` so no unnecessary details or secrets are exposed on GitHub while remaining fully aligned with the documentation template.
+
+### What the AI Provided
+- Diagnosed and resolved the MySQL 8 `caching_sha2_password` non-TLS handshake error by adding `allowPublicKeyRetrieval: true` in `server/db/connection.js` and `server/db/seed.js`, then seeded `dorsu_campusmart` cleanly.
+- Upgraded the visual design with a frosted sticky header, pill navigation, quick category filter pills, pagination controls, subtle hover micro-interactions, live image preview on the item form, and a working Copy Pickup Info button on the detail page.
+- Streamlined `README.md` and tightened `.gitignore` (`.env` and `.env.*` ignored, `!.env.example` preserved) so sensitive credentials and unnecessary clutter stay out of the public repository.
+
+### What We Accepted, Modified, or Rejected
+- **Accepted:** Removing redundant Edit buttons from public catalog cards so browsing stays clean, while keeping Edit and two-step Delete on `detail.html` protected by JWT + `403` ownership checks.
+- **Accepted:** Removing course/developer jargon from the user-facing footer so the application looks like a production student marketplace.
+
+### Verification & Understanding
+- Verified `npm.cmd run seed` created `dorsu_campusmart` in MySQL (`3 users, 6 listings`).
+- Executed end-to-end live MySQL + Express HTTP tests confirming persistence, `bcrypt` login, JWT `401`, cross-user `403`, CRUD `200`/`201`/`204`, and `404` handling.

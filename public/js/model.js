@@ -26,6 +26,10 @@ export const state = {
     category: "all",
     maxPrice: "",
   },
+  pagination: {
+    page: 1,
+    pageSize: 6,
+  },
   selectedId: null,
   calculator: {
     quantity: 1,
@@ -223,16 +227,41 @@ export const loadListingById = async (id) => {
 export const getFilteredListings = () =>
   state.filtered.map(formatListingForView);
 
+export const getPaginatedListings = () => {
+  const totalCount = state.filtered.length;
+  const { pageSize } = state.pagination;
+  const totalPages = Math.max(1, Math.ceil(totalCount / pageSize));
+  const safePage = Math.min(Math.max(1, state.pagination.page), totalPages);
+  state.pagination.page = safePage;
+
+  const start = (safePage - 1) * pageSize;
+  const items = state.filtered.slice(start, start + pageSize).map(formatListingForView);
+
+  return {
+    items,
+    totalCount,
+    page: safePage,
+    totalPages,
+  };
+};
+
+export const setPage = (delta) => {
+  state.pagination.page += delta;
+  return getPaginatedListings();
+};
+
 export const setFilters = (partialFilters) => {
   state.filters = { ...state.filters, ...partialFilters };
+  state.pagination.page = 1;
   applyFilters();
-  return getFilteredListings();
+  return getPaginatedListings();
 };
 
 export const resetFilters = () => {
   state.filters = { query: "", category: "all", maxPrice: "" };
+  state.pagination.page = 1;
   applyFilters();
-  return getFilteredListings();
+  return getPaginatedListings();
 };
 
 export const updateCalculator = (partialInputs) => {

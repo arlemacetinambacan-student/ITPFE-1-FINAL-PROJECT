@@ -59,6 +59,7 @@ const seed = async () => {
     port: config.port,
     user: config.user,
     password: config.password,
+    allowPublicKeyRetrieval: true,
   });
 
   try {
@@ -74,6 +75,7 @@ const seed = async () => {
     ...config,
     multipleStatements: true,
     dateStrings: true,
+    allowPublicKeyRetrieval: true,
   });
 
   try {

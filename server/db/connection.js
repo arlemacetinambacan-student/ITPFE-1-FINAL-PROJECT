@@ -41,6 +41,7 @@ export const getPool = () => {
       waitForConnections: true,
       connectionLimit: 10,
       dateStrings: true,
+      allowPublicKeyRetrieval: true,
     });
   }
   return pool;
