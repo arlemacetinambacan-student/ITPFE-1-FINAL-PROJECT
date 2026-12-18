@@ -21,7 +21,7 @@ CREATE TABLE IF NOT EXISTS listings (
   pickup_location VARCHAR(120) NOT NULL,
   pickup_date DATE NOT NULL,
   posted_date DATE NOT NULL,
-  image VARCHAR(255) NOT NULL,
+  image MEDIUMTEXT NOT NULL,
   image_alt VARCHAR(255) NOT NULL,
   description TEXT NOT NULL,
   created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,

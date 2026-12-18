@@ -39,6 +39,12 @@ router.post("/", requireAuth, async (req, res, next) => {
       throw new HttpError(400, "Image must be 4 MB or smaller.");
     }
 
+    // Vercel serverless filesystem is read-only; return validated dataUrl directly
+    if (process.env.VERCEL === "1") {
+      res.status(201).json({ url: dataUrl });
+      return;
+    }
+
     const ext = MIME_TO_EXT[mimeType];
     const filename = `item-${Date.now()}-${Math.random().toString(36).slice(2, 7)}.${ext}`;
 
